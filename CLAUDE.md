@@ -75,13 +75,20 @@ Milestone 0 hedefi: Ep 1 gerçek dünyası (path → etkileşim → bayrak kontr
 - Kod tanımlayıcılarında Türkçe karakter kullanma (`gozde`, `dilara`); oyundaki metinlerde kullan.
 - `get_node("../../X")` ile uzak node erişimi yok; `@export`, grup veya sinyal kullan.
 - Ayarlanabilir değerler (`move_speed`, HP, ritim süreleri) `@export`; Ömer dengeleme yapacak.
-- `.tscn` dosyalarında büyük değişiklik yapmadan önce planını anlat. Sanat/ses dosyalarını silme, taşıma.
+- `.tscn` dosyalarını Aslan açıkça istemedikçe düzenleme (bkz. **Çalışma Modu**). Sanat/ses dosyalarını silme, taşıma.
 - Mevcut proje yapısı ile bu dosya çelişirse mevcut kodu bozma: farkı bildir ve sor.
 
 ## Çalışma Akışı
 1. İşe başlamadan önce ilgili GDD bölümünü oku ve kısa plan sun.
 2. Değişiklikten sonra projeyi MCP ile çalıştır, debug çıktısında hata kalmadığını kontrol et.
 3. Çalışan her adımdan sonra açıklayıcı mesajla commit öner.
+
+## Çalışma Modu
+- **Kod dosyaları (`.gd`) senin işin:** Script'leri sen yaz ve düzenle.
+- **Her değişiklikten sonra kısa açıklama:** Hangi dosya, ne eklendi, neden.
+- **Editör işleri Aslan'ın:** Node ekleme, script bağlama, Inspector ayarları, Path3D çizme ve sinyal bağlama gibi işleri kendin YAPMA. Aslan'a numaralı adımlarla tarif et: hangi sahne, hangi node, hangi ayar, hangi değer.
+- **"Yaptım, kontrol et" denince:** İlgili `.tscn` / `.gd` / `project.godot` dosyalarını oku. Tarif ettiğin adımlarla karşılaştır, hataları ve eksikleri tek tek söyle. Düzeltmeyi yine Aslan'a tarif et.
+- **`.tscn` dosyaları:** Aslan açıkça istemedikçe düzenleme. Bu kural MCP araçlarıyla sahne/node oluşturma (`create_scene`, `add_node`, `save_scene` vb.) için de geçerli.
 
 ## Açık Sorular
 - [ ] `PlayerInventory` autoload mı, yoksa oyuncuya bağlı node mu? autoload
