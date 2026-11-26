@@ -28,3 +28,6 @@ desktop.ini
 
 # Claude Code local (personal) settings
 .claude/settings.local.json
+
+# Machine-specific MCP config (local paths)
+.mcp.json

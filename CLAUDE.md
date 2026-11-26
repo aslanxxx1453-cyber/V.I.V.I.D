@@ -71,7 +71,7 @@ Milestone 0 hedefi: Ep 1 gerçek dünyası (path → etkileşim → bayrak kontr
 
 ## Kod Kuralları
 - **Dosya/klasör adları:** Mevcut dosya ve klasörlerin adlarına dokunma (`Atahan_s House.tscn`, `Character PNG_s/` vb. olduğu gibi kalır). Yeni oluşturulan dosya/klasörler mevcut projedeki gibi `PascalCase` olur ama boşluk, alt çizgi ve özel karakter içermez (`PlayerInventory.gd`, `LevelManager.gd`, `MetroDream.tscn`).
-- `class_name PascalCase` (dosya adıyla aynı). Değişken, fonksiyon ve sinyal adları `snake_case`; sinyaller geçmiş zaman (`target_neutralized`, `dream_lost`).
+- `class_name PascalCase` (dosya adıyla aynı). **İstisna:** autoload olarak eklenen script'lerde (`LevelManager`, `PlayerInventory` vb.) `class_name` kullanılmaz; autoload adı zaten global erişim sağlar ve aynı isimde `class_name` çakışma hatası verir. Değişken, fonksiyon ve sinyal adları `snake_case`; sinyaller geçmiş zaman (`target_neutralized`, `dream_lost`).
 - Kod tanımlayıcılarında Türkçe karakter kullanma (`gozde`, `dilara`); oyundaki metinlerde kullan.
 - `get_node("../../X")` ile uzak node erişimi yok; `@export`, grup veya sinyal kullan.
 - Ayarlanabilir değerler (`move_speed`, HP, ritim süreleri) `@export`; Ömer dengeleme yapacak.
