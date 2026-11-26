@@ -1,0 +1,91 @@
+# Project: V.I.V.I.D. — Dreamers
+
+> Tam tasarım belgesi: `docs/GDD.md` (v4.2.2). Hikâye, sahne akışı, geçiş efektleri veya ses detayı gerektiğinde ÖNCE oraya bak.
+> Diyagramlar: `docs/images/uml_class_diagram.png`, `docs/images/flow_chart.png`, `docs/images/core_loop.png`, `docs/images/gantt_schema.png`
+
+## Oyun Özeti
+- **Tür:** 2.5D anlatı odaklı macera + gerçek zamanlı bulmaca + her rüyada değişen aksiyon türü. Tema: Dreamcore (liminal mekânlar, şirket entrikası, bilinçaltı sürrealizm).
+- **Hikâye:** Dilara (28), annesi Gözde'nin holdingini ele geçirmek için kasadan bulduğu V.I.V.I.D. cihazıyla aile üyelerini gerçek dünyada bulmacalarla uyutur, rüyalarına girip içlerindeki tezahürleri yener ve devir belgelerini imzalatır.
+- **Yapı:** 3 bölüm. Her bölüm: Hub (Dilara'nın odası) → Gerçek dünya bulmacası → Rüya → Çözüm (taksi + imzalı belgeler).
+  - **Ep 1 — Atahan:** Daire → TV statiği → Metro rüyası, boks (Zenta Woman vs. Popsie Man)
+  - **Ep 2 — Halil:** Gece kulübü → Dikey arcade platformer (fıçılar, ritim zıplama, şeker sayacı)
+  - **Ep 3 — Gözde:** Holding ofisi → Steampunk kafa (Faz 1 bulmaca) + Makine-Ejderha Gözde (Faz 2 boss platformer) → Final cutscene
+- **Platform:** PC (Windows). **Teslim:** 27 Aralık 2026.
+- **Ekip:** Aslan Gül (yazılım; Claude ile çalışan kişi), Rüzgar Balcı (sanat/UI/cutscene), Ömer Osman Bağcı (oyun tasarımı/level/ses/PM).
+
+## Teknoloji
+- Godot 4, GDScript (statik tipli yaz: `var move_speed: float = 3.0`), Git/GitHub.
+- Gerçek dünya: dokulu 3D ortam + pixel art karakterler `AnimatedSprite3D` (billboard/plane).
+- Godot MCP bağlı (`.mcp.json`): projeyi çalıştırmak ve debug çıktısını okumak için kullan.
+
+## Mimari (GDD'deki UML'e uy, sınıf adlarını değiştirme)
+| Sınıf | Taban | Görev |
+|---|---|---|
+| `LevelManager` | Node — **Autoload** | Merkez. `current_episode`, `is_in_dream`, `current_dream_path`. `load_dream_scene()`, `play_transition()`, `show_lose_screen()`, `restart_dream()`, `return_to_reality()`. Dream controller'ları başlatır, lose/restart sinyallerini alır. |
+| `PlayerInventory` | Node | GÖRÜNMEZ boolean envanter (UI yok). `combine_ep1_items()`, `check_requirement(req_key)`, `reset_episode_flags()`. Sahne değişince kaybolmamalı → autoload olarak tutulması önerilir (mevcut projede nasılsa onu koru, değilse sor). |
+| `PlayerMovement25D` | CharacterBody3D | Path üzerinde hareket. `path_follow_ref: PathFollow3D`, `sprite_3d: AnimatedSprite3D`. `move_along_route(input_x)`, `set_dream_costume(episode_id)`. Z ekseni oyuncu kontrolünde DEĞİL. |
+| `PlayerInteraction` | Node3D | `interact_area: Area3D` ile yakındaki `InteractableObject`'i bulur, `E` ile `try_interact()`. Envanter bayraklarını okur/yazar. |
+| `InteractableObject` | Area3D | `object_id`, `required_flag`, `grants_flag`, `empty_message`. `interact()`, `show_highlight()`, `hide_highlight()`. Yaklaşınca vurgulanır. |
+| `TargetNPC` | InteractableObject | `target_name`, `is_conscious`, `dream_scene_path`. `neutralize_target()` → `trigger_dream_transition()` → LevelManager. |
+| `BoxingDreamController` | Node2D | Ep1. `player_hp`, `boss_hp`, `dodge_state`. `dodge_left/right()`, `counter_punch()`, `on_player_defeated()`. |
+| `PlatformerDreamController` | Node2D | Ep2. `rhythm_jump_tier`, `candy_meter`, `foam_height`. `execute_rhythm_jump(tier)`, `spawn_barrel()`, `on_barrel_hit()`, `check_top_reached()`, `trigger_abrupt_wakeup()`. |
+| `BossDreamController` | Node2D | Ep3. `current_phase`, `sabotaged_gears`, `boss_stamina`. `interact_gear_mechanism()`, `start_phase_two()`, `deplete_boss_stamina()`, `on_player_died()`. |
+
+**İletişim kuralı:** Dream controller'lar, interaction ve inventory birbirini doğrudan çağırmaz; LevelManager ve sinyaller üzerinden haberleşir.
+
+## Bayraklar (PlayerInventory) — isimler sabit
+- **Ep 1:** `has_ether`, `has_towel`, `has_soaked_towel` (eter + havlu arka planda birleşir)
+- **Ep 2:** `has_drink`, `is_guard_distracted`, `has_vip_sedative`
+- **Ep 3:** `has_fake_pills` (**bölüm başında true**), `has_meeting_docs`, `are_pills_swapped`, `are_docs_copied`
+- Yeni bayrak eklemeden önce GDD'yi kontrol et; gerekiyorsa ekle ve bu listeyi güncelle.
+
+## Kontroller (Input Map aksiyon adlarıyla kullan, tuşu koda gömme)
+- **Gerçek dünya:** A/D veya ok tuşları → path boyunca sol/sağ; `E` → etkileşim
+- **Rüya 1 (boks):** A/D → sola/sağa kaçın; Space veya sol tık → counter jab
+- **Rüya 2 (platformer):** A/D → yatay; Space → ritim göstergesine göre zıplama (Yeşil=1, Sarı=2, Kırmızı=3 platform)
+- **Rüya 3 (boss):** Faz 1 `E` ile dişli/kol sabotajı; Faz 2 2D platform hareketi + zıplama
+
+## Kazanma / Kaybetme
+- Her rüyada kaybedince **ortak lose screen + restart** akışı (Milestone 1 şartı: tek, yeniden kullanılabilir sistem). Ortak "lose sting" sesi çalar.
+- Rüya 1: Dilara HP 0 → baştan. Popsie Man HP 0 → kazan.
+- Rüya 2: fıçı çarparsa VEYA tepeye sayaç dolmadan ulaşırsa → baştan. Sayaç doluyken Halil'e ulaşırsa → kazan.
+- Rüya 3: Faz 2'de ölürse → **Faz 2'in başından** restart. Gözde stamina 0 → kazan.
+
+## Geçişler ve Cutscene'ler
+- Temel geçiş: siyah ekran + zamanlı opaklık, kamera zoom, ışık flaşı, ses. (Polish hedefi: siyah ekran yerine V.I.V.I.D. beyin dalgası UI'ı — sadece zaman kalırsa.)
+- Her bölümün uyanma, rüyaya giriş ve rüyadan çıkış efekti FARKLI; detaylar `docs/GDD.md` §4.2'de. Uygularken oradaki sıraya birebir uy.
+- İçsel monolog minimum; psikolojik bozulma ses, el titremesi, gölge ve glitch efektleriyle anlatılır.
+- Hub'ın her bölümdeki farkları (Atahan fotoğrafında kırmızı X, kapalı çantada "Nothing here" vb.) `current_episode`'a göre kurulur.
+
+## Takvim (Aslan — yazılım)
+| Hafta | Tarih | İş |
+|---|---|---|
+| W9–W10 | 9–22 Kas | Gerçek dünya mekanikleri (path, etkileşim, bayraklar) — **şu an burası** |
+| W11 | 23–29 Kas | Rüya 1 (boks) |
+| W12 | 30 Kas–6 Ara | Rüya 2 (platformer) |
+| W13 | 7–13 Ara | Rüya 3 (boss) |
+| W14 | 14–20 Ara | Cutscene render + motor entegrasyonu |
+| W15 | 21–27 Ara | Ana menü, UI entegrasyonu, final build |
+
+Milestone 0 hedefi: Ep 1 gerçek dünyası (path → etkileşim → bayrak kontrolü → rüyaya geçiş) uçtan uca çalışmalı.
+
+## Kod Kuralları
+- **Dosya/klasör adları:** Mevcut dosya ve klasörlerin adlarına dokunma (`Atahan_s House.tscn`, `Character PNG_s/` vb. olduğu gibi kalır). Yeni oluşturulan dosya/klasörler mevcut projedeki gibi `PascalCase` olur ama boşluk, alt çizgi ve özel karakter içermez (`PlayerInventory.gd`, `LevelManager.gd`, `MetroDream.tscn`).
+- `class_name PascalCase` (dosya adıyla aynı). Değişken, fonksiyon ve sinyal adları `snake_case`; sinyaller geçmiş zaman (`target_neutralized`, `dream_lost`).
+- Kod tanımlayıcılarında Türkçe karakter kullanma (`gozde`, `dilara`); oyundaki metinlerde kullan.
+- `get_node("../../X")` ile uzak node erişimi yok; `@export`, grup veya sinyal kullan.
+- Ayarlanabilir değerler (`move_speed`, HP, ritim süreleri) `@export`; Ömer dengeleme yapacak.
+- `.tscn` dosyalarında büyük değişiklik yapmadan önce planını anlat. Sanat/ses dosyalarını silme, taşıma.
+- Mevcut proje yapısı ile bu dosya çelişirse mevcut kodu bozma: farkı bildir ve sor.
+
+## Çalışma Akışı
+1. İşe başlamadan önce ilgili GDD bölümünü oku ve kısa plan sun.
+2. Değişiklikten sonra projeyi MCP ile çalıştır, debug çıktısında hata kalmadığını kontrol et.
+3. Çalışan her adımdan sonra açıklayıcı mesajla commit öner.
+
+## Açık Sorular
+- [ ] `PlayerInventory` autoload mı, yoksa oyuncuya bağlı node mu? autoload
+- [ ] Kayıt/yükleme sistemi olacak mı (bölüm seçimi, checkpoint)? olacak hangi bölümdeysek (bölüm seçimi olsun.)
+- [ ] Rüyalardaki saldırılar her rüyada random mu çalışacak? evet boksörün vuruşları da, varillerin düşme sırası da, Faz 1 basmamız gerekenler, Faz 2 boss hareketleri de random olucak.
+- [ ] Ana menü ve pause menü olucak mı? evet olucak. Ana menüde "Start/Resume, Chapters, Credits, Settings(Ses kapat/aç, dil(inglizce, türkçe)), Exit ve Help" buttonları olucak. Pause menüde "Resume, Restart, Settings(sadece ses), Main Menu" buttonları olucak.
+- [ ] 3. Rüyanın Faz 1' inde kaybedebiliyor muyuz? Kaybedebiliyorsak kaybedince ne oluyor? Annemizin bir sinir barı olucak, basmamız gereken dişli/button' lara zamanında basınca dolucak,zamanında basamazsak sürekli eksilicek, bar tamamlanınca ikinci faza geçilecek, bar tamamlanana kadar devam edicek yani kaybetme olmayacak.

@@ -1,0 +1,545 @@
+[gd_scene format=3 uid="uid://siblekjjbuf4"]
+
+[ext_resource type="Script" uid="uid://cqnd8btf44ro8" path="res://CharacterMovement.gd" id="1_fgdpl"]
+[ext_resource type="Texture2D" uid="uid://cbelt1ui84t7l" path="res://Assets/Character PNG_s/Dilara.png" id="2_ipqdl"]
+[ext_resource type="Texture2D" uid="uid://1n58npavegvd" path="res://Assets/Character PNG_s/Dilara Walking Cycle Normal Clothes to Right.png" id="3_pa10k"]
+[ext_resource type="Script" uid="uid://bem85cpx2cfs8" path="res://Camera.gd" id="4_qftb3"]
+[ext_resource type="Texture2D" uid="uid://gmvvm5uu15xo" path="res://Assets/Object PNG_s/Atahan_s House/Üst Dolap Yan.png" id="5_2hs8l"]
+[ext_resource type="Texture2D" uid="uid://ccnmptxkc7pum" path="res://Assets/Object PNG_s/Atahan_s House/Üst Tezgah.png" id="5_arvqt"]
+[ext_resource type="Texture2D" uid="uid://pk81b170vl3w" path="res://Assets/Object PNG_s/Atahan_s House/Alt Tezgah Fırın.png" id="5_pa10k"]
+[ext_resource type="Texture2D" uid="uid://bhd1poh6y3870" path="res://Assets/Object PNG_s/Atahan_s House/Yan Tezgah Ön.png" id="5_wrbay"]
+[ext_resource type="Texture2D" uid="uid://ieojmoltimc8" path="res://Assets/Object PNG_s/Atahan_s House/Alt Yan Tezgah.png" id="6_qftb3"]
+[ext_resource type="Texture2D" uid="uid://bhkdvbmntbgg0" path="res://Assets/Object PNG_s/Atahan_s House/Üst Dolap Alt.png" id="7_mki4c"]
+[ext_resource type="Texture2D" uid="uid://c88ffq2nawpk2" path="res://Assets/Object PNG_s/Atahan_s House/Yan Tezgah sağ taraf.png" id="8_arvqt"]
+[ext_resource type="Texture2D" uid="uid://ksack3dusjb0" path="res://Assets/Object PNG_s/Atahan_s House/Buzdolabı Ön.png" id="8_f0xfo"]
+[ext_resource type="Texture2D" uid="uid://d4lnj48orslw5" path="res://Assets/Object PNG_s/Atahan_s House/Buzdolabı Yan.png" id="9_x7bew"]
+[ext_resource type="Texture2D" uid="uid://c7ejrxabbvp0m" path="res://Assets/Object PNG_s/Atahan_s House/Alt Tezgah Üst.png" id="12_b4slh"]
+[ext_resource type="Texture2D" uid="uid://lqgf7cfxv3mc" path="res://Assets/Object PNG_s/Atahan_s House/Alt Yan Tezgah Üst.png" id="13_2rp7j"]
+[ext_resource type="Texture2D" uid="uid://bkr885r6hx1bq" path="res://Assets/Object PNG_s/Atahan_s House/Koltuk Arka.png" id="16_sytm0"]
+[ext_resource type="Texture2D" uid="uid://qjpductkcgr4" path="res://Assets/Object PNG_s/Atahan_s House/Koltuk Üst.png" id="17_83igb"]
+[ext_resource type="Texture2D" uid="uid://co5xb8dgs86f4" path="res://Assets/Object PNG_s/Atahan_s House/Koltuk Yan.png" id="18_83igb"]
+[ext_resource type="Texture2D" uid="uid://b0ugpnv8oaaqb" path="res://Assets/Object PNG_s/Atahan_s House/Koltuk Kolluk Üst.png" id="19_ismuy"]
+[ext_resource type="Texture2D" uid="uid://cpnywj6v6hytw" path="res://Assets/Object PNG_s/Atahan_s House/Koltuk Kolluk Yan.png" id="20_0s7om"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wrbay"]
+height = 4.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_70o4a"]
+atlas = ExtResource("3_pa10k")
+region = Rect2(50, 0, 50, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_olv7e"]
+atlas = ExtResource("3_pa10k")
+region = Rect2(100, 0, 50, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cbpj3"]
+atlas = ExtResource("3_pa10k")
+region = Rect2(150, 0, 50, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yq8e1"]
+atlas = ExtResource("3_pa10k")
+region = Rect2(200, 0, 50, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_12lgf"]
+atlas = ExtResource("3_pa10k")
+region = Rect2(250, 0, 50, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jqsss"]
+atlas = ExtResource("3_pa10k")
+region = Rect2(300, 0, 50, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hpmxy"]
+atlas = ExtResource("3_pa10k")
+region = Rect2(350, 0, 50, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ohgnc"]
+atlas = ExtResource("3_pa10k")
+region = Rect2(400, 0, 50, 101)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_arvqt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ipqdl")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_70o4a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_olv7e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cbpj3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yq8e1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_12lgf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jqsss")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hpmxy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ohgnc")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 8.0
+}]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bc2c3"]
+albedo_color = Color(0, 1, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fgdpl"]
+albedo_color = Color(0, 0, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ipqdl"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pa10k"]
+albedo_color = Color(1, 0.4, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qftb3"]
+albedo_color = Color(1, 0, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wrbay"]
+albedo_color = Color(0.2192778, 0.7056041, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h7yai"]
+albedo_color = Color(1, 1, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4bby3"]
+albedo_color = Color(0, 1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6xx3v"]
+albedo_color = Color(0.5764706, 1, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q5f2g"]
+albedo_color = Color(0.40071636, 0.24438867, 0.20617509, 1)
+
+[node name="Atahan\'s House" type="Node3D" unique_id=360826822]
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=717894565]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.045448, 2.1342258, 2.680218)
+script = ExtResource("1_fgdpl")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=1914697428]
+shape = SubResource("CapsuleShape3D_wrbay")
+debug_color = Color(0.4543401, 0.52611536, 0.7480006, 0.41960785)
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="CharacterBody3D" unique_id=1103026520]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_arvqt")
+animation = &"idle"
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1744370895 node_paths=PackedStringArray("player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.461, 3.455, 5.843)
+top_level = true
+script = ExtResource("4_qftb3")
+player = NodePath("../CharacterBody3D")
+min_x = -6.461
+max_x = 34.669
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=4501330]
+transform = Transform3D(0.98444116, -0.170244, 0.04350413, 0.15806527, 0.9661357, 0.20395394, -0.07675283, -0.19390415, 0.9780134, 1.295157, 13.602575, 6.7688036)
+
+[node name="Salon" type="Node3D" parent="." unique_id=764897121]
+
+[node name="Salon Zemin" type="Node3D" parent="Salon" unique_id=932824957]
+
+[node name="Zemin Objectholder" type="CSGBox3D" parent="Salon/Salon Zemin" unique_id=2067948327]
+use_collision = true
+size = Vector3(20, 0, 10)
+
+[node name="Salon Tavan" type="Node3D" parent="Salon" unique_id=1541061524]
+
+[node name="Tavan Objectholder" type="CSGBox3D" parent="Salon/Salon Tavan" unique_id=285440937]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 0)
+size = Vector3(20, 0, 10)
+
+[node name="Salon Arka Duvar" type="Node3D" parent="Salon" unique_id=581042088]
+
+[node name="Arka Duvar Objectholder" type="CSGBox3D" parent="Salon/Salon Arka Duvar" unique_id=405435510]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -5)
+use_collision = true
+size = Vector3(20, 8, 0)
+
+[node name="Salon Sol Duvar" type="Node3D" parent="Salon" unique_id=2066976767]
+
+[node name="Sol Duvar Objectholder" type="CSGBox3D" parent="Salon/Salon Sol Duvar" unique_id=424144473]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 4, 0)
+use_collision = true
+size = Vector3(0, 8, 10)
+
+[node name="Salon Geçiş Duvarı" type="Node3D" parent="Salon" unique_id=2017516847]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0, 0)
+
+[node name="Sağ Duvar Objectholder" type="CSGBox3D" parent="Salon/Salon Geçiş Duvarı" unique_id=492325938]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -2.5)
+use_collision = true
+size = Vector3(1, 8, 5)
+
+[node name="Sağ Duvar Objectholder2" type="CSGBox3D" parent="Salon/Salon Geçiş Duvarı" unique_id=1294794168]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 3.809806)
+use_collision = true
+size = Vector3(1, 8, 2.375)
+
+[node name="Sağ Duvar Objectholder3" type="CSGBox3D" parent="Salon/Salon Geçiş Duvarı" unique_id=1310762098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.313)
+use_collision = true
+size = Vector3(1, 0, 2.625)
+
+[node name="Sağ Duvar Objectholder4" type="CSGBox3D" parent="Salon/Salon Geçiş Duvarı" unique_id=1621266053]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.688, 1.313)
+use_collision = true
+size = Vector3(1, 2.625, 2.625)
+
+[node name="Mutfak" type="Node3D" parent="Salon" unique_id=1781193838]
+
+[node name="Üst Dolap" type="Node3D" parent="Salon/Mutfak" unique_id=414173878]
+
+[node name="Üst Dolap Objectholder" type="CSGBox3D" parent="Salon/Mutfak/Üst Dolap" unique_id=195113117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 6, -3.75)
+visible = false
+use_collision = true
+size = Vector3(9, 2.5, 2.5)
+material = SubResource("StandardMaterial3D_bc2c3")
+
+[node name="Üst Dolap Yan" type="Sprite3D" parent="Salon/Mutfak/Üst Dolap" unique_id=937549545]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1, 6, -3.75)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("5_2hs8l")
+
+[node name="Üst Dolaplar Ön" type="Sprite3D" parent="Salon/Mutfak/Üst Dolap" unique_id=1650771509]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 6, -2.5)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("5_arvqt")
+
+[node name="Üst Dolap Alt" type="Sprite3D" parent="Salon/Mutfak/Üst Dolap" unique_id=955293105]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -4, 4.75, -3.75)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("7_mki4c")
+
+[node name="Buzdolabı" type="Node3D" parent="Salon/Mutfak" unique_id=401559459]
+
+[node name="Buzdolabı Objecholder" type="CSGBox3D" parent="Salon/Mutfak/Buzdolabı" unique_id=1071150966]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 2.375, -3.75)
+visible = false
+use_collision = true
+size = Vector3(3, 4.75, 2.5)
+material = SubResource("StandardMaterial3D_fgdpl")
+
+[node name="Buzdolabı Ön" type="Sprite3D" parent="Salon/Mutfak/Buzdolabı" unique_id=901021408]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 2.375, -2.5)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("8_f0xfo")
+
+[node name="Buzdolabı Yan" type="Sprite3D" parent="Salon/Mutfak/Buzdolabı" unique_id=1775275968]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 3.625, -3.75)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("9_x7bew")
+
+[node name="Tezgah" type="Node3D" parent="Salon/Mutfak" unique_id=1761821764]
+
+[node name="Tezgah Objectholder" type="CSGBox3D" parent="Salon/Mutfak/Tezgah" unique_id=1031463163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.25, -3.75)
+visible = false
+use_collision = true
+size = Vector3(4, 2.5, 2.5)
+material = SubResource("StandardMaterial3D_bc2c3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Salon/Mutfak/Tezgah" unique_id=1235228879]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.25, -3.75)
+
+[node name="Tezgah Objectholder2" type="CSGBox3D" parent="Salon/Mutfak/Tezgah" unique_id=1731704895]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.25, -2.5)
+visible = false
+use_collision = true
+size = Vector3(2, 2.5, 5)
+material = SubResource("StandardMaterial3D_bc2c3")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Salon/Mutfak/Tezgah" unique_id=1558726451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.25, -2.5)
+
+[node name="Yan Tezgah Ön" type="Sprite3D" parent="Salon/Mutfak/Tezgah" unique_id=268709212]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.25, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("5_wrbay")
+
+[node name="Tezgah ön" type="Sprite3D" parent="Salon/Mutfak/Tezgah" unique_id=563524975]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.25, -2.5)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("5_pa10k")
+
+[node name="Yan Tezgah Bulaşık makinası" type="Sprite3D" parent="Salon/Mutfak/Tezgah" unique_id=1266396175]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3, 1.25, -1.25)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("6_qftb3")
+
+[node name="Yan Tezgah Sağ Taraf" type="Sprite3D" parent="Salon/Mutfak/Tezgah" unique_id=1036852377]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1, 1.25, -2.5)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("8_arvqt")
+
+[node name="Alt Tezgah Üst" type="Sprite3D" parent="Salon/Mutfak/Tezgah" unique_id=1012659688]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -5, 2.5, -3.75)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("12_b4slh")
+
+[node name="Alt Yan Tezgah Üst" type="Sprite3D" parent="Salon/Mutfak/Tezgah" unique_id=1303959111]
+transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106855e-15, -2, 2.5, -2.5)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("13_2rp7j")
+
+[node name="Koltuk" type="Node3D" parent="Salon" unique_id=1357449874]
+
+[node name="Koltuk Arkası Objectholder" type="CSGBox3D" parent="Salon/Koltuk" unique_id=1501392961]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.25, 0)
+visible = false
+use_collision = true
+size = Vector3(6, 2.5, 0.5)
+material = SubResource("StandardMaterial3D_ipqdl")
+
+[node name="Koltuk Sağ Yanı" type="CSGBox3D" parent="Salon/Koltuk" unique_id=640875126]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0.75, -0.988)
+visible = false
+use_collision = true
+size = Vector3(1, 1.5, 1.5)
+material = SubResource("StandardMaterial3D_ipqdl")
+
+[node name="Koltuk Sol Yanı2" type="CSGBox3D" parent="Salon/Koltuk" unique_id=2084154176]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.75, -0.988)
+visible = false
+use_collision = true
+size = Vector3(1, 1.5, 1.5)
+material = SubResource("StandardMaterial3D_ipqdl")
+
+[node name="Koltuk Arka" type="Sprite3D" parent="Salon/Koltuk" unique_id=2117846112]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.25, 0.25)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("16_sytm0")
+
+[node name="Koltuk Üst" type="Sprite3D" parent="Salon/Koltuk" unique_id=1364128466]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 5, 2.5, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("17_83igb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Salon/Koltuk" unique_id=1449240790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.25, 0)
+
+[node name="Koltuk Sağ" type="Sprite3D" parent="Salon/Koltuk" unique_id=538596585]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8, 1.25, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("18_83igb")
+
+[node name="Koltuk Sol" type="Sprite3D" parent="Salon/Koltuk" unique_id=1615683090]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 1.25, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("18_83igb")
+
+[node name="Kolluk Üst" type="Sprite3D" parent="Salon/Koltuk" unique_id=1250718780]
+transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106855e-15, 7.5, 1.5, -0.988)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("19_ismuy")
+
+[node name="Kolluk Yan" type="Sprite3D" parent="Salon/Koltuk" unique_id=2088398426]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8, 0.75, -0.988)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("20_0s7om")
+
+[node name="Kolluk Üst2" type="Sprite3D" parent="Salon/Koltuk" unique_id=1715937809]
+transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106855e-15, 2.5, 1.5, -0.988)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("19_ismuy")
+
+[node name="Kolluk Yan2" type="Sprite3D" parent="Salon/Koltuk" unique_id=496173556]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 0.75, -0.988)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("20_0s7om")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Salon/Koltuk" unique_id=951498879]
+transform = Transform3D(1, 0, -8.351872e-23, 0, 1, 0, -8.351872e-23, 0, 1, 2.5, 0.7499999, -0.98800015)
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Salon/Koltuk" unique_id=1501177303]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0.75, -0.988)
+
+[node name="Televizyon Ünitesi" type="Node3D" parent="Salon" unique_id=1311223970]
+
+[node name="Koltuk Arkası Objectholder2" type="CSGBox3D" parent="Salon/Televizyon Ünitesi" unique_id=258165700]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.5, -4.25)
+use_collision = true
+size = Vector3(5, 1, 1.5)
+material = SubResource("StandardMaterial3D_pa10k")
+
+[node name="Yatak Odası" type="Node3D" parent="." unique_id=1972208343]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 0, 0)
+
+[node name="Yatak Odası Zemin" type="Node3D" parent="Yatak Odası" unique_id=1566742927]
+
+[node name="Zemin Objectholder" type="CSGBox3D" parent="Yatak Odası/Yatak Odası Zemin" unique_id=27329953]
+use_collision = true
+size = Vector3(16, 0, 10)
+
+[node name="Yatak Odası Tavan" type="Node3D" parent="Yatak Odası" unique_id=1819388063]
+
+[node name="Tavan Objectholder" type="CSGBox3D" parent="Yatak Odası/Yatak Odası Tavan" unique_id=209012615]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 0)
+use_collision = true
+size = Vector3(16, 0, 10)
+
+[node name="Yatak Odası Arka Duvar" type="Node3D" parent="Yatak Odası" unique_id=2041828610]
+
+[node name="Arka Duvar Objectholder" type="CSGBox3D" parent="Yatak Odası/Yatak Odası Arka Duvar" unique_id=1787202642]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -5)
+use_collision = true
+size = Vector3(16, 8, 0)
+
+[node name="Yatak Odası Geçiş Duvarı2" type="Node3D" parent="Yatak Odası" unique_id=2039113933]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0, 0)
+
+[node name="Sağ Duvar Objectholder" type="CSGBox3D" parent="Yatak Odası/Yatak Odası Geçiş Duvarı2" unique_id=1723810101]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -2.5)
+use_collision = true
+size = Vector3(1, 8, 5)
+
+[node name="Sağ Duvar Objectholder2" type="CSGBox3D" parent="Yatak Odası/Yatak Odası Geçiş Duvarı2" unique_id=2056673076]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 3.809806)
+use_collision = true
+size = Vector3(1, 8, 2.375)
+
+[node name="Sağ Duvar Objectholder3" type="CSGBox3D" parent="Yatak Odası/Yatak Odası Geçiş Duvarı2" unique_id=1420395195]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.313)
+use_collision = true
+size = Vector3(1, 0, 2.625)
+
+[node name="Sağ Duvar Objectholder4" type="CSGBox3D" parent="Yatak Odası/Yatak Odası Geçiş Duvarı2" unique_id=698926728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.688, 1.313)
+use_collision = true
+size = Vector3(1, 2.625, 2.625)
+
+[node name="Yatak" type="Node3D" parent="Yatak Odası" unique_id=1341007304]
+
+[node name="Yatak Objectholder" type="CSGBox3D" parent="Yatak Odası/Yatak" unique_id=780488944]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, -2)
+use_collision = true
+size = Vector3(5, 1.5, 6)
+material = SubResource("StandardMaterial3D_qftb3")
+
+[node name="Dolap" type="Node3D" parent="Yatak Odası" unique_id=810163785]
+
+[node name="Dolap Objectholder" type="CSGBox3D" parent="Yatak Odası/Dolap" unique_id=1646338823]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 3, -3)
+use_collision = true
+size = Vector3(2, 6, 4)
+material = SubResource("StandardMaterial3D_wrbay")
+
+[node name="Banyo" type="Node3D" parent="." unique_id=123445916]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33, 0, 0)
+
+[node name="Banyo Zemin" type="Node3D" parent="Banyo" unique_id=608248150]
+
+[node name="Zemin Objectholder" type="CSGBox3D" parent="Banyo/Banyo Zemin" unique_id=155088597]
+use_collision = true
+size = Vector3(10, 0, 10)
+
+[node name="Banyo Tavan" type="Node3D" parent="Banyo" unique_id=898425004]
+
+[node name="Tavan Objectholder" type="CSGBox3D" parent="Banyo/Banyo Tavan" unique_id=1732170876]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 0)
+use_collision = true
+size = Vector3(10, 0, 10)
+
+[node name="Banyo Arka Duvar" type="Node3D" parent="Banyo" unique_id=204082208]
+
+[node name="Arka Duvar Objectholder" type="CSGBox3D" parent="Banyo/Banyo Arka Duvar" unique_id=705600472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -5)
+use_collision = true
+size = Vector3(10, 8, 0)
+
+[node name="Banyo Sağ Duvar" type="Node3D" parent="Banyo" unique_id=920382059]
+
+[node name="Sağ Duvar Objectholder" type="CSGBox3D" parent="Banyo/Banyo Sağ Duvar" unique_id=1685746153]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 4, 0)
+use_collision = true
+size = Vector3(0, 8, 10)
+
+[node name="Duşakabin" type="Node3D" parent="Banyo" unique_id=1734994223]
+
+[node name="Duşakabin Objectholder" type="CSGBox3D" parent="Banyo/Duşakabin" unique_id=1437999597]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3, -3)
+use_collision = true
+size = Vector3(4, 6, 4)
+material = SubResource("StandardMaterial3D_h7yai")
+
+[node name="Çamaşır Makineleri" type="Node3D" parent="Banyo" unique_id=281868316]
+
+[node name="Çamaşır Makineleri Objectholder" type="CSGBox3D" parent="Banyo/Çamaşır Makineleri" unique_id=1533677874]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.75, 2.5, -3.75)
+use_collision = true
+size = Vector3(2.5, 5, 2.5)
+material = SubResource("StandardMaterial3D_4bby3")
+
+[node name="Lavabo" type="Node3D" parent="Banyo" unique_id=1229558085]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Banyo/Lavabo" unique_id=281932023]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 1.5, -4.25)
+use_collision = true
+size = Vector3(2, 0.5, 1.5)
+material = SubResource("StandardMaterial3D_6xx3v")
+
+[node name="Tuvalet" type="Node3D" parent="Banyo" unique_id=1526829970]
+
+[node name="Tuvalet Objectholder" type="CSGBox3D" parent="Banyo/Tuvalet" unique_id=1199726879]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 1, 2)
+use_collision = true
+size = Vector3(1.5, 0.5, 1)
+material = SubResource("StandardMaterial3D_q5f2g")

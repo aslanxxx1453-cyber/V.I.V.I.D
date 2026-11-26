@@ -1,0 +1,30 @@
+# Godot 4+ cache / imported data
+.godot/
+/android/
+
+# Export output
+/build/
+/export/
+/exports/
+*.exe
+*.pck
+*.zip
+*.dmg
+*.apk
+*.aab
+export_credentials.cfg
+
+# Mono / C# (if ever used)
+.mono/
+mono_crash.*.json
+
+# Temp files
+*.tmp
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Claude Code local (personal) settings
+.claude/settings.local.json
