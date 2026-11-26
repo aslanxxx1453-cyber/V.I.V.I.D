@@ -5,14 +5,21 @@ extends CharacterBody3D
 ## Gerekli sahne yapısı:
 ##   Path3D
 ##     └─ PathFollow3D   ← path_follow_ref
+##   Path3D (isteğe bağlı dönüş yolu)
+##     └─ PathFollow3D   ← return_path_follow
 ##   CharacterBody3D (bu script)
 ##     ├─ CollisionShape3D
 ##     └─ AnimatedSprite3D   ← sprite_3d  ("idle" ve "walk" animasyonları)
+## İki yol da AYNI yönde (soldan sağa) çizilmeli.
 
 ## Yol boyunca yürüme hızı (birim/saniye).
 @export var move_speed: float = 5.0
-## Yolun üzerindeki takipçi. Path3D'nin çocuğu olan PathFollow3D'yi buraya bağla.
+## Gidiş yolu (sağa yürürken). Path3D'nin çocuğu olan PathFollow3D'yi buraya bağla.
 @export var path_follow_ref: PathFollow3D
+## Dönüş yolu (sola yürürken). Boş bırakılırsa iki yönde de gidiş yolu kullanılır.
+@export var return_path_follow: PathFollow3D
+## Yollar arası geçişte karakterin yeni yola kayma hızı, move_speed'in katı olarak.
+@export var path_switch_speed_multiplier: float = 1.0
 ## Karakterin sprite'ı.
 @export var sprite_3d: AnimatedSprite3D
 ## Yol sağdan sola çizildiyse işaretle (sağ tuş yolda geri gitmesin).
@@ -24,6 +31,9 @@ extends CharacterBody3D
 ## false iken oyuncu girdisi yok sayılır (cutscene, diyalog vb.).
 @export var can_move: bool = true
 
+## Şu an takip edilen yol (gidiş veya dönüş).
+var _active_follow: PathFollow3D
+
 
 func _ready() -> void:
 	if sprite_3d != null and normal_frames == null:
@@ -32,6 +42,9 @@ func _ready() -> void:
 		push_error("PlayerMovement25D: path_follow_ref bağlı değil. Inspector'dan PathFollow3D'yi seç.")
 		return
 	path_follow_ref.loop = false # Yolun sonunda başa ışınlanmasın.
+	if return_path_follow != null:
+		return_path_follow.loop = false
+	_active_follow = path_follow_ref
 	_snap_progress_to_body()
 
 
@@ -53,20 +66,26 @@ func _physics_process(delta: float) -> void:
 
 
 ## input_x: -1 (sol) … 1 (sağ). Yol üzerinde ilerler ve X/Z hızını o noktaya doğru ayarlar.
+## Sağa giderken gidiş yolu, sola giderken (varsa) dönüş yolu kullanılır.
 func move_along_route(input_x: float) -> void:
 	if path_follow_ref == null:
 		velocity.x = 0.0
 		velocity.z = 0.0
 		return
 
+	_select_active_path(input_x)
+
 	var direction: float = -input_x if invert_direction else input_x
 	var delta: float = get_physics_process_delta_time()
-	path_follow_ref.progress += direction * move_speed * delta
+	_active_follow.progress += direction * move_speed * delta
 
 	# Yoldaki hedef noktaya ulaşmak için gereken X/Z hızı. Y yerçekimine kalır.
-	var target: Vector3 = path_follow_ref.global_position
-	velocity.x = (target.x - global_position.x) / delta
-	velocity.z = (target.z - global_position.z) / delta
+	var target: Vector3 = _active_follow.global_position
+	var horizontal: Vector3 = Vector3(target.x - global_position.x, 0.0, target.z - global_position.z) / delta
+	# Hız sınırı: yol değişince karakter yeni yola ışınlanmaz, yürüyerek kayar.
+	horizontal = horizontal.limit_length(move_speed * maxf(path_switch_speed_multiplier, 1.0))
+	velocity.x = horizontal.x
+	velocity.z = horizontal.z
 
 
 ## 0 = gerçek dünya kıyafeti, 1-3 = ilgili bölümün rüya kıyafeti.
@@ -96,12 +115,24 @@ func _update_animation(input_x: float) -> void:
 		sprite_3d.play(&"idle")
 
 
-## Karakterin konumuna en yakın yol noktasını bulur ve PathFollow3D'yi oraya taşır.
+## Hareket yönüne göre gidiş/dönüş yolunu seçer. Durunca son yol korunur.
+func _select_active_path(input_x: float) -> void:
+	var wanted: PathFollow3D = _active_follow
+	if input_x > 0.0:
+		wanted = path_follow_ref
+	elif input_x < 0.0 and return_path_follow != null:
+		wanted = return_path_follow
+	if wanted != _active_follow:
+		_active_follow = wanted
+		_snap_progress_to_body() # Yeni yolda karaktere en yakın noktadan başla.
+
+
+## Karakterin konumuna en yakın yol noktasını bulur ve aktif PathFollow3D'yi oraya taşır.
 func _snap_progress_to_body() -> void:
-	if path_follow_ref == null:
+	if _active_follow == null:
 		return
-	var path: Path3D = path_follow_ref.get_parent() as Path3D
+	var path: Path3D = _active_follow.get_parent() as Path3D
 	if path == null or path.curve == null:
 		return
 	var local_position: Vector3 = path.to_local(global_position)
-	path_follow_ref.progress = path.curve.get_closest_offset(local_position)
+	_active_follow.progress = path.curve.get_closest_offset(local_position)

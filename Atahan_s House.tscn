@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://siblekjjbuf4"]
 
-[ext_resource type="Script" uid="uid://cqnd8btf44ro8" path="res://CharacterMovement.gd" id="1_fgdpl"]
+[ext_resource type="Script" uid="uid://ba1hmj8bgtgh6" path="res://PlayerMovement25D.gd" id="1_vlcmi"]
 [ext_resource type="Texture2D" uid="uid://cbelt1ui84t7l" path="res://Assets/Character PNG_s/Dilara.png" id="2_ipqdl"]
 [ext_resource type="Texture2D" uid="uid://1n58npavegvd" path="res://Assets/Character PNG_s/Dilara Walking Cycle Normal Clothes to Right.png" id="3_pa10k"]
 [ext_resource type="Script" uid="uid://bem85cpx2cfs8" path="res://Camera.gd" id="4_qftb3"]
@@ -114,6 +114,9 @@ albedo_color = Color(1, 0, 1, 1)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wrbay"]
 albedo_color = Color(0.2192778, 0.7056041, 0, 1)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jqqwx"]
+albedo_color = Color(0.4509804, 0.34117648, 1, 1)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h7yai"]
 albedo_color = Color(1, 1, 0, 1)
 
@@ -126,11 +129,28 @@ albedo_color = Color(0.5764706, 1, 0, 1)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q5f2g"]
 albedo_color = Color(0.40071636, 0.24438867, 0.20617509, 1)
 
+[sub_resource type="Curve3D" id="Curve3D_d3ryr"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -9, 0.05, 2.001956, 0, 0, 0, 0, 0, 0, 1, 0.05, 1.7407551, 0, 0, 0, 0, 0, 0, 8, 0.05, 1.5961301, 0, 0, 0, 0, 0, 0, 36.02, 0.05, 1.8),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
+[sub_resource type="Curve3D" id="Curve3D_vlcmi"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -9, 0.05, 2.0124602, 0, 0, 0, 0, 0, 0, 1, 0.05, 1.1847653, 0, 0, 0, 0, 0, 0, 4.8709335, 0.05, 0.9391811, 0, 0, 0, 0, 0, 0, 12, 0.05, 0.64742637, 0, 0, 0, 0, 0, 0, 14.5, 0.05, -1.5, 0, 0, 0, 0, 0, 0, 15.5, 0.05, 1.8, 0, 0, 0, 0, 0, 0, 35.528034, 0.05, 1.7884941),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 7
+
 [node name="Atahan\'s House" type="Node3D" unique_id=360826822]
 
-[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=717894565]
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=717894565 node_paths=PackedStringArray("path_follow_ref", "return_path_follow", "sprite_3d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.045448, 2.1342258, 2.680218)
-script = ExtResource("1_fgdpl")
+script = ExtResource("1_vlcmi")
+path_follow_ref = NodePath("../Path3D/PathFollow3D")
+return_path_follow = NodePath("../ReturnPath3D/PathFollow3D")
+sprite_3d = NodePath("AnimatedSprite3D")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=1914697428]
 shape = SubResource("CapsuleShape3D_wrbay")
@@ -412,9 +432,9 @@ transform = Transform3D(1, 0, -8.351872e-23, 0, 1, 0, -8.351872e-23, 0, 1, 2.5, 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Salon/Koltuk" unique_id=1501177303]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0.75, -0.988)
 
-[node name="Televizyon Ünitesi" type="Node3D" parent="Salon" unique_id=1311223970]
+[node name="TelevizyonUnitesi" type="Node3D" parent="Salon" unique_id=1311223970]
 
-[node name="Koltuk Arkası Objectholder2" type="CSGBox3D" parent="Salon/Televizyon Ünitesi" unique_id=258165700]
+[node name="TelevizyonUnitesi" type="CSGBox3D" parent="Salon/TelevizyonUnitesi" unique_id=258165700]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.5, -4.25)
 use_collision = true
 size = Vector3(5, 1, 1.5)
@@ -485,6 +505,12 @@ material = SubResource("StandardMaterial3D_wrbay")
 [node name="Banyo" type="Node3D" parent="." unique_id=123445916]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33, 0, 0)
 
+[node name="EczaDolabı" type="Node3D" parent="Banyo" unique_id=845544080]
+transform = Transform3D(0.7636594, 0, 0, 0, 1.2550607, 0, 0, 0, 1.3251392, 4.648403, 3.755397, 0.378119)
+
+[node name="EczaDolabı" type="CSGBox3D" parent="Banyo/EczaDolabı" unique_id=1945912974]
+material = SubResource("StandardMaterial3D_jqqwx")
+
 [node name="Banyo Zemin" type="Node3D" parent="Banyo" unique_id=608248150]
 
 [node name="Zemin Objectholder" type="CSGBox3D" parent="Banyo/Banyo Zemin" unique_id=155088597]
@@ -543,3 +569,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 1, 2)
 use_collision = true
 size = Vector3(1.5, 0.5, 1)
 material = SubResource("StandardMaterial3D_q5f2g")
+
+[node name="Path3D" type="Path3D" parent="." unique_id=327954531]
+curve = SubResource("Curve3D_d3ryr")
+
+[node name="PathFollow3D" type="PathFollow3D" parent="Path3D" unique_id=1700879914]
+transform = Transform3D(0.026111068, 0, -0.99965805, 0, 1, 0, 0.99965805, 0, 0.026111068, -9, 0.05, 2.001956)
+
+[node name="ReturnPath3D" type="Path3D" parent="." unique_id=1499849349]
+curve = SubResource("Curve3D_vlcmi")
+
+[node name="PathFollow3D" type="PathFollow3D" parent="ReturnPath3D" unique_id=508544582]
+transform = Transform3D(0.082487226, 0, -0.99658847, 0, 1, 0, 0.99658847, 0, 0.082487226, -9, 0.05, 2.0124602)
+loop = false
