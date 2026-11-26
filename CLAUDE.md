@@ -1,6 +1,7 @@
 # Project: V.I.V.I.D. — Dreamers
 
 > Tam tasarım belgesi: `docs/GDD.md` (v4.2.2). Hikâye, sahne akışı, geçiş efektleri veya ses detayı gerektiğinde ÖNCE oraya bak.
+> **Öncelik:** GDD'de eksik veya hatalı kısımlar var. CLAUDE.md ile GDD çelişirse **CLAUDE.md doğrudur**, ona göre ilerle. GDD'de eksik/belirsiz bir şey görürsen Aslan'a sor. (Örnek: Ep 3 Faz 2'de ölünce GDD "Faz 1'in başından" der, doğrusu CLAUDE.md'deki "Faz 2'nin başından".)
 > Diyagramlar: `docs/images/uml_class_diagram.png`, `docs/images/flow_chart.png`, `docs/images/core_loop.png`, `docs/images/gantt_schema.png`
 
 ## Oyun Özeti
