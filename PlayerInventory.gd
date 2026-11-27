@@ -39,6 +39,8 @@ func set_flag(flag_name: StringName, value: bool) -> void:
 	if get(flag_name) == value:
 		return
 	set(flag_name, value)
+	if OS.is_debug_build():
+		print("[PlayerInventory] %s = %s" % [flag_name, value])
 	flag_changed.emit(flag_name, value)
 
 	if value and (flag_name == &"has_ether" or flag_name == &"has_towel"):

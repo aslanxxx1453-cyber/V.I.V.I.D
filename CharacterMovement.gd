@@ -1,6 +1,6 @@
 extends CharacterBody3D
 
-const SPEED = 10
+const SPEED = 5
 const JUMP_VELOCITY = 4.5
 
 # Sahne ağacındaki düğüm adın hala Sprite3D ise burayı $Sprite3D olarak değiştir
