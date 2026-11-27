@@ -6,6 +6,8 @@ extends Node
 signal flag_changed(flag_name: StringName, value: bool)
 
 const FLAG_NAMES: Array[StringName] = [
+	# Hub (her bölüm)
+	&"has_vivid_device",
 	# Ep 1
 	&"has_ether", &"has_towel", &"has_soaked_towel",
 	# Ep 2
@@ -13,6 +15,10 @@ const FLAG_NAMES: Array[StringName] = [
 	# Ep 3
 	&"has_fake_pills", &"has_meeting_docs", &"are_pills_swapped", &"are_docs_copied",
 ]
+
+# --- Hub (her bölüm) ---
+## V.I.V.I.D. masadan alındı mı? Almadan odanın kapısından çıkılamaz. Her bölüm başında sıfırlanır.
+var has_vivid_device: bool = false
 
 # --- Ep 1 ---
 var has_ether: bool = false

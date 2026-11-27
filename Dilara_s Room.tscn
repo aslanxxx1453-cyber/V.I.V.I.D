@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://dgdabjqwnvva0"]
 
+[ext_resource type="Script" uid="uid://borxrfs0p6p3r" path="res://HubController.gd" id="1_3ndjk"]
 [ext_resource type="Script" uid="uid://ba1hmj8bgtgh6" path="res://PlayerMovement25D.gd" id="1_yjrev"]
 [ext_resource type="Texture2D" uid="uid://cbelt1ui84t7l" path="res://Assets/Character PNG_s/Dilara.png" id="2_kw88b"]
 [ext_resource type="Texture2D" uid="uid://1n58npavegvd" path="res://Assets/Character PNG_s/Dilara Walking Cycle Normal Clothes to Right.png" id="3_0e4ov"]
 [ext_resource type="Script" uid="uid://bem85cpx2cfs8" path="res://Camera.gd" id="3_70a2y"]
 [ext_resource type="Texture2D" uid="uid://cv64qk0l7tc10" path="res://Assets/Object PNG_s/Dilara_s Room/Zemin.png" id="4_fbplc"]
+[ext_resource type="Script" uid="uid://blfcrj5kghwau" path="res://PlayerInteraction.gd" id="5_2pb2c"]
 [ext_resource type="Texture2D" uid="uid://bstncn7ko26tc" path="res://Assets/Object PNG_s/Dilara_s Room/Dilara Oda Tavan.png" id="5_b5r4t"]
 [ext_resource type="Texture2D" uid="uid://osxe7ue2qnv1" path="res://Assets/Object PNG_s/Dilara_s Room/Dilara Oda Arka Duvar.png" id="6_kt27i"]
 [ext_resource type="Texture2D" uid="uid://df76kli73xg20" path="res://Assets/Object PNG_s/Dilara_s Room/Dilara Oda Yan Duvar.png" id="7_6ijrg"]
@@ -23,6 +25,9 @@
 [ext_resource type="Texture2D" uid="uid://b5e1k70yvc7wr" path="res://Assets/Object PNG_s/Dilara_s Room/Dilara Oda Pano Yan.png" id="15_kt27i"]
 [ext_resource type="Texture2D" uid="uid://cbmwo1koexsiq" path="res://Assets/Object PNG_s/Dilara_s Room/Dilara Oda Ayna.png" id="18_vf2j1"]
 [ext_resource type="Texture2D" uid="uid://cily8yjvyufkk" path="res://Assets/Object PNG_s/Dilara_s Room/Dilara Oda Lamba.png" id="20_6ncup"]
+[ext_resource type="Script" uid="uid://bju1gpvqfjicb" path="res://InteractableObject.gd" id="26_jmsjc"]
+[ext_resource type="Script" uid="uid://bd833i4lvulsi" path="res://InspectObject.gd" id="27_2pb2c"]
+[ext_resource type="Script" uid="uid://cx3axtkyj0urh" path="res://SceneDoor.gd" id="28_jmsjc"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_70a2y"]
 height = 4.0
@@ -99,6 +104,9 @@ animations = [{
 "speed": 8.0
 }]
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_2i7o1"]
+radius = 1.0
+
 [sub_resource type="Curve3D" id="Curve3D_ee5j3"]
 _data = {
 "points": PackedVector3Array(0, 0, 0, 0, 0, 0, -5.0473714, 0.05000019, -2.886105, 0, 0, 0, 0, 0, 0, 0.9085612, 0.050000668, -1.8799002, 0, 0, 0, 0, 0, 0, 7.022643, 0.050000668, 0.5946913),
@@ -120,7 +128,21 @@ albedo_color = Color(0.72219366, 0.38481367, 1, 1)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_70a2y"]
 albedo_color = Color(0.92292446, 0.48651618, 0, 1)
 
-[node name="Dilara\'sRoom" type="Node3D" unique_id=1756535134]
+[sub_resource type="BoxShape3D" id="BoxShape3D_skb7t"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gxqjq"]
+size = Vector3(1.6362305, 1.6025391, 3.7758179)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2pb2c"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5bnra"]
+size = Vector3(1.2700195, 5.493286, 1)
+
+[node name="Dilara\'sRoom" type="Node3D" unique_id=1756535134 node_paths=PackedStringArray("door", "briefcase")]
+script = ExtResource("1_3ndjk")
+door = NodePath("Intearctables/Kapi")
+briefcase = NodePath("Intearctables/Canta")
+ep1_target_scene = "uid://siblekjjbuf4"
 
 [node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1467245892 node_paths=PackedStringArray("path_follow_ref", "return_path_follow", "sprite_3d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.26, 2.134, -2.75)
@@ -140,6 +162,15 @@ alpha_cut = 1
 texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_h7yai")
 animation = &"idle"
+
+[node name="PlayerInteraction" type="Node3D" parent="CharacterBody3D" unique_id=1226068518 node_paths=PackedStringArray("interact_area")]
+script = ExtResource("5_2pb2c")
+interact_area = NodePath("InteractArea")
+
+[node name="InteractArea" type="Area3D" parent="CharacterBody3D/PlayerInteraction" unique_id=192299153]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D/PlayerInteraction/InteractArea" unique_id=1422389776]
+shape = SubResource("SphereShape3D_2i7o1")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1761821580 node_paths=PackedStringArray("player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2728853, 3.4550009, 5.8432717)
@@ -426,3 +457,46 @@ pixel_size = 0.03125
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("18_vf2j1")
+
+[node name="Intearctables" type="Node3D" parent="." unique_id=1668148855]
+
+[node name="Vivid" type="Area3D" parent="Intearctables" unique_id=322500150]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4266589, -3.4386418)
+script = ExtResource("26_jmsjc")
+object_id = "dilara_vivid"
+grants_flag = "has_vivid_device"
+grant_message = "V.I.V.I.D. 'i aldım."
+empty_message = "Zaten yanımda."
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Intearctables/Vivid" unique_id=1222006423]
+shape = SubResource("BoxShape3D_skb7t")
+
+[node name="Canta" type="Area3D" parent="Intearctables" unique_id=284038051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0518932, 0, -4.7673206)
+script = ExtResource("26_jmsjc")
+object_id = "dilara_canta"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Intearctables/Canta" unique_id=662384871]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.31811523, 0.30126953, 1.1394501)
+shape = SubResource("BoxShape3D_gxqjq")
+debug_color = Color(0.67805773, 0.43588015, 0.6756905, 0.41960785)
+
+[node name="PanoEtkilesim" type="Area3D" parent="Intearctables" unique_id=1608244339]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.030042, 3.6519632, -5.709295)
+script = ExtResource("27_2pb2c")
+inspect_texture = ExtResource("13_2uw0i")
+object_id = "dilara_pano"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Intearctables/PanoEtkilesim" unique_id=1638197523]
+transform = Transform3D(3.6817513, 0, 0, 0, 2.2358425, 0, 0, 0, 3.0871427, 0, -0.8897395, 0.73159504)
+shape = SubResource("BoxShape3D_2pb2c")
+
+[node name="Kapi" type="Area3D" parent="Intearctables" unique_id=1420210887]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.455628, 0, 0)
+script = ExtResource("28_jmsjc")
+object_id = "dilara_kapi"
+required_flag = "has_vivid_device"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Intearctables/Kapi" unique_id=404573716]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3697753, 2.654345, 0)
+shape = SubResource("BoxShape3D_5bnra")

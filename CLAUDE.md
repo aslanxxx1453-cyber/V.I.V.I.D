@@ -35,6 +35,7 @@
 **İletişim kuralı:** Dream controller'lar, interaction ve inventory birbirini doğrudan çağırmaz; LevelManager ve sinyaller üzerinden haberleşir.
 
 ## Bayraklar (PlayerInventory) — isimler sabit
+- **Hub (her bölüm):** `has_vivid_device` (V.I.V.I.D. masada durur; almadan odanın kapısı açılmaz, her bölüm başında sıfırlanır)
 - **Ep 1:** `has_ether`, `has_towel`, `has_soaked_towel` (eter + havlu arka planda birleşir)
 - **Ep 2:** `has_drink`, `is_guard_distracted`, `has_vip_sedative`
 - **Ep 3:** `has_fake_pills` (**bölüm başında true**), `has_meeting_docs`, `are_pills_swapped`, `are_docs_copied`
@@ -80,6 +81,7 @@ Milestone 0 hedefi: Ep 1 gerçek dünyası (path → etkileşim → bayrak kontr
 - `PlayerInteraction.gd`: alandaki en yakın nesneyi seçer, `interact` ile etkileşir.
 - `TargetNPC.gd`: bayrak yoksa "Şu an yapamazsın.", varsa uyutur → `LevelManager.load_dream_scene()`.
 - Atahan'ın evi: Dolap → `has_towel`, EczaDolabı → `has_ether`, Atahan (koltuk) → `has_soaked_towel` ister → `MetroDream.tscn` (geçici placeholder).
+- Hub (Dilara'nın odası, 27 Kas): ana sahne. `HubController.gd` (kök node) bölüme göre kapı hedefi / çanta mesajı / kırmızı X'leri kurar. Masadaki V.I.V.I.D. → `has_vivid_device`; `SceneDoor.gd` kapısı bu bayrak olmadan açılmaz ("Bir şey unuttum."), açılınca `LevelManager.change_reality_scene()` ile Atahan'ın evine geçer. Pano `InspectObject.gd`: görseli ekranın ortasında panel olarak açar (kamera hareket etmez). Çanta ve V.I.V.I.D. şimdilik geçici kutu.
 
 **Bilinen / ertelenenler:**
 - Yol noktaları ve etkileşim alanlarının konum/boyutları Rüzgar ile düzeltilecek — bunlara takılma, sadece çalışıp çalışmadığını kontrol et.

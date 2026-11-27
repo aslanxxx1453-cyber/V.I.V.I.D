@@ -1,0 +1,74 @@
+class_name HubController
+extends Node3D
+## Dilara'nın odası (hub). Oda kök node'una bağlanır.
+## LevelManager.current_episode'a göre odayı kurar: kapının hedef sahnesi, panodaki kırmızı X'ler,
+## çantanın mesajı ve bölüme özel görünen/gizlenen node'lar.
+## Akış (her bölüm): V.I.V.I.D. masadan alınır (has_vivid_device) → kapı açılır. Pano ve çanta isteğe bağlı.
+
+## Odanın kapısı.
+@export var door: SceneDoor
+## Çanta (Ep 2'de kapalı, "Nothing here").
+@export var briefcase: InteractableObject
+
+@export_group("Kapının hedef sahneleri")
+@export_file("*.tscn") var ep1_target_scene: String = ""
+@export_file("*.tscn") var ep2_target_scene: String = ""
+@export_file("*.tscn") var ep3_target_scene: String = ""
+
+@export_group("Çanta mesajları")
+@export var ep1_briefcase_message: String = "Atahan'ın hisse devir belgeleri. Bu gece imzalanacak."
+@export var ep2_briefcase_message: String = "Nothing here"
+@export var ep3_briefcase_message: String = "V.I.V.I.D. yan etkiler formu..."
+
+@export_group("Pano")
+## Atahan'ın fotoğrafındaki kırmızı X (Ep 2 ve 3'te görünür).
+@export var atahan_red_x: Node3D
+## Halil'in fotoğrafındaki kırmızı X (Ep 3'te görünür).
+@export var halil_red_x: Node3D
+
+@export_group("Bölüme özel node'lar")
+## Sadece o bölümde görünür (örn. Ep 1'de açık çanta, Ep 2'de kapalı çanta, masadaki imzalı belgeler).
+@export var ep1_only_nodes: Array[Node3D] = []
+@export var ep2_only_nodes: Array[Node3D] = []
+@export var ep3_only_nodes: Array[Node3D] = []
+
+
+func _ready() -> void:
+	setup_room(LevelManager.current_episode)
+
+
+func setup_room(episode_id: int) -> void:
+	if door != null:
+		door.target_scene_path = _pick(episode_id, ep1_target_scene, ep2_target_scene, ep3_target_scene)
+	else:
+		push_error("HubController: door bağlı değil.")
+
+	if briefcase != null:
+		briefcase.empty_message = _pick(episode_id, ep1_briefcase_message, ep2_briefcase_message, ep3_briefcase_message)
+
+	_set_visible(atahan_red_x, episode_id >= 2)
+	_set_visible(halil_red_x, episode_id >= 3)
+	for node: Node3D in ep1_only_nodes:
+		_set_visible(node, episode_id == 1)
+	for node: Node3D in ep2_only_nodes:
+		_set_visible(node, episode_id == 2)
+	for node: Node3D in ep3_only_nodes:
+		_set_visible(node, episode_id == 3)
+
+	if OS.is_debug_build():
+		print("[HubController] Oda Ep %d için kuruldu" % episode_id)
+
+
+func _pick(episode_id: int, ep1_value: String, ep2_value: String, ep3_value: String) -> String:
+	match episode_id:
+		2:
+			return ep2_value
+		3:
+			return ep3_value
+		_:
+			return ep1_value
+
+
+func _set_visible(node: Node3D, value: bool) -> void:
+	if node != null:
+		node.visible = value

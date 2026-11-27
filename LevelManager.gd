@@ -41,6 +41,17 @@ func start_episode(episode_id: int) -> void:
 	PlayerInventory.reset_episode_flags(episode_id)
 
 
+## Gerçek dünya sahneleri arası geçiş (örn. Dilara'nın odası → Atahan'ın evi). SceneDoor çağırır.
+## TODO (W14): Kıyafet hışırtısı, kapı kapanma ve araba motoru sesleri (GDD §4.2).
+func change_reality_scene(scene_path: String) -> void:
+	if is_transitioning or is_in_dream:
+		return
+	if not ResourceLoader.exists(scene_path):
+		push_error("LevelManager: Sahne bulunamadı: %s" % scene_path)
+		return
+	await _change_scene_with_fade(scene_path)
+
+
 ## TargetNPC uyutulunca çağırır. Gerçek dünya sahnesini kaydeder, rüya sahnesine geçer.
 func load_dream_scene(scene_path: String) -> void:
 	if is_transitioning:
