@@ -10,6 +10,13 @@ signal dream_lost
 signal dream_restarted
 signal reality_returned
 signal transition_finished
+signal episode_completed(episode_id: int)
+
+## Hub sahnesi (Dilara'nın odası). Bölüm bitince buraya dönülür.
+const HUB_SCENE_PATH: String = "res://Dilara_s Room.tscn"
+const LAST_EPISODE: int = 3
+## preload: autoload, global sınıf listesi güncellenmeden de LoseScreen'i bulabilsin.
+const LoseScreenScript = preload("res://LoseScreen.gd")
 
 ## Siyah ekrana kararma / açılma süresi (saniye).
 @export var fade_duration: float = 0.6
@@ -22,14 +29,32 @@ var current_dream_path: String = ""
 ## Rüyadan dönülecek gerçek dünya sahnesi (rüyaya girerken kaydedilir).
 var reality_scene_path: String = ""
 var is_transitioning: bool = false
+## Rüya içi kayıt noktası. 0 = baştan. Ep 3'te Faz 2'ye geçince BossDreamController 2 yapar;
+## restart_dream() sonrası yeni sahne bunu okuyup Faz 2'den başlar.
+var dream_checkpoint: int = 0
 
 var _fade_layer: CanvasLayer
 var _fade_rect: ColorRect
+var _lose_screen: LoseScreenScript
 
 
 func _ready() -> void:
+	# Lose screen açıkken oyun duraklatılır; geçiş efektleri yine de çalışsın.
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	_create_fade_overlay()
+	_lose_screen = LoseScreenScript.new()
+	_lose_screen.retry_pressed.connect(_on_lose_screen_retry_pressed)
+	add_child(_lose_screen)
 	PlayerInventory.reset_episode_flags(current_episode)
+
+
+## Sadece debug build: rüyadayken F9 → lose screen (test kısayolu, oyunda yok).
+func _unhandled_input(event: InputEvent) -> void:
+	if not OS.is_debug_build() or not is_in_dream:
+		return
+	var key_event: InputEventKey = event as InputEventKey
+	if key_event != null and key_event.pressed and not key_event.echo and key_event.keycode == KEY_F9:
+		show_lose_screen()
 
 
 ## Yeni bölüme başlarken çağrılır (hub / bölüm seçimi).
@@ -38,6 +63,7 @@ func start_episode(episode_id: int) -> void:
 	is_in_dream = false
 	current_dream_path = ""
 	reality_scene_path = ""
+	dream_checkpoint = 0
 	PlayerInventory.reset_episode_flags(episode_id)
 
 
@@ -65,6 +91,7 @@ func load_dream_scene(scene_path: String) -> void:
 		reality_scene_path = current_scene.scene_file_path
 
 	current_dream_path = scene_path
+	dream_checkpoint = 0
 	is_in_dream = true # Yeni sahnenin _ready'si doğru değeri görsün diye geçişten önce.
 	await _change_scene_with_fade(scene_path)
 	dream_entered.emit(scene_path)
@@ -83,12 +110,19 @@ func play_transition() -> void:
 	transition_finished.emit()
 
 
-## Rüya kontrolcüleri kaybedince çağırır.
-## TODO (W11): Ortak lose screen UI + "lose sting" sesi. Şimdilik doğrudan yeniden başlatır.
+## Rüya kontrolcüleri kaybedince çağırır: oyunu duraklatır, ortak lose screen'i açar.
+## "Tekrar Dene" → restart_dream().
 func show_lose_screen() -> void:
-	if not is_in_dream or is_transitioning:
+	if not is_in_dream or is_transitioning or _lose_screen.is_open:
 		return
+	get_tree().paused = true
 	dream_lost.emit()
+	_lose_screen.open()
+
+
+func _on_lose_screen_retry_pressed() -> void:
+	_lose_screen.close()
+	get_tree().paused = false
 	restart_dream()
 
 
@@ -101,7 +135,25 @@ func restart_dream() -> void:
 	dream_restarted.emit()
 
 
-## Rüya kazanılınca çağrılır: kaydedilen gerçek dünya sahnesine döner.
+## Rüya kazanılınca dream controller çağırır: (cutscene) → sonraki bölüm → Dilara'nın odası.
+## TODO (W14): Bölüm sonu cutscene'i (Ep 1/2 taksi, Ep 3 final) burada oynatılacak.
+## TODO (W15): Ep 3 sonrası jenerik → ana menü.
+func complete_episode() -> void:
+	if not is_in_dream or is_transitioning:
+		return
+	var finished_episode: int = current_episode
+	is_in_dream = false
+	current_dream_path = ""
+	dream_checkpoint = 0
+	episode_completed.emit(finished_episode)
+	if finished_episode >= LAST_EPISODE:
+		push_warning("LevelManager: Final cutscene ve ana menü henüz yok, hub'a dönülüyor.")
+	else:
+		start_episode(finished_episode + 1)
+	await _change_scene_with_fade(HUB_SCENE_PATH)
+
+
+## Rüyadan kaydedilen gerçek dünya sahnesine döner (şu an bölüm akışında kullanılmıyor).
 func return_to_reality() -> void:
 	if not is_in_dream or is_transitioning:
 		return
