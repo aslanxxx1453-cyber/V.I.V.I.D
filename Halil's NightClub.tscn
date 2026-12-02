@@ -1,0 +1,176 @@
+[gd_scene format=3 uid="uid://djo8y7l4dq4sb"]
+
+[ext_resource type="Script" uid="uid://cqnd8btf44ro8" path="res://CharacterMovement.gd" id="1_bykgd"]
+[ext_resource type="Texture2D" uid="uid://cbelt1ui84t7l" path="res://Assets/Character PNG's/Dilara.png" id="2_b1woj"]
+[ext_resource type="Texture2D" uid="uid://1n58npavegvd" path="res://Assets/Character PNG's/Dilara Walking Cycle Normal Clothes to Right.png" id="3_fi0ci"]
+[ext_resource type="Script" uid="uid://bem85cpx2cfs8" path="res://Camera.gd" id="4_7artc"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_keqyc"]
+height = 4.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_70o4a"]
+atlas = ExtResource("3_fi0ci")
+region = Rect2(50, 0, 50, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_olv7e"]
+atlas = ExtResource("3_fi0ci")
+region = Rect2(100, 0, 50, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cbpj3"]
+atlas = ExtResource("3_fi0ci")
+region = Rect2(150, 0, 50, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yq8e1"]
+atlas = ExtResource("3_fi0ci")
+region = Rect2(200, 0, 50, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_12lgf"]
+atlas = ExtResource("3_fi0ci")
+region = Rect2(250, 0, 50, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jqsss"]
+atlas = ExtResource("3_fi0ci")
+region = Rect2(300, 0, 50, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hpmxy"]
+atlas = ExtResource("3_fi0ci")
+region = Rect2(350, 0, 50, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ohgnc"]
+atlas = ExtResource("3_fi0ci")
+region = Rect2(400, 0, 50, 101)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ckh1k"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_b1woj")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_70o4a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_olv7e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cbpj3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yq8e1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_12lgf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jqsss")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hpmxy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ohgnc")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 8.0
+}]
+
+[node name="Halil\'s NightClub" type="Node3D" unique_id=331569784]
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=983910651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.339909, 2.1342258, 2.680218)
+script = ExtResource("1_bykgd")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=539158347]
+shape = SubResource("CapsuleShape3D_keqyc")
+debug_color = Color(0.4543401, 0.52611536, 0.7480006, 0.41960785)
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="CharacterBody3D" unique_id=1225517177]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_ckh1k")
+animation = &"idle"
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=845640093]
+transform = Transform3D(0.98444116, -0.170244, 0.04350413, 0.15806527, 0.9661357, 0.20395394, -0.07675283, -0.19390415, 0.9780134, 1.295157, 13.602575, 6.7688036)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=453479738 node_paths=PackedStringArray("player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.383596, 3.455, 9.08787)
+top_level = true
+script = ExtResource("4_7artc")
+player = NodePath("../CharacterBody3D")
+min_x = -17.651
+max_x = 38.447
+
+[node name="Ana Mekan" type="Node3D" parent="." unique_id=2030345729]
+
+[node name="Ana Mekan Zemin" type="Node3D" parent="Ana Mekan" unique_id=2120370361]
+
+[node name="Zemin Objectholder" type="CSGBox3D" parent="Ana Mekan/Ana Mekan Zemin" unique_id=492855700]
+use_collision = true
+size = Vector3(40, 0, 15)
+
+[node name="Ana Mekan Arka Duvar" type="Node3D" parent="Ana Mekan" unique_id=1119212683]
+
+[node name="Arka Duvar Objectholder" type="CSGBox3D" parent="Ana Mekan/Ana Mekan Arka Duvar" unique_id=1240303662]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -7.5)
+use_collision = true
+size = Vector3(40, 10, 0)
+
+[node name="Ana Mekan Sol Duvar" type="Node3D" parent="Ana Mekan" unique_id=1160325909]
+
+[node name="Sol Duvar Objectholder" type="CSGBox3D" parent="Ana Mekan/Ana Mekan Sol Duvar" unique_id=612866814]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 5, 0)
+use_collision = true
+size = Vector3(0, 10, 15)
+
+[node name="Ana Mekan Sağ Duvar" type="Node3D" parent="Ana Mekan" unique_id=811748213]
+
+[node name="Sağ Duvar Objectholder" type="CSGBox3D" parent="Ana Mekan/Ana Mekan Sağ Duvar" unique_id=1086633259]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 5, -3.75)
+use_collision = true
+size = Vector3(1, 10, 7.5)
+
+[node name="Sağ Duvar Objectholder2" type="CSGBox3D" parent="Ana Mekan/Ana Mekan Sağ Duvar" unique_id=246215956]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 5, 5.063)
+use_collision = true
+size = Vector3(1, 10, 4.875)
+
+[node name="Sağ Duvar Objectholder3" type="CSGBox3D" parent="Ana Mekan/Ana Mekan Sağ Duvar" unique_id=1418751846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 0, 1.313)
+use_collision = true
+size = Vector3(1, 0, 2.625)
+
+[node name="Sağ Duvar Objectholder4" type="CSGBox3D" parent="Ana Mekan/Ana Mekan Sağ Duvar" unique_id=250108020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 7.688, 1.313)
+use_collision = true
+size = Vector3(1, 4.625, 2.625)
+
+[node name="Vip Oda" type="Node3D" parent="." unique_id=1394795865]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31, 0, 0)
+
+[node name="Vip Zemin" type="Node3D" parent="Vip Oda" unique_id=1540727403]
+
+[node name="Zemin Objectholder" type="CSGBox3D" parent="Vip Oda/Vip Zemin" unique_id=1738172242]
+use_collision = true
+size = Vector3(20, 0, 15)
+
+[node name="Vip Arka Duvar" type="Node3D" parent="Vip Oda" unique_id=1031753937]
+
+[node name="Arka Duvar Objectholder" type="CSGBox3D" parent="Vip Oda/Vip Arka Duvar" unique_id=1986355123]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -7.5)
+use_collision = true
+size = Vector3(20, 10, 0)
+
+[node name="Vip Sağ Duvar" type="Node3D" parent="Vip Oda" unique_id=1510603487]
+
+[node name="Sağ Duvar Objectholder" type="CSGBox3D" parent="Vip Oda/Vip Sağ Duvar" unique_id=955030952]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 5, 0)
+use_collision = true
+size = Vector3(0, 10, 15)
