@@ -63,19 +63,19 @@
 | Hafta | Tarih | İş |
 |---|---|---|
 | W9–W10 | 9–22 Kas | Gerçek dünya mekanikleri (path, etkileşim, bayraklar) — ✅ bitti (26 Kas) |
-| W11 | 23–29 Kas | Rüya 1 (boks) — **şu an burası** |
-| W12 | 30 Kas–6 Ara | Rüya 2 (platformer) |
+| W11 | 23–29 Kas | Rüya 1 (boks) — ✅ bitti (2 Ara) |
+| W12 | 30 Kas–6 Ara | Rüya 2 (platformer) — **şu an burası** |
 | W13 | 7–13 Ara | Rüya 3 (boss) |
 | W14 | 14–20 Ara | Cutscene render + motor entegrasyonu |
 | W15 | 21–27 Ara | Ana menü, UI entegrasyonu, final build |
 
 Milestone 0 hedefi: Ep 1 gerçek dünyası (path → etkileşim → bayrak kontrolü → rüyaya geçiş) uçtan uca çalışmalı. ✅ **Tamamlandı (26 Kas 2026).**
 
-## Durum (son güncelleme: 26 Kas 2026)
+## Durum (son güncelleme: 2 Ara 2026)
 **Bitenler (Milestone 0):**
 - Input Map: `move_left` (A, ←), `move_right` (D, →), `interact` (E). Autoload: `PlayerInventory` (üstte), `LevelManager`.
 - `PlayerInventory.gd`: 10 bayrak, `set_flag/get_flag/check_requirement`, eter + havlu → ıslak havlu otomatik birleşir. Debug build'de bayrak değişimlerini Output'a yazar.
-- `LevelManager.gd`: `load_dream_scene`, `play_transition` (kodla oluşturulan siyah fade), `show_lose_screen` (şimdilik direkt restart), `restart_dream`, `return_to_reality`, `start_episode`.
+- `LevelManager.gd`: `load_dream_scene`, `play_transition` (kodla oluşturulan siyah fade), `show_lose_screen`, `restart_dream`, `return_to_reality`, `start_episode`.
 - `PlayerMovement25D.gd`: PathFollow3D üzerinde hareket + isteğe bağlı dönüş yolu (`return_path_follow`, sola giderken kullanılır). Dilara'nın odası ve Atahan'ın evinde bağlı.
 - `InteractableObject.gd`: "E" yazısıyla vurgu, bayrak verir/kontrol eder, `grant/locked/empty_message` (geçici Label3D mesaj). Her nesne bayrağını bir kez verir.
 - `PlayerInteraction.gd`: alandaki en yakın nesneyi seçer, `interact` ile etkileşir.
@@ -83,17 +83,24 @@ Milestone 0 hedefi: Ep 1 gerçek dünyası (path → etkileşim → bayrak kontr
 - Atahan'ın evi: Dolap → `has_towel`, EczaDolabı → `has_ether`, Atahan (koltuk) → `has_soaked_towel` ister → `MetroDream.tscn` (geçici placeholder).
 - Hub (Dilara'nın odası, 27 Kas): ana sahne. `HubController.gd` (kök node) bölüme göre kapı hedefi / çanta mesajı / kırmızı X'leri kurar. Masadaki V.I.V.I.D. → `has_vivid_device`; `SceneDoor.gd` kapısı bu bayrak olmadan açılmaz ("Bir şey unuttum."), açılınca `LevelManager.change_reality_scene()` ile Atahan'ın evine geçer. Pano `InspectObject.gd`: görseli ekranın ortasında panel olarak açar (kamera hareket etmez). Çanta ve V.I.V.I.D. şimdilik geçici kutu.
 
+**Bitenler (W11 — Rüya 1):**
+- Input Map: `dodge_left` (A, ←), `dodge_right` (D, →), `counter_punch` (Space, sol tık).
+- `LoseScreen.gd`: ortak kaybetme ekranı, LevelManager kodla oluşturur. `show_lose_screen()` oyunu duraklatır → "Tekrar Dene" → `restart_dream()`. Lose sting: `res://Assets/Audio/LoseSting.ogg` (dosya gelince otomatik çalar).
+- `LevelManager`: `dream_checkpoint` (Ep 3 Faz 2 restart için), `complete_episode()` (rüya kazanılınca → sonraki bölüm → Dilara'nın odası; cutscene TODO W14), `debug_register_dream()` (rüya sahnesi F6 ile açılınca), debug build'de rüyadayken F9 → lose screen.
+- `BoxingDreamController.gd` (kurallar) + `BoxingDreamView.gd` (görüntü, sinyalleri dinler). `MetroDream.tscn` sahnesi editörde kuruldu (placeholder ColorRect'ler). Rüzgar'ın sprite'ları `Popsie/Sprite` ve `Dilara/Sprite` AnimatedSprite2D'lerine; animasyon adları `BoxingDreamView.gd` başında.
+- `Halil's NightClub.tscn` ve `Gözde's Office.tscn` iskeletleri eklendi; hub kapısı Ep 2/3'te bunlara açılır.
+
 **Bilinen / ertelenenler:**
 - Yol noktaları ve etkileşim alanlarının konum/boyutları Rüzgar ile düzeltilecek — bunlara takılma, sadece çalışıp çalışmadığını kontrol et.
-- Ortak lose screen UI + "lose sting" sesi yok (W11'de). Bölüme özel geçiş efektleri yok (W14).
+- Bölüme özel geçiş efektleri ve bölüm sonu cutscene'leri yok (W14). Lose screen görünümü geçici (UI ekibi W15).
+- Sahneler (oda, rüya) kodla değil editörde kurulur; script'ler sadece sahnedeki node'ları `@export` ile kullanır.
 - Mesajlar geçici Label3D; UI ekibinin mesaj kutusuyla değişecek. Metinler `tr()` ile sarılı, çeviri dosyası henüz yok.
 - Eski `CharacterMovement.gd` / `CharacterPathMovement.gd` artık hiçbir sahnede kullanılmıyor (silinmedi).
 
-**Sıradaki adım (W11 — Rüya 1, boks):**
-1. Ortak lose screen + restart sistemi (Milestone 1 şartı; üç rüyada da kullanılacak).
-2. `BoxingDreamController.gd`: `player_hp`, `boss_hp`, `dodge_state`, `dodge_left/right()`, `counter_punch()`, `on_player_defeated()`; Popsie Man'in vuruşları random.
-3. Input Map: `dodge_left` (A), `dodge_right` (D), `counter_punch` (Space + sol tık).
-4. `MetroDream.tscn` placeholder'ını gerçek boks sahnesiyle değiştir; kazanınca `LevelManager.return_to_reality()`.
+**Sıradaki adım (W12 — Rüya 2, platformer):**
+1. `PlatformerDreamController.gd`: ritim zıplama (Yeşil=1, Sarı=2, Kırmızı=3 platform), rastgele fıçılar, şeker sayacı, köpük.
+2. Kazanma/kaybetme: fıçı çarpması veya sayaç dolmadan tepeye ulaşma → lose screen; sayaç doluyken Halil → `complete_episode()`.
+3. Halil'in kulübü (gerçek dünya bulmacası: `has_drink` → `is_guard_distracted` → `has_vip_sedative`).
 
 ## Kod Kuralları
 - **Dosya/klasör adları:** Mevcut dosya ve klasörlerin adlarına dokunma (`Atahan_s House.tscn`, `Character PNG_s/` vb. olduğu gibi kalır). Yeni oluşturulan dosya/klasörler mevcut projedeki gibi `PascalCase` olur ama boşluk, alt çizgi ve özel karakter içermez (`PlayerInventory.gd`, `LevelManager.gd`, `MetroDream.tscn`).

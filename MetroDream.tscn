@@ -1,12 +1,130 @@
 [gd_scene format=3 uid="uid://digtuoiwf5l7w"]
 
+[ext_resource type="Script" uid="uid://c7sbx6qp32apg" path="res://BoxingDreamController.gd" id="1_0fpla"]
+[ext_resource type="Script" uid="uid://bd2kj3a8itq2u" path="res://BoxingDreamView.gd" id="2_5svrs"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_skb7t"]
+bg_color = Color(8.278489e-06, 0.65461004, 0.8716204, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5bnra"]
+bg_color = Color(0.8821055, 0.48222053, 9.62615e-07, 1)
+
 [node name="MetroDream" type="Node2D" unique_id=1465080573]
+script = ExtResource("1_0fpla")
 
-[node name="Label" type="Label" parent="." unique_id=263016864]
-offset_right = 40.0
-offset_bottom = 23.0
-text = "Rüya 1 (geçici)
-"
+[node name="View" type="Node2D" parent="." unique_id=105248704 node_paths=PackedStringArray("controller", "popsie_root", "popsie_sprite", "left_telegraph", "right_telegraph", "dilara_root", "dilara_sprite", "player_hp_bar", "boss_hp_bar", "status_label", "flash_rect")]
+script = ExtResource("2_5svrs")
+controller = NodePath("..")
+popsie_root = NodePath("Popsie")
+popsie_sprite = NodePath("Popsie/Sprite")
+left_telegraph = NodePath("Popsie/LeftGlove")
+right_telegraph = NodePath("Popsie/RightGlove")
+dilara_root = NodePath("Dilara")
+dilara_sprite = NodePath("Dilara/Sprite")
+player_hp_bar = NodePath("HUD/PlayerHpBar")
+boss_hp_bar = NodePath("HUD/BossHpBar")
+status_label = NodePath("HUD/StatusLabel")
+flash_rect = NodePath("HUD/FlashRect")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=485005601]
-scale = Vector2(3.006165, -4.0757756)
+[node name="Background" type="ColorRect" parent="View" unique_id=1176658377]
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+color = Color(0.12156863, 0.078431375, 0.18039216, 1)
+
+[node name="Popsie" type="Node2D" parent="View" unique_id=693495829]
+position = Vector2(576, 270)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="View/Popsie" unique_id=874126475]
+
+[node name="Body" type="ColorRect" parent="View/Popsie" unique_id=2142725599]
+offset_left = -120.0
+offset_top = -170.0
+offset_right = 120.0
+offset_bottom = 169.60437
+scale = Vector2(1, 0.98644197)
+mouse_filter = 2
+color = Color(0.8509804, 0.54901963, 0.3019608, 1)
+
+[node name="LeftGlove" type="ColorRect" parent="View/Popsie" unique_id=2056553208]
+offset_left = -215.0
+offset_top = -85.0
+offset_right = -125.0
+offset_bottom = 5.0
+mouse_filter = 2
+color = Color(0.9019608, 0.14901961, 0.14901961, 1)
+
+[node name="RightGlove" type="ColorRect" parent="View/Popsie" unique_id=655123458]
+offset_left = 125.0
+offset_top = -85.0
+offset_right = 215.0
+offset_bottom = 5.0
+mouse_filter = 2
+color = Color(0.9019608, 0.14901961, 0.14901961, 1)
+
+[node name="Dilara" type="Node2D" parent="View" unique_id=1410231201]
+position = Vector2(576, 530)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="View/Dilara" unique_id=720841931]
+
+[node name="Body" type="ColorRect" parent="View/Dilara" unique_id=1555432618]
+offset_left = -75.0
+offset_top = -115.0
+offset_right = 75.0
+offset_bottom = 115.0
+mouse_filter = 2
+color = Color(0.2509804, 0.4509804, 0.9490196, 1)
+
+[node name="HUD" type="CanvasLayer" parent="View" unique_id=203864670]
+layer = 10
+
+[node name="PlayerHpLabel" type="Label" parent="View/HUD" unique_id=885344942]
+offset_left = 32.0
+offset_top = 16.0
+offset_right = 194.0
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 24
+text = "Zenta Woman"
+
+[node name="PlayerHpBar" type="ProgressBar" parent="View/HUD" unique_id=1755278984]
+offset_left = 32.0
+offset_top = 52.0
+offset_right = 452.0
+offset_bottom = 80.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_skb7t")
+value = 100.0
+show_percentage = false
+
+[node name="BossHpLabel" type="Label" parent="View/HUD" unique_id=450484599]
+offset_left = 700.0
+offset_top = 16.0
+offset_right = 835.0
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 24
+text = "Popsie Man"
+
+[node name="BossHpBar" type="ProgressBar" parent="View/HUD" unique_id=893843203]
+offset_left = 700.0
+offset_top = 52.0
+offset_right = 1120.0
+offset_bottom = 80.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_5bnra")
+value = 100.0
+show_percentage = false
+
+[node name="StatusLabel" type="Label" parent="View/HUD" unique_id=150825708]
+offset_left = 276.0
+offset_top = 90.0
+offset_right = 876.0
+offset_bottom = 190.0
+theme_override_font_sizes/font_size = 72
+horizontal_alignment = 1
+
+[node name="FlashRect" type="ColorRect" parent="View/HUD" unique_id=1885903949]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0)

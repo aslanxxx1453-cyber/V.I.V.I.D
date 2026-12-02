@@ -97,6 +97,17 @@ func load_dream_scene(scene_path: String) -> void:
 	dream_entered.emit(scene_path)
 
 
+## Sadece debug build: rüya sahnesi editörden doğrudan (F6) açıldıysa onu rüya olarak kaydeder,
+## böylece lose screen / restart / complete_episode test edilebilir. Dream controller'lar _ready'de çağırır.
+func debug_register_dream(scene_path: String) -> void:
+	if not OS.is_debug_build() or is_in_dream:
+		return
+	is_in_dream = true
+	current_dream_path = scene_path
+	dream_checkpoint = 0
+	print("[LevelManager] DEBUG: Rüya sahnesi doğrudan açıldı, rüya olarak kaydedildi: %s" % scene_path)
+
+
 ## Temel geçiş: siyaha karar, bekle, aç. Sahne değiştirmez.
 ## TODO (W14): Bölüme özel efektler (zoom, flaş, ses) — GDD §4.2 sırasına göre.
 func play_transition() -> void:
