@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bkspn6pm6t6yd"
+path="res://.godot/imported/3. Rüya Buhar Salma Sesi.mp3-2b4d4092f7025e5895775aa4f76caa3e.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sounds/3. Rüya Buhar Salma Sesi.mp3"
+dest_files=["res://.godot/imported/3. Rüya Buhar Salma Sesi.mp3-2b4d4092f7025e5895775aa4f76caa3e.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

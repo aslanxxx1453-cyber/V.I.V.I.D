@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bkc16oc8uvfp0"
+path="res://.godot/imported/Daktilo Sesi.mp3-c406f06767ae56e1a200af870443a879.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sounds/Daktilo Sesi.mp3"
+dest_files=["res://.godot/imported/Daktilo Sesi.mp3-c406f06767ae56e1a200af870443a879.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

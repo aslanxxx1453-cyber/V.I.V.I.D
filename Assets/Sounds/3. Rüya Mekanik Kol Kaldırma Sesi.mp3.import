@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://d37i14rdnedey"
+path="res://.godot/imported/3. Rüya Mekanik Kol Kaldırma Sesi.mp3-e4199611475ad0bf220fd1f3c4c7b5be.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sounds/3. Rüya Mekanik Kol Kaldırma Sesi.mp3"
+dest_files=["res://.godot/imported/3. Rüya Mekanik Kol Kaldırma Sesi.mp3-e4199611475ad0bf220fd1f3c4c7b5be.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

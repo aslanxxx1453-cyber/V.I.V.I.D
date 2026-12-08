@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://chw5s356dkg23"
+path="res://.godot/imported/2. Rüya Retro Kaybetme Sesi.mp3-539ea1c0b2e69e79abd7057185ca289b.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sounds/2. Rüya Retro Kaybetme Sesi.mp3"
+dest_files=["res://.godot/imported/2. Rüya Retro Kaybetme Sesi.mp3-539ea1c0b2e69e79abd7057185ca289b.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://p6st7ritjpya"
+path="res://.godot/imported/2. Rüya Zıplama Sesi.mp3-15ca56d3be25e72141e0c07a323a7b5f.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sounds/2. Rüya Zıplama Sesi.mp3"
+dest_files=["res://.godot/imported/2. Rüya Zıplama Sesi.mp3-15ca56d3be25e72141e0c07a323a7b5f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cyf0k0842nwg1"
+path="res://.godot/imported/Topuklu Ayakkabı Sesi.mp3-22451020e1c1736997f6a1a08907e0c8.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sounds/Topuklu Ayakkabı Sesi.mp3"
+dest_files=["res://.godot/imported/Topuklu Ayakkabı Sesi.mp3-22451020e1c1736997f6a1a08907e0c8.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dbpnrkc135xoj"
+path="res://.godot/imported/3. Rüya Mekanik Kurma Sesi (Yankılı).mp3-3857e0f3d7d0ebe0ffd8b84e695e7ff6.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sounds/3. Rüya Mekanik Kurma Sesi (Yankılı).mp3"
+dest_files=["res://.godot/imported/3. Rüya Mekanik Kurma Sesi (Yankılı).mp3-3857e0f3d7d0ebe0ffd8b84e695e7ff6.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://d0ve7lak2yvor"
+path="res://.godot/imported/Dosya Toplama Sesi.mp3-3ba62c7e0cf9cb0509d8f4159bd34eaa.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sounds/Dosya Toplama Sesi.mp3"
+dest_files=["res://.godot/imported/Dosya Toplama Sesi.mp3-3ba62c7e0cf9cb0509d8f4159bd34eaa.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

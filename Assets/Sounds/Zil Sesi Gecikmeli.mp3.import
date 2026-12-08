@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bvn1wsqekiplo"
+path="res://.godot/imported/Zil Sesi Gecikmeli.mp3-6f3da591a4e81ad107b0bfff15683005.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sounds/Zil Sesi Gecikmeli.mp3"
+dest_files=["res://.godot/imported/Zil Sesi Gecikmeli.mp3-6f3da591a4e81ad107b0bfff15683005.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

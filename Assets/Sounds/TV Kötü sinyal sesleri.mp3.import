@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cubtyy5f1bdia"
+path="res://.godot/imported/TV Kötü sinyal sesleri.mp3-605f8dcc173bd9b748dcffd38ded3982.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sounds/TV Kötü sinyal sesleri.mp3"
+dest_files=["res://.godot/imported/TV Kötü sinyal sesleri.mp3-605f8dcc173bd9b748dcffd38ded3982.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

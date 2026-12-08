@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cl6qicubklhlk"
+path="res://.godot/imported/Kulak Çınlama Sesi.mp3-9141f1035c9e6be1e8d47c0098dab2fc.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sounds/Kulak Çınlama Sesi.mp3"
+dest_files=["res://.godot/imported/Kulak Çınlama Sesi.mp3-9141f1035c9e6be1e8d47c0098dab2fc.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

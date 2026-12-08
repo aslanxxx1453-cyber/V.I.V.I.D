@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b5d8g0bthbad2"
+path="res://.godot/imported/Kalabalık Sesi Nightclub.mp3-66cc5c2952c479c278c3962e8cabf104.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sounds/Kalabalık Sesi Nightclub.mp3"
+dest_files=["res://.godot/imported/Kalabalık Sesi Nightclub.mp3-66cc5c2952c479c278c3962e8cabf104.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

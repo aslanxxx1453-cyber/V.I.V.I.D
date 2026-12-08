@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://qj6ynvdcwy1r"
+path="res://.godot/imported/3. Rüya Buhar Sesi (Yankılı opsiyon).mp3-78ae1d73a821a4a093cc4d7b979f79e9.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sounds/3. Rüya Buhar Sesi (Yankılı opsiyon).mp3"
+dest_files=["res://.godot/imported/3. Rüya Buhar Sesi (Yankılı opsiyon).mp3-78ae1d73a821a4a093cc4d7b979f79e9.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

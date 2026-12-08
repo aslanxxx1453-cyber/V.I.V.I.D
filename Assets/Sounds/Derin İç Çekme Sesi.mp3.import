@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://k53ewqo57jx2"
+path="res://.godot/imported/Derin İç Çekme Sesi.mp3-f1ce94d672dc418ab5b21ad2dcc81053.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sounds/Derin İç Çekme Sesi.mp3"
+dest_files=["res://.godot/imported/Derin İç Çekme Sesi.mp3-f1ce94d672dc418ab5b21ad2dcc81053.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

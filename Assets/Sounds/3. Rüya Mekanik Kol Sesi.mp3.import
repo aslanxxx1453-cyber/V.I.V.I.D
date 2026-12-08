@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cb4t7ks0ud2tq"
+path="res://.godot/imported/3. Rüya Mekanik Kol Sesi.mp3-d65188b3b8efd9afbf10ae571d0e935f.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sounds/3. Rüya Mekanik Kol Sesi.mp3"
+dest_files=["res://.godot/imported/3. Rüya Mekanik Kol Sesi.mp3-d65188b3b8efd9afbf10ae571d0e935f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

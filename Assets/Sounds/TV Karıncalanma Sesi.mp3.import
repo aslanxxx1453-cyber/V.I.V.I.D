@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dlgd8qmpq4nhj"
+path="res://.godot/imported/TV Karıncalanma Sesi.mp3-b16814d3c56c0363f84d07e84501f1a0.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sounds/TV Karıncalanma Sesi.mp3"
+dest_files=["res://.godot/imported/TV Karıncalanma Sesi.mp3-b16814d3c56c0363f84d07e84501f1a0.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

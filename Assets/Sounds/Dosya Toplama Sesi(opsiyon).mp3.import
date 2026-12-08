@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ujn14c35gt6e"
+path="res://.godot/imported/Dosya Toplama Sesi(opsiyon).mp3-93050f40c82fec9e52681d9b983dffe3.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sounds/Dosya Toplama Sesi(opsiyon).mp3"
+dest_files=["res://.godot/imported/Dosya Toplama Sesi(opsiyon).mp3-93050f40c82fec9e52681d9b983dffe3.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

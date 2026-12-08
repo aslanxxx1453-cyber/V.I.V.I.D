@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://1d5hqefxl7fv"
+path="res://.godot/imported/3. Rüya Buharlı Motor Döngüsü.mp3-9a5e884a478e88668c8c07ecd0ced457.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sounds/3. Rüya Buharlı Motor Döngüsü.mp3"
+dest_files=["res://.godot/imported/3. Rüya Buharlı Motor Döngüsü.mp3-9a5e884a478e88668c8c07ecd0ced457.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
