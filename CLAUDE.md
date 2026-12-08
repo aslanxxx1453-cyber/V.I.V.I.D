@@ -87,9 +87,9 @@ Milestone 0 hedefi: Ep 1 gerçek dünyası (path → etkileşim → bayrak kontr
 
 **Bitenler (W11 — Rüya 1):**
 - Input Map: `dodge_left` (A, ←), `dodge_right` (D, →), `counter_punch` (Space, sol tık).
-- `LoseScreen.gd`: ortak kaybetme ekranı, LevelManager kodla oluşturur. `show_lose_screen()` oyunu duraklatır → "Tekrar Dene" → `restart_dream()`. Lose sting: `res://Assets/Audio/LoseSting.ogg` (dosya gelince otomatik çalar).
+- `LoseScreen.gd`: ortak kaybetme ekranı, LevelManager kodla oluşturur. `show_lose_screen()` oyunu duraklatır → "Tekrar Dene" → `restart_dream()`. LevelManager `res://LoseScreen.tscn`'yi yükler; lose sting o sahnedeki AudioStreamPlayer'da (`lose_sting`).
 - `LevelManager`: `dream_checkpoint` (Ep 3 Faz 2 restart için), `complete_episode()` (rüya kazanılınca → sonraki bölüm → Dilara'nın odası; cutscene TODO W14), `debug_register_dream()` (rüya sahnesi F6 ile açılınca), debug build'de rüyadayken F9 → lose screen.
-- `BoxingDreamController.gd` (kurallar) + `BoxingDreamView.gd` (görüntü, sinyalleri dinler). `MetroDream.tscn` sahnesi editörde kuruldu (placeholder ColorRect'ler). Rüzgar'ın sprite'ları `Popsie/Sprite` ve `Dilara/Sprite` AnimatedSprite2D'lerine; animasyon adları `BoxingDreamView.gd` başında.
+- `BoxingDreamController.gd` (kurallar) + `BoxingDreamView.gd` (görüntü) + `BoxingDreamAudio.gd` (ses); ikisi de controller sinyallerini dinler. `MetroDream.tscn` sahnesi editörde kuruldu (placeholder ColorRect'ler). Rüzgar'ın sprite'ları `Popsie/Sprite` ve `Dilara/Sprite` AnimatedSprite2D'lerine; animasyon adları `BoxingDreamView.gd` başında.
 - `Halil's NightClub.tscn` ve `Gözde's Office.tscn` iskeletleri eklendi; hub kapısı Ep 2/3'te bunlara açılır.
 
 **Bitenler (W12 — Rüya 2):**
@@ -103,7 +103,7 @@ Milestone 0 hedefi: Ep 1 gerçek dünyası (path → etkileşim → bayrak kontr
 - Bölüme özel geçiş efektleri ve bölüm sonu cutscene'leri yok (W14). Lose screen görünümü geçici (UI ekibi W15).
 - Sahneler (oda, rüya) kodla değil editörde kurulur; script'ler sadece sahnedeki node'ları `@export` ile kullanır. Script açıklamalarında "beklenen node yapısı" yazılır, "X.tscn" varsayılmaz; bir yapıyı sahne dosyası yapmak sadece Aslan'a öneri olarak sunulur (istisna: oyun sırasında kopyalanan kalıplar, ör. `Barrel.tscn`).
 - Projede **physics interpolation açık**: koddan konumu birden değiştirilen node'larda `reset_physics_interpolation()` çağır, hareket ettiren tween'leri `TWEEN_PROCESS_PHYSICS` yap; yoksa node kayarak/ışınlanarak çizilir.
-- Ses dosyaları `Assets/Sounds/` altında (Ömer). Lose sting yolu kodda hâlâ `res://Assets/Audio/LoseSting.ogg`; hangi sesin kullanılacağı netleşince güncellenecek.
+- Ses dosyaları `Assets/Sounds/` altında (Ömer). **Ses ve animasyon seçimi koda yazılmaz:** script her olay için `@export` AudioStreamPlayer / animasyon adı alanı açar, hangi sesin/animasyonun gideceğini Aslan/Ömer editörde seçer (örnek: `BoxingDreamAudio.gd`, `BoxingDreamView.gd`). Bus'lar: Master, Music, SFX. Pixel art sprite'ları aynı Scale'de (3.6, viewport 1152×648).
 - Mesajlar geçici Label3D; UI ekibinin mesaj kutusuyla değişecek. Metinler `tr()` ile sarılı, çeviri dosyası henüz yok.
 - Eski `CharacterMovement.gd` / `CharacterPathMovement.gd` artık hiçbir sahnede kullanılmıyor (silinmedi).
 
