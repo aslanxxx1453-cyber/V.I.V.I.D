@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dpiaqqvxxobr8"]
 
 [ext_resource type="Script" uid="uid://cqnd8btf44ro8" path="res://CharacterMovement.gd" id="1_gnudx"]
-[ext_resource type="Texture2D" uid="uid://cbelt1ui84t7l" path="res://Assets/Character PNG's/Dilara.png" id="2_81y0e"]
-[ext_resource type="Texture2D" uid="uid://1n58npavegvd" path="res://Assets/Character PNG's/Dilara Walking Cycle Normal Clothes to Right.png" id="3_yl3xt"]
+[ext_resource type="Texture2D" uid="uid://cbelt1ui84t7l" path="res://Assets/Character PNG_s/Dilara.png" id="2_81y0e"]
+[ext_resource type="Texture2D" uid="uid://1n58npavegvd" path="res://Assets/Character PNG_s/Dilara Walking Cycle Normal Clothes to Right.png" id="3_yl3xt"]
 [ext_resource type="Script" uid="uid://bem85cpx2cfs8" path="res://Camera.gd" id="4_q173n"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_gnudx"]

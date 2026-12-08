@@ -29,7 +29,7 @@
 | `InteractableObject` | Area3D | `object_id`, `required_flag`, `grants_flag`, `empty_message`. `interact()`, `show_highlight()`, `hide_highlight()`. Yaklaşınca vurgulanır. |
 | `TargetNPC` | InteractableObject | `target_name`, `is_conscious`, `dream_scene_path`. `neutralize_target()` → `trigger_dream_transition()` → LevelManager. |
 | `BoxingDreamController` | Node2D | Ep1. `player_hp`, `boss_hp`, `dodge_state`. `dodge_left/right()`, `counter_punch()`, `on_player_defeated()`. |
-| `PlatformerDreamController` | Node2D | Ep2. `rhythm_jump_tier`, `candy_meter`, `foam_height`. `execute_rhythm_jump(tier)`, `spawn_barrel()`, `on_barrel_hit()`, `check_top_reached()`, `trigger_abrupt_wakeup()`. |
+| `PlatformerDreamController` | Node2D | Ep2. `candy_meter`, `foam_height`. `spawn_barrel()`, `on_barrel_hit()`, `check_top_reached()`, `trigger_abrupt_wakeup()`. **UML'den sapma:** ritim tier'ı oyuncunun değil fıçının özelliği → `rhythm_jump_tier` ve `execute_rhythm_jump(tier)` `Barrel.gd`'de (bkz. Rüya 2 kuralları). |
 | `BossDreamController` | Node2D | Ep3. `current_phase`, `sabotaged_gears`, `boss_stamina`. `interact_gear_mechanism()`, `start_phase_two()`, `deplete_boss_stamina()`, `on_player_died()`. |
 
 **İletişim kuralı:** Dream controller'lar, interaction ve inventory birbirini doğrudan çağırmaz; LevelManager ve sinyaller üzerinden haberleşir.
@@ -44,13 +44,15 @@
 ## Kontroller (Input Map aksiyon adlarıyla kullan, tuşu koda gömme)
 - **Gerçek dünya:** A/D veya ok tuşları → path boyunca sol/sağ; `E` → etkileşim
 - **Rüya 1 (boks):** A/D → sola/sağa kaçın; Space veya sol tık → counter jab
-- **Rüya 2 (platformer):** A/D → yatay; Space → ritim göstergesine göre zıplama (Yeşil=1, Sarı=2, Kırmızı=3 platform)
+- **Rüya 2 (platformer):** A/D → yatay; Space → sabit yükseklikte zıplama (her basamak zıplanarak çıkılır, fıçı üstünden atlanır). Ritim göstergesi YOK; ritim fıçılarda.
 - **Rüya 3 (boss):** Faz 1 `E` ile dişli/kol sabotajı; Faz 2 2D platform hareketi + zıplama
 
 ## Kazanma / Kaybetme
 - Her rüyada kaybedince **ortak lose screen + restart** akışı (Milestone 1 şartı: tek, yeniden kullanılabilir sistem). Ortak "lose sting" sesi çalar.
 - Rüya 1: Dilara HP 0 → baştan. Popsie Man HP 0 → kazan.
-- Rüya 2: fıçı çarparsa VEYA tepeye sayaç dolmadan ulaşırsa → baştan. Sayaç doluyken Halil'e ulaşırsa → kazan.
+- Rüya 2: fıçıya değerse (her yerde) VEYA köpükte nefes süresinden uzun kalırsa VEYA tepeye sayaç dolmadan ulaşırsa → baştan. Sayaç doluyken Halil'e ulaşırsa → köpük ekranı kaplar → kazan.
+  - **Rüya 2 kuralları (GDD'yi düzelttik, 2 Ara):** Platform zikzak merdivenlerden oluşur (altta Start, tepede Halil). Her zikzak kolunun tepesinin dışında bir varil atıcı (`BarrelThrower`) var; atıcı kolun 0. basamağı sayılır. Fıçılar rastgele renkte gelir ve rengine göre seker: Yeşil=1, Sarı=2, Kırmızı=3 basamak; hız renk başına ayarlanır (saniyede basamak, eşitken hepsi aynı hızda iner). Atlanan basamaklarda duran Dilara'ya değmez. Kolun dibinde kenardan düşer, zararsız olur, solup kaybolur. Tüm atıcılar baştan itibaren bağımsız ve aynı anda çalışır; her atıcının kendi `max_barrels` sınırı var (varsayılan 2): sınır dolmamışken atışlar arası rastgele bekleme, doluyken bir fıçısı kaybolduğu an hemen yenisi. Basamaklar tek yönlü (alttan zıplayarak geçilir). (8 Ara) GDD'deki "drinks" = fıçılar (ayrı içki objesi yok).
+  - Şekerler basamaklara dağılı; sayacı doldurmak için hepsi değil belli bir sayı yeter (`@export`). Köpük aşağıdan yükselir, hızı zamanla artar; içinde nefes süresi kadar kalınabilir (ekran kararır, ses yok), süre dolunca ölüm. Kamera Dilara'yı dikey takip eder.
 - Rüya 3: Faz 2'de ölürse → **Faz 2'in başından** restart. Gözde stamina 0 → kazan.
 
 ## Geçişler ve Cutscene'ler
@@ -64,14 +66,14 @@
 |---|---|---|
 | W9–W10 | 9–22 Kas | Gerçek dünya mekanikleri (path, etkileşim, bayraklar) — ✅ bitti (26 Kas) |
 | W11 | 23–29 Kas | Rüya 1 (boks) — ✅ bitti (2 Ara) |
-| W12 | 30 Kas–6 Ara | Rüya 2 (platformer) — **şu an burası** |
+| W12 | 30 Kas–6 Ara | Rüya 2 (platformer) — ✅ bitti (8 Ara); sırada Halil'in kulübü |
 | W13 | 7–13 Ara | Rüya 3 (boss) |
 | W14 | 14–20 Ara | Cutscene render + motor entegrasyonu |
 | W15 | 21–27 Ara | Ana menü, UI entegrasyonu, final build |
 
 Milestone 0 hedefi: Ep 1 gerçek dünyası (path → etkileşim → bayrak kontrolü → rüyaya geçiş) uçtan uca çalışmalı. ✅ **Tamamlandı (26 Kas 2026).**
 
-## Durum (son güncelleme: 2 Ara 2026)
+## Durum (son güncelleme: 8 Ara 2026)
 **Bitenler (Milestone 0):**
 - Input Map: `move_left` (A, ←), `move_right` (D, →), `interact` (E). Autoload: `PlayerInventory` (üstte), `LevelManager`.
 - `PlayerInventory.gd`: 10 bayrak, `set_flag/get_flag/check_requirement`, eter + havlu → ıslak havlu otomatik birleşir. Debug build'de bayrak değişimlerini Output'a yazar.
@@ -90,17 +92,24 @@ Milestone 0 hedefi: Ep 1 gerçek dünyası (path → etkileşim → bayrak kontr
 - `BoxingDreamController.gd` (kurallar) + `BoxingDreamView.gd` (görüntü, sinyalleri dinler). `MetroDream.tscn` sahnesi editörde kuruldu (placeholder ColorRect'ler). Rüzgar'ın sprite'ları `Popsie/Sprite` ve `Dilara/Sprite` AnimatedSprite2D'lerine; animasyon adları `BoxingDreamView.gd` başında.
 - `Halil's NightClub.tscn` ve `Gözde's Office.tscn` iskeletleri eklendi; hub kapısı Ep 2/3'te bunlara açılır.
 
+**Bitenler (W12 — Rüya 2):**
+- Input Map: `jump` (Space).
+- `PlatformerDream.tscn` (kök `HalilDream`): 4 zikzak kolu (`BarrelLane`), her kolda `BarrelThrower`, tek yönlü basamaklar, şekerler, Goal (Halil), Player, Foam, HUD. Kalıplar: `Barrel.tscn`, `Step.tscn`, `Candy.tscn`.
+- `PlatformerDreamController.gd` (kurallar, renk/hız seçimi, şeker, nefes/köpük, kazan/kaybet), `BarrelThrower.gd` (zamanlama + `max_barrels` sınırı), `BarrelLane.gd` (yol), `Barrel.gd` (tween'siz durum makinesi), `DreamPlatformerPlayer.gd`, `Candy.gd`, `RisingFoam.gd`.
+- Rüyalardan gelen "beklemeli" çağrılar `await` yerine Timer/Tween sinyaline bağlanır (sahne kapanınca yarım kalan coroutine hatası olmasın).
+
 **Bilinen / ertelenenler:**
 - Yol noktaları ve etkileşim alanlarının konum/boyutları Rüzgar ile düzeltilecek — bunlara takılma, sadece çalışıp çalışmadığını kontrol et.
 - Bölüme özel geçiş efektleri ve bölüm sonu cutscene'leri yok (W14). Lose screen görünümü geçici (UI ekibi W15).
-- Sahneler (oda, rüya) kodla değil editörde kurulur; script'ler sadece sahnedeki node'ları `@export` ile kullanır.
+- Sahneler (oda, rüya) kodla değil editörde kurulur; script'ler sadece sahnedeki node'ları `@export` ile kullanır. Script açıklamalarında "beklenen node yapısı" yazılır, "X.tscn" varsayılmaz; bir yapıyı sahne dosyası yapmak sadece Aslan'a öneri olarak sunulur (istisna: oyun sırasında kopyalanan kalıplar, ör. `Barrel.tscn`).
+- Projede **physics interpolation açık**: koddan konumu birden değiştirilen node'larda `reset_physics_interpolation()` çağır, hareket ettiren tween'leri `TWEEN_PROCESS_PHYSICS` yap; yoksa node kayarak/ışınlanarak çizilir.
+- Ses dosyaları `Assets/Sounds/` altında (Ömer). Lose sting yolu kodda hâlâ `res://Assets/Audio/LoseSting.ogg`; hangi sesin kullanılacağı netleşince güncellenecek.
 - Mesajlar geçici Label3D; UI ekibinin mesaj kutusuyla değişecek. Metinler `tr()` ile sarılı, çeviri dosyası henüz yok.
 - Eski `CharacterMovement.gd` / `CharacterPathMovement.gd` artık hiçbir sahnede kullanılmıyor (silinmedi).
 
-**Sıradaki adım (W12 — Rüya 2, platformer):**
-1. `PlatformerDreamController.gd`: ritim zıplama (Yeşil=1, Sarı=2, Kırmızı=3 platform), rastgele fıçılar, şeker sayacı, köpük.
-2. Kazanma/kaybetme: fıçı çarpması veya sayaç dolmadan tepeye ulaşma → lose screen; sayaç doluyken Halil → `complete_episode()`.
-3. Halil'in kulübü (gerçek dünya bulmacası: `has_drink` → `is_guard_distracted` → `has_vip_sedative`).
+**Sıradaki adım:**
+1. Halil'in kulübü (gerçek dünya bulmacası: `has_drink` → `is_guard_distracted` → `has_vip_sedative`), Halil `TargetNPC` → `PlatformerDream.tscn`.
+2. W13 — Rüya 3 (boss): Faz 1 dişli sabotajı + sinir barı, Faz 2 boss platformer, `dream_checkpoint` ile Faz 2 restart.
 
 ## Kod Kuralları
 - **Dosya/klasör adları:** Mevcut dosya ve klasörlerin adlarına dokunma (`Atahan_s House.tscn`, `Character PNG_s/` vb. olduğu gibi kalır). Yeni oluşturulan dosya/klasörler mevcut projedeki gibi `PascalCase` olur ama boşluk, alt çizgi ve özel karakter içermez (`PlayerInventory.gd`, `LevelManager.gd`, `MetroDream.tscn`).

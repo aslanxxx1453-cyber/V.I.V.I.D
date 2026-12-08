@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b0ln3v4w44jit"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_skb7t"]
+size = Vector2(96, 24)
+
+[node name="Step" type="StaticBody2D" unique_id=1423052452]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=86766834]
+shape = SubResource("RectangleShape2D_skb7t")
+one_way_collision = true
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2002648901]
+offset_left = -48.0
+offset_top = -12.0
+offset_right = 48.0
+offset_bottom = 12.0
+mouse_filter = 2
+
+[node name="Landing" type="Marker2D" parent="." unique_id=1111062483]
+position = Vector2(0, -32)

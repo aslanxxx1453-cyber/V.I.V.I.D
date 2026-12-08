@@ -96,9 +96,9 @@ value = 100.0
 show_percentage = false
 
 [node name="BossHpLabel" type="Label" parent="View/HUD" unique_id=450484599]
-offset_left = 700.0
+offset_left = 984.2
 offset_top = 16.0
-offset_right = 835.0
+offset_right = 1119.2019
 offset_bottom = 50.0
 theme_override_font_sizes/font_size = 24
 text = "Popsie Man"
@@ -110,6 +110,7 @@ offset_right = 1120.0
 offset_bottom = 80.0
 theme_override_styles/fill = SubResource("StyleBoxFlat_5bnra")
 value = 100.0
+fill_mode = 1
 show_percentage = false
 
 [node name="StatusLabel" type="Label" parent="View/HUD" unique_id=150825708]

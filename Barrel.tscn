@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://35alw3mxej4j"]
+
+[ext_resource type="Script" uid="uid://cje7qqgdbti4o" path="res://Barrel.gd" id="1_vtl75"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_skb7t"]
+radius = 18.0
+
+[node name="Barrel" type="Area2D" unique_id=1585128973 node_paths=PackedStringArray("visual")]
+script = ExtResource("1_vtl75")
+hop_time = 0.3
+arc_height_per_step = 50.0
+despawn_time = 3.0
+visual = NodePath("Visual")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=590237285]
+shape = SubResource("CircleShape2D_skb7t")
+
+[node name="Visual" type="ColorRect" parent="." unique_id=96681982]
+offset_left = -18.0
+offset_top = -18.0
+offset_right = 18.0
+offset_bottom = 18.0
+mouse_filter = 2

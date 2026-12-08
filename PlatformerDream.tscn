@@ -1,0 +1,905 @@
+[gd_scene format=3 uid="uid://dh8xx6w4jqgof"]
+
+[ext_resource type="Script" uid="uid://yd5h6tja7ldl" path="res://PlatformerDreamController.gd" id="1_i714r"]
+[ext_resource type="PackedScene" uid="uid://35alw3mxej4j" path="res://Barrel.tscn" id="2_w0nfu"]
+[ext_resource type="Script" uid="uid://ddn6nyckb2lyu" path="res://Candy.gd" id="3_w0nfu"]
+[ext_resource type="Script" uid="uid://8r2od0ffrght" path="res://BarrelThrower.gd" id="4_j8xv1"]
+[ext_resource type="Script" uid="uid://cw3siciy3addy" path="res://BarrelLane.gd" id="4_p1lor"]
+[ext_resource type="Script" uid="uid://bhswlghegt6wq" path="res://DreamPlatformerPlayer.gd" id="5_w0nfu"]
+[ext_resource type="Script" uid="uid://b4x0wjrgfmqn1" path="res://RisingFoam.gd" id="6_p1lor"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_skb7t"]
+size = Vector2(96, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gxqjq"]
+size = Vector2(1152, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5bnra"]
+size = Vector2(80, 80)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gxqjq"]
+radius = 14.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_skb7t"]
+radius = 16.0
+height = 64.0
+
+[node name="HalilDream" type="Node2D" unique_id=1680685448 node_paths=PackedStringArray("player", "foam", "goal", "lanes_root", "candies_root", "candy_bar", "drown_overlay")]
+position = Vector2(2, 0)
+script = ExtResource("1_i714r")
+player = NodePath("Player")
+foam = NodePath("Foam")
+goal = NodePath("Goal")
+lanes_root = NodePath("Lanes")
+candies_root = NodePath("Candies")
+barrel_scene = ExtResource("2_w0nfu")
+green_barrel_speed = 1.0
+yellow_barrel_speed = 2.0
+candy_bar = NodePath("HUD/CandyBar")
+drown_overlay = NodePath("HUD/DrownOverLay")
+
+[node name="Lanes" type="Node2D" parent="." unique_id=771755811]
+
+[node name="LaneA" type="Node2D" parent="Lanes" unique_id=1164457408 node_paths=PackedStringArray("exit_point", "thrower")]
+script = ExtResource("4_p1lor")
+exit_point = NodePath("Exit")
+thrower = NodePath("BarrelThrower")
+
+[node name="Step" type="StaticBody2D" parent="Lanes/LaneA" unique_id=813478839]
+position = Vector2(200, 600)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lanes/LaneA/Step" unique_id=1768750811]
+shape = SubResource("RectangleShape2D_skb7t")
+
+[node name="ColorRect" type="ColorRect" parent="Lanes/LaneA/Step" unique_id=976260028]
+offset_left = -48.0
+offset_top = -12.0
+offset_right = 48.0
+offset_bottom = 12.0
+mouse_filter = 2
+
+[node name="Landing" type="Marker2D" parent="Lanes/LaneA/Step" unique_id=1671276109]
+position = Vector2(0, -32)
+
+[node name="Step2" type="StaticBody2D" parent="Lanes/LaneA" unique_id=162355548]
+position = Vector2(311, 537)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lanes/LaneA/Step2" unique_id=723911596]
+shape = SubResource("RectangleShape2D_skb7t")
+
+[node name="ColorRect" type="ColorRect" parent="Lanes/LaneA/Step2" unique_id=1370968088]
+offset_left = -48.0
+offset_top = -12.0
+offset_right = 48.0
+offset_bottom = 12.0
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Landing" type="Marker2D" parent="Lanes/LaneA/Step2" unique_id=1636162472]
+position = Vector2(0, -32)
+
+[node name="Step3" type="StaticBody2D" parent="Lanes/LaneA" unique_id=1933979972]
+position = Vector2(419, 473)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lanes/LaneA/Step3" unique_id=673058788]
+shape = SubResource("RectangleShape2D_skb7t")
+
+[node name="ColorRect" type="ColorRect" parent="Lanes/LaneA/Step3" unique_id=1502316069]
+offset_left = -48.0
+offset_top = -12.0
+offset_right = 48.0
+offset_bottom = 12.0
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Landing" type="Marker2D" parent="Lanes/LaneA/Step3" unique_id=613164282]
+position = Vector2(0, -32)
+
+[node name="Step4" type="StaticBody2D" parent="Lanes/LaneA" unique_id=208576095]
+position = Vector2(521, 409)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lanes/LaneA/Step4" unique_id=1481880446]
+shape = SubResource("RectangleShape2D_skb7t")
+
+[node name="ColorRect" type="ColorRect" parent="Lanes/LaneA/Step4" unique_id=839084788]
+offset_left = -48.0
+offset_top = -12.0
+offset_right = 48.0
+offset_bottom = 12.0
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Landing" type="Marker2D" parent="Lanes/LaneA/Step4" unique_id=1578398248]
+position = Vector2(0, -32)
+
+[node name="Step5" type="StaticBody2D" parent="Lanes/LaneA" unique_id=554820591]
+position = Vector2(625, 342)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lanes/LaneA/Step5" unique_id=1113352699]
+shape = SubResource("RectangleShape2D_skb7t")
+
+[node name="ColorRect" type="ColorRect" parent="Lanes/LaneA/Step5" unique_id=1355301228]
+offset_left = -48.0
+offset_top = -12.0
+offset_right = 48.0
+offset_bottom = 12.0
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Landing" type="Marker2D" parent="Lanes/LaneA/Step5" unique_id=377803212]
+position = Vector2(0, -32)
+
+[node name="Step6" type="StaticBody2D" parent="Lanes/LaneA" unique_id=1384401892]
+position = Vector2(764, 281)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lanes/LaneA/Step6" unique_id=2139918028]
+shape = SubResource("RectangleShape2D_skb7t")
+
+[node name="ColorRect" type="ColorRect" parent="Lanes/LaneA/Step6" unique_id=1362569623]
+offset_left = -48.0
+offset_top = -12.0
+offset_right = 48.0
+offset_bottom = 12.0
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Landing" type="Marker2D" parent="Lanes/LaneA/Step6" unique_id=931526462]
+position = Vector2(0, -32)
+
+[node name="Exit" type="Marker2D" parent="Lanes/LaneA" unique_id=1894006422]
+position = Vector2(100, 640)
+
+[node name="BarrelThrower" type="Node2D" parent="Lanes/LaneA" unique_id=810647830 node_paths=PackedStringArray("sprite", "launch_point")]
+position = Vector2(879, 262)
+script = ExtResource("4_j8xv1")
+sprite = NodePath("Sprite")
+launch_point = NodePath("LaunchPoint")
+max_barrels = 1
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Lanes/LaneA/BarrelThrower" unique_id=1901708460]
+
+[node name="ColorRect" type="ColorRect" parent="Lanes/LaneA/BarrelThrower" unique_id=2051729340]
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(0.35118407, 0.22719318, 0.106792666, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="LaunchPoint" type="Marker2D" parent="Lanes/LaneA/BarrelThrower" unique_id=178805795]
+
+[node name="LaneB" type="Node2D" parent="Lanes" unique_id=1990576324 node_paths=PackedStringArray("exit_point", "thrower")]
+script = ExtResource("4_p1lor")
+exit_point = NodePath("Exit")
+thrower = NodePath("BarrelThrower")
+
+[node name="Step" type="StaticBody2D" parent="Lanes/LaneB" unique_id=467889090]
+position = Vector2(871, 198)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lanes/LaneB/Step" unique_id=279595558]
+shape = SubResource("RectangleShape2D_skb7t")
+
+[node name="ColorRect" type="ColorRect" parent="Lanes/LaneB/Step" unique_id=1289990386]
+offset_left = -48.0
+offset_top = -12.0
+offset_right = 48.0
+offset_bottom = 12.0
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Landing" type="Marker2D" parent="Lanes/LaneB/Step" unique_id=846205776]
+position = Vector2(0, -32)
+
+[node name="Step2" type="StaticBody2D" parent="Lanes/LaneB" unique_id=1348647581]
+position = Vector2(680, 152)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lanes/LaneB/Step2" unique_id=1481432232]
+shape = SubResource("RectangleShape2D_skb7t")
+
+[node name="ColorRect" type="ColorRect" parent="Lanes/LaneB/Step2" unique_id=309350914]
+offset_left = -48.0
+offset_top = -12.0
+offset_right = 48.0
+offset_bottom = 12.0
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Landing" type="Marker2D" parent="Lanes/LaneB/Step2" unique_id=914416303]
+position = Vector2(0, -32)
+
+[node name="Step3" type="StaticBody2D" parent="Lanes/LaneB" unique_id=1436334626]
+position = Vector2(584, 88)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lanes/LaneB/Step3" unique_id=819030496]
+shape = SubResource("RectangleShape2D_skb7t")
+
+[node name="ColorRect" type="ColorRect" parent="Lanes/LaneB/Step3" unique_id=439301043]
+offset_left = -48.0
+offset_top = -12.0
+offset_right = 48.0
+offset_bottom = 12.0
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Landing" type="Marker2D" parent="Lanes/LaneB/Step3" unique_id=1747227870]
+position = Vector2(0, -32)
+
+[node name="Step4" type="StaticBody2D" parent="Lanes/LaneB" unique_id=1423629540]
+position = Vector2(488, 24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lanes/LaneB/Step4" unique_id=584575999]
+shape = SubResource("RectangleShape2D_skb7t")
+
+[node name="ColorRect" type="ColorRect" parent="Lanes/LaneB/Step4" unique_id=152108318]
+offset_left = -48.0
+offset_top = -12.0
+offset_right = 48.0
+offset_bottom = 12.0
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Landing" type="Marker2D" parent="Lanes/LaneB/Step4" unique_id=2075252133]
+position = Vector2(0, -32)
+
+[node name="Step5" type="StaticBody2D" parent="Lanes/LaneB" unique_id=427181061]
+position = Vector2(392, -40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lanes/LaneB/Step5" unique_id=300932926]
+shape = SubResource("RectangleShape2D_skb7t")
+
+[node name="ColorRect" type="ColorRect" parent="Lanes/LaneB/Step5" unique_id=1060267463]
+offset_left = -48.0
+offset_top = -12.0
+offset_right = 48.0
+offset_bottom = 12.0
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Landing" type="Marker2D" parent="Lanes/LaneB/Step5" unique_id=1944264050]
+position = Vector2(0, -32)
+
+[node name="Step6" type="StaticBody2D" parent="Lanes/LaneB" unique_id=533631917]
+position = Vector2(251, -104)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lanes/LaneB/Step6" unique_id=399574271]
+shape = SubResource("RectangleShape2D_skb7t")
+
+[node name="ColorRect" type="ColorRect" parent="Lanes/LaneB/Step6" unique_id=1186077912]
+offset_left = -48.0
+offset_top = -12.0
+offset_right = 48.0
+offset_bottom = 12.0
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Landing" type="Marker2D" parent="Lanes/LaneB/Step6" unique_id=1907656386]
+position = Vector2(0, -32)
+
+[node name="Exit" type="Marker2D" parent="Lanes/LaneB" unique_id=1096767410]
+position = Vector2(971, 238)
+
+[node name="BarrelThrower" type="Node2D" parent="Lanes/LaneB" unique_id=1754619138 node_paths=PackedStringArray("sprite", "launch_point")]
+position = Vector2(167, -120)
+script = ExtResource("4_j8xv1")
+sprite = NodePath("Sprite")
+launch_point = NodePath("LaunchPoint")
+max_barrels = 1
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Lanes/LaneB/BarrelThrower" unique_id=527828460]
+
+[node name="ColorRect" type="ColorRect" parent="Lanes/LaneB/BarrelThrower" unique_id=1779442366]
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(0.35118407, 0.22719318, 0.106792666, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="LaunchPoint" type="Marker2D" parent="Lanes/LaneB/BarrelThrower" unique_id=1026035113]
+
+[node name="LaneC" type="Node2D" parent="Lanes" unique_id=536957868 node_paths=PackedStringArray("exit_point", "thrower")]
+script = ExtResource("4_p1lor")
+exit_point = NodePath("Exit")
+thrower = NodePath("BarrelThrower")
+
+[node name="Step" type="StaticBody2D" parent="Lanes/LaneC" unique_id=1280690459]
+position = Vector2(141, -177)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lanes/LaneC/Step" unique_id=2100882309]
+shape = SubResource("RectangleShape2D_skb7t")
+
+[node name="ColorRect" type="ColorRect" parent="Lanes/LaneC/Step" unique_id=865235299]
+offset_left = -48.0
+offset_top = -12.0
+offset_right = 48.0
+offset_bottom = 12.0
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Landing" type="Marker2D" parent="Lanes/LaneC/Step" unique_id=309700665]
+position = Vector2(0, -32)
+
+[node name="Step2" type="StaticBody2D" parent="Lanes/LaneC" unique_id=1203904862]
+position = Vector2(342, -232)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lanes/LaneC/Step2" unique_id=778068855]
+shape = SubResource("RectangleShape2D_skb7t")
+
+[node name="ColorRect" type="ColorRect" parent="Lanes/LaneC/Step2" unique_id=419086414]
+offset_left = -48.0
+offset_top = -12.0
+offset_right = 48.0
+offset_bottom = 12.0
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Landing" type="Marker2D" parent="Lanes/LaneC/Step2" unique_id=1500992319]
+position = Vector2(0, -32)
+
+[node name="Step3" type="StaticBody2D" parent="Lanes/LaneC" unique_id=2064061110]
+position = Vector2(438, -296)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lanes/LaneC/Step3" unique_id=1164717198]
+shape = SubResource("RectangleShape2D_skb7t")
+
+[node name="ColorRect" type="ColorRect" parent="Lanes/LaneC/Step3" unique_id=1217145664]
+offset_left = -48.0
+offset_top = -12.0
+offset_right = 48.0
+offset_bottom = 12.0
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Landing" type="Marker2D" parent="Lanes/LaneC/Step3" unique_id=1866135627]
+position = Vector2(0, -32)
+
+[node name="Step4" type="StaticBody2D" parent="Lanes/LaneC" unique_id=794818653]
+position = Vector2(534, -360)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lanes/LaneC/Step4" unique_id=565066821]
+shape = SubResource("RectangleShape2D_skb7t")
+
+[node name="ColorRect" type="ColorRect" parent="Lanes/LaneC/Step4" unique_id=1081672182]
+offset_left = -48.0
+offset_top = -12.0
+offset_right = 48.0
+offset_bottom = 12.0
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Landing" type="Marker2D" parent="Lanes/LaneC/Step4" unique_id=1002896784]
+position = Vector2(0, -32)
+
+[node name="Step5" type="StaticBody2D" parent="Lanes/LaneC" unique_id=1666838711]
+position = Vector2(630, -424)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lanes/LaneC/Step5" unique_id=1249060603]
+shape = SubResource("RectangleShape2D_skb7t")
+
+[node name="ColorRect" type="ColorRect" parent="Lanes/LaneC/Step5" unique_id=15924128]
+offset_left = -48.0
+offset_top = -12.0
+offset_right = 48.0
+offset_bottom = 12.0
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Landing" type="Marker2D" parent="Lanes/LaneC/Step5" unique_id=179960024]
+position = Vector2(0, -32)
+
+[node name="Step6" type="StaticBody2D" parent="Lanes/LaneC" unique_id=1229998564]
+position = Vector2(744, -488)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lanes/LaneC/Step6" unique_id=862562634]
+shape = SubResource("RectangleShape2D_skb7t")
+
+[node name="ColorRect" type="ColorRect" parent="Lanes/LaneC/Step6" unique_id=559699634]
+offset_left = -48.0
+offset_top = -12.0
+offset_right = 48.0
+offset_bottom = 12.0
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Landing" type="Marker2D" parent="Lanes/LaneC/Step6" unique_id=1241612743]
+position = Vector2(0, -32)
+
+[node name="Exit" type="Marker2D" parent="Lanes/LaneC" unique_id=599602006]
+position = Vector2(41, -137)
+
+[node name="BarrelThrower" type="Node2D" parent="Lanes/LaneC" unique_id=1866557858 node_paths=PackedStringArray("sprite", "launch_point")]
+position = Vector2(871, -501)
+script = ExtResource("4_j8xv1")
+sprite = NodePath("Sprite")
+launch_point = NodePath("LaunchPoint")
+max_barrels = 1
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Lanes/LaneC/BarrelThrower" unique_id=427070601]
+
+[node name="ColorRect" type="ColorRect" parent="Lanes/LaneC/BarrelThrower" unique_id=1568172373]
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(0.35118407, 0.22719318, 0.106792666, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="LaunchPoint" type="Marker2D" parent="Lanes/LaneC/BarrelThrower" unique_id=47992174]
+
+[node name="LaneD" type="Node2D" parent="Lanes" unique_id=1136743205 node_paths=PackedStringArray("exit_point", "thrower")]
+script = ExtResource("4_p1lor")
+exit_point = NodePath("Exit")
+thrower = NodePath("BarrelThrower")
+
+[node name="Step" type="StaticBody2D" parent="Lanes/LaneD" unique_id=1495876630]
+position = Vector2(858, -560)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lanes/LaneD/Step" unique_id=202577830]
+shape = SubResource("RectangleShape2D_skb7t")
+
+[node name="ColorRect" type="ColorRect" parent="Lanes/LaneD/Step" unique_id=1847651951]
+offset_left = -48.0
+offset_top = -12.0
+offset_right = 48.0
+offset_bottom = 12.0
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Landing" type="Marker2D" parent="Lanes/LaneD/Step" unique_id=1034995151]
+position = Vector2(0, -32)
+
+[node name="Step2" type="StaticBody2D" parent="Lanes/LaneD" unique_id=987895417]
+position = Vector2(680, -616)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lanes/LaneD/Step2" unique_id=465411574]
+shape = SubResource("RectangleShape2D_skb7t")
+
+[node name="ColorRect" type="ColorRect" parent="Lanes/LaneD/Step2" unique_id=275775822]
+offset_left = -48.0
+offset_top = -12.0
+offset_right = 48.0
+offset_bottom = 12.0
+mouse_filter = 2
+
+[node name="Landing" type="Marker2D" parent="Lanes/LaneD/Step2" unique_id=1460701800]
+position = Vector2(0, -32)
+
+[node name="Step3" type="StaticBody2D" parent="Lanes/LaneD" unique_id=1096474887]
+position = Vector2(584, -680)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lanes/LaneD/Step3" unique_id=1621198292]
+shape = SubResource("RectangleShape2D_skb7t")
+
+[node name="ColorRect" type="ColorRect" parent="Lanes/LaneD/Step3" unique_id=1352059699]
+offset_left = -48.0
+offset_top = -12.0
+offset_right = 48.0
+offset_bottom = 12.0
+mouse_filter = 2
+
+[node name="Landing" type="Marker2D" parent="Lanes/LaneD/Step3" unique_id=1393984692]
+position = Vector2(0, -32)
+
+[node name="Step4" type="StaticBody2D" parent="Lanes/LaneD" unique_id=2046050639]
+position = Vector2(488, -744)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lanes/LaneD/Step4" unique_id=2013034820]
+shape = SubResource("RectangleShape2D_skb7t")
+
+[node name="ColorRect" type="ColorRect" parent="Lanes/LaneD/Step4" unique_id=1367587187]
+offset_left = -48.0
+offset_top = -12.0
+offset_right = 48.0
+offset_bottom = 12.0
+mouse_filter = 2
+
+[node name="Landing" type="Marker2D" parent="Lanes/LaneD/Step4" unique_id=760035688]
+position = Vector2(0, -32)
+
+[node name="Step5" type="StaticBody2D" parent="Lanes/LaneD" unique_id=589611105]
+position = Vector2(392, -808)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lanes/LaneD/Step5" unique_id=879471039]
+shape = SubResource("RectangleShape2D_skb7t")
+
+[node name="ColorRect" type="ColorRect" parent="Lanes/LaneD/Step5" unique_id=2122085182]
+offset_left = -48.0
+offset_top = -12.0
+offset_right = 48.0
+offset_bottom = 12.0
+mouse_filter = 2
+
+[node name="Landing" type="Marker2D" parent="Lanes/LaneD/Step5" unique_id=815742687]
+position = Vector2(0, -32)
+
+[node name="Step6" type="StaticBody2D" parent="Lanes/LaneD" unique_id=1667348792]
+position = Vector2(296, -872)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lanes/LaneD/Step6" unique_id=631402597]
+shape = SubResource("RectangleShape2D_skb7t")
+
+[node name="ColorRect" type="ColorRect" parent="Lanes/LaneD/Step6" unique_id=1412451099]
+offset_left = -48.0
+offset_top = -12.0
+offset_right = 48.0
+offset_bottom = 12.0
+mouse_filter = 2
+
+[node name="Landing" type="Marker2D" parent="Lanes/LaneD/Step6" unique_id=1346575093]
+position = Vector2(0, -32)
+
+[node name="Exit" type="Marker2D" parent="Lanes/LaneD" unique_id=1671556964]
+position = Vector2(958, -520)
+
+[node name="BarrelThrower" type="Node2D" parent="Lanes/LaneD" unique_id=377360960 node_paths=PackedStringArray("sprite", "launch_point")]
+position = Vector2(46, -1020)
+script = ExtResource("4_j8xv1")
+sprite = NodePath("Sprite")
+launch_point = NodePath("LaunchPoint")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Lanes/LaneD/BarrelThrower" unique_id=952603070]
+
+[node name="ColorRect" type="ColorRect" parent="Lanes/LaneD/BarrelThrower" unique_id=1869820807]
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(0.35118407, 0.22719318, 0.106792666, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="LaunchPoint" type="Marker2D" parent="Lanes/LaneD/BarrelThrower" unique_id=671180952]
+
+[node name="StartFloor" type="StaticBody2D" parent="." unique_id=507955956]
+position = Vector2(576, 676)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StartFloor" unique_id=1867314977]
+shape = SubResource("RectangleShape2D_gxqjq")
+
+[node name="ColorRect" type="ColorRect" parent="StartFloor" unique_id=1707461178]
+offset_left = -576.0
+offset_top = -12.0
+offset_right = 576.0
+offset_bottom = 12.0
+color = Color(0.18431373, 1, 1, 1)
+
+[node name="HalilPlatform" type="StaticBody2D" parent="." unique_id=1699517201]
+position = Vector2(200, -936)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HalilPlatform" unique_id=1217659880]
+shape = SubResource("RectangleShape2D_skb7t")
+one_way_collision = true
+
+[node name="ColorRect" type="ColorRect" parent="HalilPlatform" unique_id=1168994368]
+offset_left = -48.0
+offset_top = -12.0
+offset_right = 48.0
+offset_bottom = 12.0
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Landing" type="Marker2D" parent="HalilPlatform" unique_id=1964798679]
+position = Vector2(0, -32)
+
+[node name="Goal" type="Area2D" parent="." unique_id=629353755]
+position = Vector2(200, -990)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Goal" unique_id=86586828]
+shape = SubResource("RectangleShape2D_5bnra")
+
+[node name="ColorRect" type="ColorRect" parent="Goal" unique_id=1047864445]
+offset_left = -24.0
+offset_top = -40.0
+offset_right = 24.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Candies" type="Node2D" parent="." unique_id=1325839037]
+
+[node name="Candy" type="Area2D" parent="Candies" unique_id=1343115772]
+position = Vector2(311, 497)
+script = ExtResource("3_w0nfu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Candies/Candy" unique_id=347635097]
+shape = SubResource("CircleShape2D_gxqjq")
+
+[node name="ColorRect" type="ColorRect" parent="Candies/Candy" unique_id=2144476188]
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(1, 0.62352943, 1, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Candy2" type="Area2D" parent="Candies" unique_id=400615829]
+position = Vector2(521, 369)
+script = ExtResource("3_w0nfu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Candies/Candy2" unique_id=480926820]
+shape = SubResource("CircleShape2D_gxqjq")
+
+[node name="ColorRect" type="ColorRect" parent="Candies/Candy2" unique_id=2081363514]
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(1, 0.62352943, 1, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Candy3" type="Area2D" parent="Candies" unique_id=1967130724]
+position = Vector2(680, 112)
+script = ExtResource("3_w0nfu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Candies/Candy3" unique_id=197902301]
+shape = SubResource("CircleShape2D_gxqjq")
+
+[node name="ColorRect" type="ColorRect" parent="Candies/Candy3" unique_id=1139313479]
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(1, 0.62352943, 1, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Candy4" type="Area2D" parent="Candies" unique_id=1205463505]
+position = Vector2(141, -217)
+script = ExtResource("3_w0nfu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Candies/Candy4" unique_id=783666429]
+shape = SubResource("CircleShape2D_gxqjq")
+
+[node name="ColorRect" type="ColorRect" parent="Candies/Candy4" unique_id=1405342022]
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(1, 0.62352943, 1, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Candy5" type="Area2D" parent="Candies" unique_id=252673737]
+position = Vector2(488, -16)
+script = ExtResource("3_w0nfu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Candies/Candy5" unique_id=2077085605]
+shape = SubResource("CircleShape2D_gxqjq")
+
+[node name="ColorRect" type="ColorRect" parent="Candies/Candy5" unique_id=2029010800]
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(1, 0.62352943, 1, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Candy6" type="Area2D" parent="Candies" unique_id=1154563980]
+position = Vector2(344, -274)
+script = ExtResource("3_w0nfu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Candies/Candy6" unique_id=1371367566]
+shape = SubResource("CircleShape2D_gxqjq")
+
+[node name="ColorRect" type="ColorRect" parent="Candies/Candy6" unique_id=1112664782]
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(1, 0.62352943, 1, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Candy7" type="Area2D" parent="Candies" unique_id=431377595]
+position = Vector2(536, -401)
+script = ExtResource("3_w0nfu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Candies/Candy7" unique_id=1928056005]
+shape = SubResource("CircleShape2D_gxqjq")
+
+[node name="ColorRect" type="ColorRect" parent="Candies/Candy7" unique_id=243847731]
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(1, 0.62352943, 1, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Candy8" type="Area2D" parent="Candies" unique_id=61948410]
+position = Vector2(856, -600)
+script = ExtResource("3_w0nfu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Candies/Candy8" unique_id=2047805985]
+shape = SubResource("CircleShape2D_gxqjq")
+
+[node name="ColorRect" type="ColorRect" parent="Candies/Candy8" unique_id=955707860]
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(1, 0.62352943, 1, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Candy9" type="Area2D" parent="Candies" unique_id=1487509259]
+position = Vector2(586, -717)
+script = ExtResource("3_w0nfu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Candies/Candy9" unique_id=1139659283]
+shape = SubResource("CircleShape2D_gxqjq")
+
+[node name="ColorRect" type="ColorRect" parent="Candies/Candy9" unique_id=1128279421]
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(1, 0.62352943, 1, 1)
+
+[node name="Candy10" type="Area2D" parent="Candies" unique_id=1193388105]
+position = Vector2(487, -787)
+script = ExtResource("3_w0nfu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Candies/Candy10" unique_id=1366107476]
+shape = SubResource("CircleShape2D_gxqjq")
+
+[node name="ColorRect" type="ColorRect" parent="Candies/Candy10" unique_id=1057028441]
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(1, 0.62352943, 1, 1)
+
+[node name="Candy11" type="Area2D" parent="Candies" unique_id=2047309235]
+position = Vector2(872, 158)
+script = ExtResource("3_w0nfu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Candies/Candy11" unique_id=1489061592]
+shape = SubResource("CircleShape2D_gxqjq")
+
+[node name="ColorRect" type="ColorRect" parent="Candies/Candy11" unique_id=1355485588]
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(1, 0.62352943, 1, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Candy12" type="Area2D" parent="Candies" unique_id=248696993]
+position = Vector2(398, -86)
+script = ExtResource("3_w0nfu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Candies/Candy12" unique_id=78196306]
+shape = SubResource("CircleShape2D_gxqjq")
+
+[node name="ColorRect" type="ColorRect" parent="Candies/Candy12" unique_id=370208113]
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(1, 0.62352943, 1, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Candy13" type="Area2D" parent="Candies" unique_id=492683951]
+position = Vector2(627, 295)
+script = ExtResource("3_w0nfu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Candies/Candy13" unique_id=735904947]
+shape = SubResource("CircleShape2D_gxqjq")
+
+[node name="ColorRect" type="ColorRect" parent="Candies/Candy13" unique_id=1052748674]
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(1, 0.62352943, 1, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Candy14" type="Area2D" parent="Candies" unique_id=1151347425]
+position = Vector2(301, -910)
+script = ExtResource("3_w0nfu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Candies/Candy14" unique_id=582524453]
+shape = SubResource("CircleShape2D_gxqjq")
+
+[node name="ColorRect" type="ColorRect" parent="Candies/Candy14" unique_id=1926213141]
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(1, 0.62352943, 1, 1)
+
+[node name="Candy15" type="Area2D" parent="Candies" unique_id=159280544]
+position = Vector2(421, 422)
+script = ExtResource("3_w0nfu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Candies/Candy15" unique_id=1627818035]
+shape = SubResource("CircleShape2D_gxqjq")
+
+[node name="ColorRect" type="ColorRect" parent="Candies/Candy15" unique_id=1531345155]
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(1, 0.62352943, 1, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1907717983 node_paths=PackedStringArray("sprite")]
+position = Vector2(120, 630)
+script = ExtResource("5_w0nfu")
+jump_height = 150.0
+sprite = NodePath("Sprite")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1604764793]
+shape = SubResource("CapsuleShape2D_skb7t")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Player" unique_id=718061713]
+
+[node name="ColorRect" type="ColorRect" parent="Player" unique_id=1158901259]
+offset_left = -16.0
+offset_top = -32.0
+offset_right = 16.0
+offset_bottom = 32.0
+mouse_filter = 2
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=97607281]
+process_callback = 0
+limit_left = 0
+limit_right = 1152
+limit_bottom = 720
+limit_smoothed = true
+position_smoothing_enabled = true
+
+[node name="Foam" type="Node2D" parent="." unique_id=241304807]
+z_index = 10
+position = Vector2(0, 760)
+script = ExtResource("6_p1lor")
+
+[node name="Visual" type="ColorRect" parent="Foam" unique_id=488285097]
+offset_left = -500.0
+offset_right = 1700.0
+offset_bottom = 2000.0
+mouse_filter = 2
+color = Color(0.9529412, 0.89411765, 0.59607846, 0.77254903)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=465341012]
+layer = 10
+
+[node name="Label" type="Label" parent="HUD" unique_id=888312220]
+offset_left = 32.0
+offset_top = 16.0
+offset_right = 76.0
+offset_bottom = 39.0
+text = "Şeker"
+
+[node name="CandyBar" type="ProgressBar" parent="HUD" unique_id=816475087]
+offset_left = 32.0
+offset_top = 48.0
+offset_right = 332.0
+offset_bottom = 75.0
+show_percentage = false
+
+[node name="DrownOverLay" type="ColorRect" parent="HUD" unique_id=958176870]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 34.0
+offset_right = 3.0
+offset_bottom = 34.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
