@@ -1,15 +1,18 @@
 class_name BoxingDreamView
 extends Node2D
 ## Rüya 1 boksunun görüntüsü. BoxingDreamController'ın sinyallerini dinler; oyun kuralı içermez.
-## Bütün görseller sahnede (MetroDream.tscn) durur; bu script sadece onları oynatır / tween'ler.
+## Bütün görseller sahnede durur; bu script sadece onları oynatır / tween'ler.
 ## Düzen (Punch-Out tarzı): Popsie Man önden, ortada; Dilara arkadan, alt ortada, hafif saydam.
 ##
-## Sahne yapısı:
+## Beklenen node yapısı:
+##   (AnimatedSprite2D)                 ← background: hareketli arka plan (View'ın dışında olursa sarsılmaz)
 ##   View (Node2D, bu script)          ← sarsıntıda bu node titrer
-##     ├─ Background                    (metro vagonu; şimdilik ColorRect)
 ##     ├─ Popsie (Node2D)               ← popsie_root: konum/ölçek/renk tween'leri buna
-##     │    ├─ Sprite (AnimatedSprite2D) ← popsie_sprite
-##     │    ├─ LeftTelegraph / RightTelegraph (isteğe bağlı; windup'ta sararır)
+##     │    ├─ Sprite (AnimatedSprite2D) ← popsie_sprite (gövde)
+##     │    ├─ sol eldiven (Sprite2D / AnimatedSprite2D)  ← left_glove
+##     │    └─ sağ eldiven (Sprite2D / AnimatedSprite2D)  ← right_glove
+##     │       Eldivenler: windup'ta renklenip yukarı çekilir, yumrukta Dilara'ya doğru fırlar.
+##     │       Sol kroşe → sol eldiven, sağ kroşe → sağ, düz yumruk → ikisi.
 ##     ├─ Dilara (Node2D)               ← dilara_root
 ##     │    └─ Sprite (AnimatedSprite2D) ← dilara_sprite
 ##     └─ HUD (CanvasLayer)             ← sarsılmaz
@@ -17,19 +20,26 @@ extends Node2D
 ##          ├─ StatusLabel (Label)
 ##          └─ FlashRect (ColorRect, tam ekran, şeffaf)
 ##
-## Animasyon adları (SpriteFrames'te eksik olan atlanır, hata vermez):
-##   Dilara: idle, dodge_left, dodge_right, jab, hurt, stunned, ko
-##   Popsie: idle, windup_left, windup_right, windup_straight, punch_left, punch_right, punch_straight,
-##           open, hurt, ko
+## Animasyonlar: hangi olayda hangi animasyonun oynayacağı Inspector'daki "Animasyonlar" alanlarına
+## SpriteFrames'teki animasyon adı yazılarak seçilir (varsayılanlar aşağıdaki adlar). Boş bırakılan alan veya
+## SpriteFrames'te olmayan ad atlanır, hata vermez; eksikler debug build'de Output'a bir kez yazılır.
+## Loop: idle, open, stunned → AÇIK. Diğerleri → KAPALI (tek seferlik).
+## Tek seferlik bir animasyon bitince karakter o anki temel duruşuna döner:
+##   Dilara → idle (nakavtta ko'da kalır). Popsie → idle / open (açıkken) / ko. windup son karesinde bekler.
 
 @export var controller: BoxingDreamController
+
+@export_group("Arka Plan")
+## Hareketli arka plan. Sahne açılınca background_animation oynar (Loop açık olmalı).
+@export var background: AnimatedSprite2D
+@export var background_animation: StringName = &"Background"
 
 @export_group("Popsie Man")
 @export var popsie_root: Node2D
 @export var popsie_sprite: AnimatedSprite2D
-## Windup'ta sol/sağ kroşenin geldiği tarafı gösteren işaret (placeholder eldiven vb.). İsteğe bağlı.
-@export var left_telegraph: CanvasItem
-@export var right_telegraph: CanvasItem
+## Popsie'nin ayrı eldivenleri (Popsie node'unun çocukları). İsteğe bağlı.
+@export var left_glove: Node2D
+@export var right_glove: Node2D
 
 @export_group("Dilara")
 @export var dilara_root: Node2D
@@ -45,43 +55,102 @@ extends Node2D
 @export var status_label: Label
 @export var flash_rect: ColorRect
 
+@export_group("Animasyonlar: Popsie")
+## Bekleme duruşu (loop).
+@export var popsie_idle: StringName = &"idle"
+## Yumruğa hazırlanma (tek seferlik; son karesinde bekler).
+@export var popsie_windup_left: StringName = &"windup_left"
+@export var popsie_windup_right: StringName = &"windup_right"
+@export var popsie_windup_straight: StringName = &"windup_straight"
+## Yumruk (tek seferlik).
+@export var popsie_punch_left: StringName = &"punch_left"
+@export var popsie_punch_right: StringName = &"punch_right"
+@export var popsie_punch_straight: StringName = &"punch_straight"
+## Yumruktan sonra açık kaldığı an; jab'a açık (loop).
+@export var popsie_open: StringName = &"open"
+## Dilara'nın jab'ı isabet etti (tek seferlik).
+@export var popsie_hurt: StringName = &"hurt"
+## Nakavt (tek seferlik; son karesinde kalır).
+@export var popsie_ko: StringName = &"ko"
+
+@export_group("Animasyonlar: Dilara")
+@export var dilara_idle: StringName = &"idle"
+@export var dilara_dodge_left: StringName = &"dodge_left"
+@export var dilara_dodge_right: StringName = &"dodge_right"
+@export var dilara_jab: StringName = &"jab"
+## Popsie'nin yumruğu isabet etti (tek seferlik).
+@export var dilara_hurt: StringName = &"hurt"
+## Jab bloklanınca sersemleme (loop; süre dolunca koddan biter).
+@export var dilara_stunned: StringName = &"stunned"
+@export var dilara_ko: StringName = &"ko"
+
 @export_group("Efektler")
 @export var hit_shake_strength: float = 18.0
 @export var jab_shake_strength: float = 6.0
 @export var shake_duration: float = 0.2
 ## Popsie yumruk atarken ne kadar büyüsün (ekrana doğru gelme hissi).
 @export var punch_scale: float = 1.15
-## Windup'ta işaretin yukarı çekilme mesafesi (piksel).
-@export var telegraph_lift: float = 40.0
+## Windup'ta eldivenin yukarı çekilme mesafesi (piksel).
+@export var glove_windup_lift: float = 40.0
+## Windup'ta eldivenin rengi (beyaz = renk değişmez).
 @export var windup_color: Color = Color(1.0, 0.85, 0.2)
+## Yumrukta eldivenin fırladığı yön ve mesafe (piksel; +y = aşağı, Dilara'ya doğru).
+@export var glove_punch_offset: Vector2 = Vector2(0.0, 120.0)
+## Yumrukta eldivenin büyüme katı (ekrana doğru gelme hissi).
+@export var glove_punch_scale: float = 1.4
+## Eldivenin fırlama / geri dönme süresi (saniye).
+@export var glove_punch_time: float = 0.06
+@export var glove_return_time: float = 0.18
 @export var open_color: Color = Color(0.6, 0.75, 1.0)
 @export var hurt_color: Color = Color(1.0, 0.35, 0.35)
 @export var stun_color: Color = Color(0.55, 0.55, 0.55)
 
+@export_group("Popsie Nakavt")
+## Nakavtta Popsie'nin varacağı saydamlık (1 = hiç saydamlaşmaz, 0 = tamamen kaybolur).
+@export_range(0.0, 1.0) var popsie_ko_alpha: float = 0.3
+## Saydamlaşmanın süresi (saniye).
+@export var popsie_ko_fade_time: float = 0.8
+## Saydamlaşma başlamadan önce bekleme (saniye; ko animasyonu önce görünsün diye).
+@export var popsie_ko_fade_delay: float = 0.0
+
 var _dilara_home: Vector2
-var _popsie_home: Vector2
-var _telegraph_rest_y: Dictionary = {} # CanvasItem → başlangıç y
+var _glove_rest_position: Dictionary[Node2D, Vector2] = {}
+var _glove_rest_scale: Dictionary[Node2D, Vector2] = {}
+var _glove_tweens: Dictionary[Node2D, Tween] = {}
 var _shake_tween: Tween
 var _dilara_tween: Tween
 var _popsie_tween: Tween
+## Tek seferlik animasyon bitince dönülecek duruş.
+var _popsie_base: StringName
+var _dilara_base: StringName
 
 
 func _ready() -> void:
 	if not _check_references():
 		return
-	_popsie_home = popsie_root.position
 	_dilara_home = dilara_root.position
 	dilara_root.modulate.a = dilara_alpha
-	for telegraph: CanvasItem in [left_telegraph, right_telegraph]:
-		if telegraph != null:
-			_telegraph_rest_y[telegraph] = _get_y(telegraph)
+	for glove: Node2D in [left_glove, right_glove]:
+		if glove != null:
+			_glove_rest_position[glove] = glove.position
+			_glove_rest_scale[glove] = glove.scale
+	if background != null and not background_animation.is_empty():
+		_play(background, background_animation)
 	if status_label != null:
 		status_label.modulate.a = 0.0
 	if flash_rect != null:
 		flash_rect.color.a = 0.0
 	_connect_signals()
-	_play(popsie_sprite, &"idle")
-	_play(dilara_sprite, &"idle")
+	if popsie_sprite != null:
+		popsie_sprite.animation_finished.connect(_on_popsie_animation_finished)
+	if dilara_sprite != null:
+		dilara_sprite.animation_finished.connect(_on_dilara_animation_finished)
+	_popsie_base = popsie_idle
+	_dilara_base = dilara_idle
+	_play(popsie_sprite, popsie_idle)
+	_play(dilara_sprite, dilara_idle)
+	if OS.is_debug_build():
+		_report_missing_animations()
 
 
 func _check_references() -> bool:
@@ -128,23 +197,26 @@ func _on_boss_hp_changed(current_hp: int, max_hp: int) -> void:
 
 
 func _on_boss_attack_started(attack: BoxingDreamController.Attack, windup_duration: float) -> void:
-	_play(popsie_sprite, _attack_anim(&"windup", attack))
+	_play(popsie_sprite, _windup_anim(attack))
 	popsie_root.modulate = Color.WHITE
-	for telegraph: CanvasItem in _telegraphs_for(attack):
-		telegraph.modulate = windup_color
-		var tween: Tween = create_tween()
-		tween.tween_property(telegraph, "position:y", _telegraph_rest_y[telegraph] - telegraph_lift, windup_duration * 0.8)
+	_reset_gloves()
+	for glove: Node2D in _gloves_for(attack):
+		glove.modulate = windup_color
+		var tween: Tween = _restart_glove_tween(glove)
+		tween.tween_property(glove, "position:y", _glove_rest_position[glove].y - glove_windup_lift, windup_duration * 0.8)
 
 
 func _on_boss_punch_landed(attack: BoxingDreamController.Attack, was_hit: bool) -> void:
-	_play(popsie_sprite, _attack_anim(&"punch", attack))
-	_reset_telegraphs()
+	_play(popsie_sprite, _punch_anim(attack))
+	_reset_gloves()
+	for glove: Node2D in _gloves_for(attack):
+		_punch_glove(glove)
 	# Ekrana doğru gelme hissi.
 	_popsie_tween = _restart_tween(_popsie_tween)
 	_popsie_tween.tween_property(popsie_root, "scale", Vector2.ONE * punch_scale, 0.06)
 	_popsie_tween.tween_property(popsie_root, "scale", Vector2.ONE, 0.15)
 	if was_hit:
-		_play(dilara_sprite, &"hurt")
+		_play(dilara_sprite, dilara_hurt)
 		_flash(Color(1.0, 1.0, 1.0, 0.6))
 		_shake(hit_shake_strength)
 		_tint(dilara_root, hurt_color, 0.3, dilara_alpha)
@@ -152,36 +224,36 @@ func _on_boss_punch_landed(attack: BoxingDreamController.Attack, was_hit: bool) 
 
 
 func _on_boss_opened(_duration: float) -> void:
-	_play(popsie_sprite, &"open")
+	_set_popsie_base(popsie_open)
 	popsie_root.modulate = open_color
 	_show_status("!", 0.5)
 
 
 func _on_boss_recovered() -> void:
-	_play(popsie_sprite, &"idle")
+	_set_popsie_base(popsie_idle)
 	popsie_root.modulate = Color.WHITE
-	_reset_telegraphs()
+	_reset_gloves()
 
 
 func _on_player_dodged(direction: BoxingDreamController.DodgeState, duration: float) -> void:
 	var side: float = -1.0 if direction == BoxingDreamController.DodgeState.LEFT else 1.0
-	_play(dilara_sprite, &"dodge_left" if side < 0.0 else &"dodge_right")
+	_play(dilara_sprite, dilara_dodge_left if side < 0.0 else dilara_dodge_right)
 	_dilara_tween = _restart_tween(_dilara_tween)
 	_dilara_tween.tween_property(dilara_root, "position:x", _dilara_home.x + side * dodge_offset, duration * 0.3)
 	_dilara_tween.tween_interval(duration * 0.4)
 	_dilara_tween.tween_property(dilara_root, "position:x", _dilara_home.x, duration * 0.3)
-	_dilara_tween.tween_callback(_play.bind(dilara_sprite, &"idle"))
+	_dilara_tween.tween_callback(_return_dilara_from_move)
 
 
 func _on_player_jabbed(was_hit: bool) -> void:
-	_play(dilara_sprite, &"jab")
+	_play(dilara_sprite, dilara_jab)
 	# Jab: Dilara öne (yukarı) atılır, sonra yerine döner.
 	_dilara_tween = _restart_tween(_dilara_tween)
 	_dilara_tween.tween_property(dilara_root, "position", _dilara_home + Vector2(0.0, -40.0), 0.05)
 	_dilara_tween.tween_property(dilara_root, "position", _dilara_home, 0.1)
-	_dilara_tween.tween_callback(_play.bind(dilara_sprite, &"idle"))
+	_dilara_tween.tween_callback(_return_dilara_from_move)
 	if was_hit:
-		_play(popsie_sprite, &"hurt")
+		_play(popsie_sprite, popsie_hurt)
 		_shake(jab_shake_strength)
 		_tint(popsie_root, Color(2.0, 2.0, 2.0), 0.08, 1.0, open_color)
 		_popsie_tween = _restart_tween(_popsie_tween)
@@ -192,75 +264,165 @@ func _on_player_jabbed(was_hit: bool) -> void:
 
 
 func _on_player_stunned(duration: float) -> void:
-	_play(dilara_sprite, &"stunned")
+	_play(dilara_sprite, dilara_stunned)
 	_tint(dilara_root, stun_color, duration, dilara_alpha)
+	# stunned döngüsel olduğu için kendiliğinden bitmez: süre dolunca duruşa dön.
+	var tween: Tween = create_tween()
+	tween.tween_interval(duration)
+	tween.tween_callback(_return_dilara_to_base)
 
 
 func _on_boss_knocked_out() -> void:
-	_play(popsie_sprite, &"ko")
-	_reset_telegraphs()
+	_popsie_base = popsie_ko
+	_play(popsie_sprite, popsie_ko)
+	_reset_gloves()
 	_show_status(tr("NAKAVT!"), 2.0)
+	# Düşme hareketi yok: nakavtı ko animasyonu gösterir. Sadece saydamlaşma (Inspector'dan).
 	_popsie_tween = _restart_tween(_popsie_tween)
-	_popsie_tween.set_parallel(true)
-	_popsie_tween.tween_property(popsie_root, "rotation_degrees", 80.0, 0.8)
-	_popsie_tween.tween_property(popsie_root, "position:y", _popsie_home.y + 160.0, 0.8)
-	_popsie_tween.tween_property(popsie_root, "modulate:a", 0.3, 0.8)
+	_popsie_tween.tween_interval(popsie_ko_fade_delay)
+	_popsie_tween.tween_property(popsie_root, "modulate:a", popsie_ko_alpha, maxf(popsie_ko_fade_time, 0.01))
 
 
 func _on_player_defeated() -> void:
-	_play(dilara_sprite, &"ko")
+	_dilara_base = dilara_ko
+	_play(dilara_sprite, dilara_ko)
 	_dilara_tween = _restart_tween(_dilara_tween)
 	_dilara_tween.set_parallel(true)
 	_dilara_tween.tween_property(dilara_root, "position:y", _dilara_home.y + 120.0, 0.6)
 	_dilara_tween.tween_property(dilara_root, "modulate:a", 0.2, 0.6)
 
 
+## Popsie'nin duruşunu değiştirir. Yumruk animasyonu oynuyorsa yarıda kesmez; bitince bu duruşa geçer.
+## (Controller darbe anında aynı karede boss_punch_landed + boss_opened/recovered yayar.)
+func _set_popsie_base(base: StringName) -> void:
+	_popsie_base = base
+	if popsie_sprite != null and popsie_sprite.is_playing() and _is_punch(popsie_sprite.animation):
+		return
+	_play(popsie_sprite, base)
+
+
+func _on_popsie_animation_finished() -> void:
+	var current: StringName = popsie_sprite.animation
+	if current == _popsie_base or _is_windup(current):
+		return
+	_play(popsie_sprite, _popsie_base)
+
+
+func _on_dilara_animation_finished() -> void:
+	if dilara_sprite.animation != _dilara_base:
+		_play(dilara_sprite, _dilara_base)
+
+
+## Kaçma/jab hareketi bitti: animasyon hâlâ o hareketinse duruşa dön (hurt/ko gibi araya girenleri ezme).
+func _return_dilara_from_move() -> void:
+	if dilara_sprite == null:
+		return
+	var current: StringName = dilara_sprite.animation
+	if current == dilara_jab or current == dilara_dodge_left or current == dilara_dodge_right:
+		_play(dilara_sprite, _dilara_base)
+
+
+func _return_dilara_to_base() -> void:
+	if dilara_sprite != null and dilara_sprite.animation == dilara_stunned:
+		_play(dilara_sprite, _dilara_base)
+
+
 # --- Yardımcılar ---
 
 func _play(sprite: AnimatedSprite2D, animation_name: StringName) -> void:
+	if animation_name.is_empty():
+		return
 	if sprite != null and sprite.sprite_frames != null and sprite.sprite_frames.has_animation(animation_name):
 		sprite.play(animation_name)
 
 
-func _attack_anim(prefix: StringName, attack: BoxingDreamController.Attack) -> StringName:
+func _windup_anim(attack: BoxingDreamController.Attack) -> StringName:
 	match attack:
 		BoxingDreamController.Attack.LEFT_HOOK:
-			return StringName(prefix + "_left")
+			return popsie_windup_left
 		BoxingDreamController.Attack.RIGHT_HOOK:
-			return StringName(prefix + "_right")
+			return popsie_windup_right
 		_:
-			return StringName(prefix + "_straight")
+			return popsie_windup_straight
 
 
-## Sol kroşe → sol işaret, sağ kroşe → sağ işaret, düz → ikisi.
-func _telegraphs_for(attack: BoxingDreamController.Attack) -> Array[CanvasItem]:
-	var result: Array[CanvasItem] = []
-	if attack != BoxingDreamController.Attack.RIGHT_HOOK and left_telegraph != null:
-		result.append(left_telegraph)
-	if attack != BoxingDreamController.Attack.LEFT_HOOK and right_telegraph != null:
-		result.append(right_telegraph)
+func _punch_anim(attack: BoxingDreamController.Attack) -> StringName:
+	match attack:
+		BoxingDreamController.Attack.LEFT_HOOK:
+			return popsie_punch_left
+		BoxingDreamController.Attack.RIGHT_HOOK:
+			return popsie_punch_right
+		_:
+			return popsie_punch_straight
+
+
+func _is_windup(animation_name: StringName) -> bool:
+	return animation_name in [popsie_windup_left, popsie_windup_right, popsie_windup_straight]
+
+
+func _is_punch(animation_name: StringName) -> bool:
+	return animation_name in [popsie_punch_left, popsie_punch_right, popsie_punch_straight]
+
+
+## Debug: Inspector'da adı yazılı ama SpriteFrames'te olmayan animasyonları Output'a bir kez yazar.
+func _report_missing_animations() -> void:
+	_report_missing(popsie_sprite, "Popsie", [popsie_idle, popsie_windup_left, popsie_windup_right,
+			popsie_windup_straight, popsie_punch_left, popsie_punch_right, popsie_punch_straight,
+			popsie_open, popsie_hurt, popsie_ko])
+	_report_missing(dilara_sprite, "Dilara", [dilara_idle, dilara_dodge_left, dilara_dodge_right,
+			dilara_jab, dilara_hurt, dilara_stunned, dilara_ko])
+
+
+func _report_missing(sprite: AnimatedSprite2D, label: String, names: Array[StringName]) -> void:
+	if sprite == null:
+		return
+	if sprite.sprite_frames == null:
+		print("[BoxingView] %s: Sprite Frames boş, animasyon oynamayacak." % label)
+		return
+	var missing: PackedStringArray = []
+	for animation_name: StringName in names:
+		if not animation_name.is_empty() and not sprite.sprite_frames.has_animation(animation_name):
+			missing.append(animation_name)
+	if not missing.is_empty():
+		print("[BoxingView] %s: SpriteFrames'te eksik animasyon: %s" % [label, ", ".join(missing)])
+
+
+## Sol kroşe → sol eldiven, sağ kroşe → sağ eldiven, düz → ikisi.
+func _gloves_for(attack: BoxingDreamController.Attack) -> Array[Node2D]:
+	var result: Array[Node2D] = []
+	if attack != BoxingDreamController.Attack.RIGHT_HOOK and left_glove != null:
+		result.append(left_glove)
+	if attack != BoxingDreamController.Attack.LEFT_HOOK and right_glove != null:
+		result.append(right_glove)
 	return result
 
 
-func _reset_telegraphs() -> void:
-	for telegraph: CanvasItem in _telegraph_rest_y:
-		telegraph.modulate = Color.WHITE
-		_set_y(telegraph, _telegraph_rest_y[telegraph])
+## Eldiven Dilara'ya doğru fırlar ve büyür, sonra yerine döner.
+func _punch_glove(glove: Node2D) -> void:
+	var rest_position: Vector2 = _glove_rest_position[glove]
+	var rest_scale: Vector2 = _glove_rest_scale[glove]
+	var tween: Tween = _restart_glove_tween(glove)
+	tween.set_parallel(true)
+	tween.tween_property(glove, "position", rest_position + glove_punch_offset, glove_punch_time)
+	tween.tween_property(glove, "scale", rest_scale * glove_punch_scale, glove_punch_time)
+	tween.chain().tween_property(glove, "position", rest_position, glove_return_time)
+	tween.tween_property(glove, "scale", rest_scale, glove_return_time)
 
 
-func _get_y(item: CanvasItem) -> float:
-	if item is Node2D:
-		return (item as Node2D).position.y
-	if item is Control:
-		return (item as Control).position.y
-	return 0.0
+## Eldivenleri hemen başlangıç konumuna/ölçeğine/rengine döndürür.
+func _reset_gloves() -> void:
+	for glove: Node2D in _glove_rest_position:
+		var tween: Tween = _glove_tweens.get(glove)
+		if tween != null and tween.is_valid():
+			tween.kill()
+		glove.modulate = Color.WHITE
+		glove.position = _glove_rest_position[glove]
+		glove.scale = _glove_rest_scale[glove]
 
 
-func _set_y(item: CanvasItem, y: float) -> void:
-	if item is Node2D:
-		(item as Node2D).position.y = y
-	elif item is Control:
-		(item as Control).position.y = y
+func _restart_glove_tween(glove: Node2D) -> Tween:
+	_glove_tweens[glove] = _restart_tween(_glove_tweens.get(glove))
+	return _glove_tweens[glove]
 
 
 func _return_dilara_home(duration: float) -> void:

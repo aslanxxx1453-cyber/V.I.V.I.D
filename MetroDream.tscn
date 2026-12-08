@@ -2,6 +2,303 @@
 
 [ext_resource type="Script" uid="uid://c7sbx6qp32apg" path="res://BoxingDreamController.gd" id="1_0fpla"]
 [ext_resource type="Script" uid="uid://bd2kj3a8itq2u" path="res://BoxingDreamView.gd" id="2_5svrs"]
+[ext_resource type="Script" uid="uid://dexv5h7wwx4ie" path="res://BoxingDreamAudio.gd" id="3_6ge2h"]
+[ext_resource type="Texture2D" uid="uid://qkws5n412lab" path="res://Assets/Sprites/Zenta_Woman_İdle.png" id="3_ao1t5"]
+[ext_resource type="Texture2D" uid="uid://dbf5mq8763vp" path="res://Assets/Sprites/Sprite-0010.png" id="3_jcb3f"]
+[ext_resource type="Texture2D" uid="uid://cnwluuatjxh15" path="res://Assets/Sprites/Popsi_Dies.png" id="4_e7abb"]
+[ext_resource type="Texture2D" uid="uid://x0h2chcqot30" path="res://Assets/Sprites/Popsi Man İdle 2.png" id="4_jcb3f"]
+[ext_resource type="AudioStream" uid="uid://bqi6eme7yag2c" path="res://Assets/Sounds/Zil Sesi.mp3" id="4_w1e7i"]
+[ext_resource type="Texture2D" uid="uid://c6koujobaywsd" path="res://Assets/Sprites/Sol Yumruk.png" id="5_av2sy"]
+[ext_resource type="AudioStream" uid="uid://besqornpux5l6" path="res://Assets/Sounds/1.Rüya Sağ Yumruk Sesi.mp3" id="5_edakv"]
+[ext_resource type="Texture2D" uid="uid://be3qg4hk7scqk" path="res://Assets/Sprites/Sağ Yumruk.png" id="6_acteg"]
+[ext_resource type="AudioStream" uid="uid://dhws2x83p5els" path="res://Assets/Sounds/1.Rüya Sol Yumruk Sesi.mp3" id="6_md3fu"]
+[ext_resource type="Texture2D" uid="uid://ctvyc10qrph8y" path="res://Assets/Sprites/Zenta_Dodge1.png" id="7_acteg"]
+[ext_resource type="Texture2D" uid="uid://qaaahsqm0ult" path="res://Assets/Sprites/Zenta_Dodge1-export.png" id="7_gjh70"]
+[ext_resource type="AudioStream" uid="uid://8rk6mqhe7qsf" path="res://Assets/Sounds/1.Rüya Sağ Boşa Yumruk Atma Sesi.mp3" id="7_kds4v"]
+[ext_resource type="Texture2D" uid="uid://umwrxu3sb3pb" path="res://Assets/Sprites/Zenta_Woman.png" id="7_krsqc"]
+[ext_resource type="AudioStream" uid="uid://todq4gbi34e0" path="res://Assets/Sounds/1.Rüya Sola Boşa Yumruk Atma Sesi.mp3" id="8_p4rop"]
+[ext_resource type="AudioStream" uid="uid://bd8fqbxd284q2" path="res://Assets/Sounds/Popsie K.O. 2.mp3" id="9_2mx3r"]
+[ext_resource type="AudioStream" uid="uid://cks8asbhpafjq" path="res://Assets/Sounds/1. Rüya Yumruktan Kaçma Sesi.mp3" id="9_p4rop"]
+[ext_resource type="AudioStream" uid="uid://clm1omkgfi3rv" path="res://Assets/Sounds/Dilara K.O..mp3" id="11_2mx3r"]
+[ext_resource type="AudioStream" uid="uid://dfuodk6ob6fln" path="res://Assets/Sounds/1.Rüya Yumruk Sesi (düşman).wav" id="13_ao1t5"]
+[ext_resource type="AudioStream" uid="uid://djtuaqjbnlrxy" path="res://Assets/Sounds/1.Rüya Sol Yumruk Sesi(ana karakter).wav" id="14_y3sm8"]
+[ext_resource type="AudioStream" uid="uid://drreo8s0biwcl" path="res://Assets/Sounds/1.Rüya Boşa Yumruk Atma Sesi.wav" id="15_jcb3f"]
+[ext_resource type="AudioStream" uid="uid://b6cubrej82vlk" path="res://Assets/Sounds/1. Rüya_metor_sesi_ver4.mp3" id="21_e7abb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u8kf4"]
+atlas = ExtResource("3_jcb3f")
+region = Rect2(1284, 0, 321, 182)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k0kmp"]
+atlas = ExtResource("3_jcb3f")
+region = Rect2(963, 0, 321, 182)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pcpim"]
+atlas = ExtResource("3_jcb3f")
+region = Rect2(642, 0, 321, 182)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mj347"]
+atlas = ExtResource("3_jcb3f")
+region = Rect2(321, 0, 321, 182)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iloa2"]
+atlas = ExtResource("3_jcb3f")
+region = Rect2(0, 0, 321, 182)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jj21k"]
+atlas = ExtResource("3_jcb3f")
+region = Rect2(1605, 0, 321, 182)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ogsd"]
+atlas = ExtResource("3_jcb3f")
+region = Rect2(1926, 0, 321, 182)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wra75"]
+atlas = ExtResource("3_jcb3f")
+region = Rect2(2247, 0, 321, 182)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_skb7t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u8kf4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k0kmp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pcpim")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mj347")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iloa2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jj21k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ogsd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wra75")
+}],
+"loop": 1,
+"name": &"Background",
+"speed": 8.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yfpeb"]
+atlas = ExtResource("4_e7abb")
+region = Rect2(0, 0, 70, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x7oyv"]
+atlas = ExtResource("4_e7abb")
+region = Rect2(70, 0, 70, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7fddh"]
+atlas = ExtResource("4_e7abb")
+region = Rect2(210, 0, 70, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cx154"]
+atlas = ExtResource("4_e7abb")
+region = Rect2(140, 0, 70, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_swxec"]
+atlas = ExtResource("4_e7abb")
+region = Rect2(350, 0, 70, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p2g52"]
+atlas = ExtResource("4_e7abb")
+region = Rect2(280, 0, 70, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_km6ny"]
+atlas = ExtResource("4_jcb3f")
+region = Rect2(0, 0, 70, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7cjae"]
+atlas = ExtResource("4_jcb3f")
+region = Rect2(70, 0, 70, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nkl1v"]
+atlas = ExtResource("4_jcb3f")
+region = Rect2(140, 0, 70, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_17e5m"]
+atlas = ExtResource("4_jcb3f")
+region = Rect2(210, 0, 70, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rflv6"]
+atlas = ExtResource("4_jcb3f")
+region = Rect2(280, 0, 70, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x3d8e"]
+atlas = ExtResource("4_jcb3f")
+region = Rect2(350, 0, 70, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qnm1a"]
+atlas = ExtResource("4_jcb3f")
+region = Rect2(420, 0, 70, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jsqhx"]
+atlas = ExtResource("4_jcb3f")
+region = Rect2(490, 0, 70, 112)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y3sm8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yfpeb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x7oyv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7fddh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cx154")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_swxec")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p2g52")
+}],
+"loop": 0,
+"name": &"PopsieDie",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_km6ny")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7cjae")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nkl1v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_17e5m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rflv6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x3d8e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qnm1a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jsqhx")
+}],
+"loop": 1,
+"name": &"PopsieIdle",
+"speed": 8.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hoaud"]
+atlas = ExtResource("7_krsqc")
+region = Rect2(0, 0, 70, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ovw6u"]
+atlas = ExtResource("7_gjh70")
+region = Rect2(0, 0, 70, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vbkfx"]
+atlas = ExtResource("7_acteg")
+region = Rect2(0, 0, 70, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y3sm8"]
+atlas = ExtResource("3_ao1t5")
+region = Rect2(0, 0, 71, 114)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jcb3f"]
+atlas = ExtResource("3_ao1t5")
+region = Rect2(71, 0, 71, 114)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7to4s"]
+atlas = ExtResource("3_ao1t5")
+region = Rect2(142, 0, 71, 114)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_av2sy"]
+atlas = ExtResource("3_ao1t5")
+region = Rect2(213, 0, 71, 114)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_acteg"]
+atlas = ExtResource("3_ao1t5")
+region = Rect2(284, 0, 71, 114)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gjh70"]
+atlas = ExtResource("3_ao1t5")
+region = Rect2(355, 0, 71, 114)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_krsqc"]
+atlas = ExtResource("3_ao1t5")
+region = Rect2(426, 0, 71, 114)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e7abb"]
+atlas = ExtResource("3_ao1t5")
+region = Rect2(497, 0, 71, 114)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2mx3r"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hoaud")
+}],
+"loop": 1,
+"name": &"Attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ovw6u")
+}],
+"loop": 1,
+"name": &"DodgeLeft",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vbkfx")
+}],
+"loop": 1,
+"name": &"DodgeRight",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y3sm8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jcb3f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7to4s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_av2sy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_acteg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gjh70")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_krsqc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e7abb")
+}],
+"loop": 1,
+"name": &"ZentaIdle",
+"speed": 8.0
+}]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_skb7t"]
 bg_color = Color(8.278489e-06, 0.65461004, 0.8716204, 1)
@@ -12,68 +309,68 @@ bg_color = Color(0.8821055, 0.48222053, 9.62615e-07, 1)
 [node name="MetroDream" type="Node2D" unique_id=1465080573]
 script = ExtResource("1_0fpla")
 
-[node name="View" type="Node2D" parent="." unique_id=105248704 node_paths=PackedStringArray("controller", "popsie_root", "popsie_sprite", "left_telegraph", "right_telegraph", "dilara_root", "dilara_sprite", "player_hp_bar", "boss_hp_bar", "status_label", "flash_rect")]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1225253100]
+position = Vector2(573, 324.00003)
+scale = Vector2(3.6, 3.6)
+sprite_frames = SubResource("SpriteFrames_skb7t")
+animation = &"Background"
+frame_progress = 0.61487997
+
+[node name="View" type="Node2D" parent="." unique_id=105248704 node_paths=PackedStringArray("controller", "background", "popsie_root", "popsie_sprite", "left_glove", "right_glove", "dilara_root", "dilara_sprite", "player_hp_bar", "boss_hp_bar", "status_label", "flash_rect")]
 script = ExtResource("2_5svrs")
 controller = NodePath("..")
+background = NodePath("../AnimatedSprite2D")
 popsie_root = NodePath("Popsie")
 popsie_sprite = NodePath("Popsie/Sprite")
-left_telegraph = NodePath("Popsie/LeftGlove")
-right_telegraph = NodePath("Popsie/RightGlove")
+left_glove = NodePath("Popsie/LeftGlove")
+right_glove = NodePath("Popsie/RightGlove")
 dilara_root = NodePath("Dilara")
-dilara_sprite = NodePath("Dilara/Sprite")
+dilara_sprite = NodePath("Dilara/Sprite2")
 player_hp_bar = NodePath("HUD/PlayerHpBar")
 boss_hp_bar = NodePath("HUD/BossHpBar")
 status_label = NodePath("HUD/StatusLabel")
 flash_rect = NodePath("HUD/FlashRect")
-
-[node name="Background" type="ColorRect" parent="View" unique_id=1176658377]
-offset_right = 1152.0
-offset_bottom = 648.0
-mouse_filter = 2
-color = Color(0.12156863, 0.078431375, 0.18039216, 1)
+popsie_idle = &"PopsieIdle"
+popsie_ko = &"PopsieDie"
+dilara_idle = &"ZentaIdle"
+dilara_dodge_left = &"DodgeLeft"
+dilara_dodge_right = &"DodgeRight"
+dilara_jab = &"Attack"
+punch_scale = 1.25
+glove_windup_lift = 80.0
+glove_punch_offset = Vector2(0, 80)
+glove_punch_scale = 2.0
+glove_punch_time = 0.1
 
 [node name="Popsie" type="Node2D" parent="View" unique_id=693495829]
 position = Vector2(576, 270)
 
-[node name="Sprite" type="AnimatedSprite2D" parent="View/Popsie" unique_id=874126475]
+[node name="Sprite" type="AnimatedSprite2D" parent="View/Popsie" unique_id=720841931]
+position = Vector2(0, 22)
+scale = Vector2(3.6, 3.6)
+sprite_frames = SubResource("SpriteFrames_y3sm8")
+animation = &"PopsieDie"
+frame = 4
+frame_progress = 1.0
 
-[node name="Body" type="ColorRect" parent="View/Popsie" unique_id=2142725599]
-offset_left = -120.0
-offset_top = -170.0
-offset_right = 120.0
-offset_bottom = 169.60437
-scale = Vector2(1, 0.98644197)
-mouse_filter = 2
-color = Color(0.8509804, 0.54901963, 0.3019608, 1)
+[node name="RightGlove" type="Sprite2D" parent="View/Popsie" unique_id=337311530]
+position = Vector2(94, 52.600006)
+scale = Vector2(3.6, 3.6)
+texture = ExtResource("5_av2sy")
 
-[node name="LeftGlove" type="ColorRect" parent="View/Popsie" unique_id=2056553208]
-offset_left = -215.0
-offset_top = -85.0
-offset_right = -125.0
-offset_bottom = 5.0
-mouse_filter = 2
-color = Color(0.9019608, 0.14901961, 0.14901961, 1)
-
-[node name="RightGlove" type="ColorRect" parent="View/Popsie" unique_id=655123458]
-offset_left = 125.0
-offset_top = -85.0
-offset_right = 215.0
-offset_bottom = 5.0
-mouse_filter = 2
-color = Color(0.9019608, 0.14901961, 0.14901961, 1)
+[node name="LeftGlove" type="Sprite2D" parent="View/Popsie" unique_id=285403609]
+position = Vector2(-94, 52.600006)
+scale = Vector2(3.6, 3.6)
+texture = ExtResource("6_acteg")
 
 [node name="Dilara" type="Node2D" parent="View" unique_id=1410231201]
 position = Vector2(576, 530)
 
-[node name="Sprite" type="AnimatedSprite2D" parent="View/Dilara" unique_id=720841931]
-
-[node name="Body" type="ColorRect" parent="View/Dilara" unique_id=1555432618]
-offset_left = -75.0
-offset_top = -115.0
-offset_right = 75.0
-offset_bottom = 115.0
-mouse_filter = 2
-color = Color(0.2509804, 0.4509804, 0.9490196, 1)
+[node name="Sprite2" type="AnimatedSprite2D" parent="View/Dilara" unique_id=874126475]
+position = Vector2(0, -83)
+scale = Vector2(3.6, 3.6)
+sprite_frames = SubResource("SpriteFrames_2mx3r")
+animation = &"Attack"
 
 [node name="HUD" type="CanvasLayer" parent="View" unique_id=203864670]
 layer = 10
@@ -85,6 +382,7 @@ offset_right = 194.0
 offset_bottom = 50.0
 theme_override_font_sizes/font_size = 24
 text = "Zenta Woman"
+metadata/_edit_use_anchors_ = true
 
 [node name="PlayerHpBar" type="ProgressBar" parent="View/HUD" unique_id=1755278984]
 offset_left = 32.0
@@ -94,6 +392,7 @@ offset_bottom = 80.0
 theme_override_styles/fill = SubResource("StyleBoxFlat_skb7t")
 value = 100.0
 show_percentage = false
+metadata/_edit_use_anchors_ = true
 
 [node name="BossHpLabel" type="Label" parent="View/HUD" unique_id=450484599]
 offset_left = 984.2
@@ -102,6 +401,7 @@ offset_right = 1119.2019
 offset_bottom = 50.0
 theme_override_font_sizes/font_size = 24
 text = "Popsie Man"
+metadata/_edit_use_anchors_ = true
 
 [node name="BossHpBar" type="ProgressBar" parent="View/HUD" unique_id=893843203]
 offset_left = 700.0
@@ -112,6 +412,7 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_5bnra")
 value = 100.0
 fill_mode = 1
 show_percentage = false
+metadata/_edit_use_anchors_ = true
 
 [node name="StatusLabel" type="Label" parent="View/HUD" unique_id=150825708]
 offset_left = 276.0
@@ -120,6 +421,7 @@ offset_right = 876.0
 offset_bottom = 190.0
 theme_override_font_sizes/font_size = 72
 horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="FlashRect" type="ColorRect" parent="View/HUD" unique_id=1885903949]
 anchors_preset = 15
@@ -129,3 +431,69 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(1, 1, 1, 0)
+metadata/_edit_use_anchors_ = true
+
+[node name="Audio" type="Node" parent="." unique_id=1622487081 node_paths=PackedStringArray("controller", "ambience", "fight_start", "popsie_hit_left", "popsie_hit_right", "popsie_hit_straight", "popsie_whiff_left", "popsie_whiff_right", "popsie_whiff_straight", "popsie_ko", "dodge", "jab_hit", "jab_blocked", "dilara_ko")]
+script = ExtResource("3_6ge2h")
+controller = NodePath("..")
+ambience = NodePath("MetroVoice")
+fight_start = NodePath("FightStart")
+popsie_hit_left = NodePath("LeftPunch")
+popsie_hit_right = NodePath("RightPunch")
+popsie_hit_straight = NodePath("PopsieStraightPunch")
+popsie_whiff_left = NodePath("LeftWhiff")
+popsie_whiff_right = NodePath("RightWhiff")
+popsie_whiff_straight = NodePath("LeftWhiff")
+popsie_ko = NodePath("PopsieKO")
+dodge = NodePath("Dodge")
+jab_hit = NodePath("ZentaPunch")
+jab_blocked = NodePath("ZentaBlock")
+dilara_ko = NodePath("ZentaKO")
+
+[node name="FightStart" type="AudioStreamPlayer" parent="Audio" unique_id=795660740]
+stream = ExtResource("4_w1e7i")
+bus = &"SFX"
+
+[node name="RightPunch" type="AudioStreamPlayer" parent="Audio" unique_id=153478555]
+stream = ExtResource("5_edakv")
+bus = &"SFX"
+
+[node name="LeftPunch" type="AudioStreamPlayer" parent="Audio" unique_id=1043916956]
+stream = ExtResource("6_md3fu")
+bus = &"SFX"
+
+[node name="RightWhiff" type="AudioStreamPlayer" parent="Audio" unique_id=1226624237]
+stream = ExtResource("7_kds4v")
+bus = &"SFX"
+
+[node name="LeftWhiff" type="AudioStreamPlayer" parent="Audio" unique_id=315504840]
+stream = ExtResource("8_p4rop")
+bus = &"SFX"
+
+[node name="PopsieKO" type="AudioStreamPlayer" parent="Audio" unique_id=141183066]
+stream = ExtResource("9_2mx3r")
+bus = &"SFX"
+
+[node name="Dodge" type="AudioStreamPlayer" parent="Audio" unique_id=2050452345]
+stream = ExtResource("9_p4rop")
+bus = &"SFX"
+
+[node name="ZentaKO" type="AudioStreamPlayer" parent="Audio" unique_id=173845657]
+stream = ExtResource("11_2mx3r")
+bus = &"SFX"
+
+[node name="MetroVoice" type="AudioStreamPlayer" parent="Audio" unique_id=1390641000]
+stream = ExtResource("21_e7abb")
+bus = &"Music"
+
+[node name="PopsieStraightPunch" type="AudioStreamPlayer" parent="Audio" unique_id=1397826265]
+stream = ExtResource("13_ao1t5")
+bus = &"SFX"
+
+[node name="ZentaPunch" type="AudioStreamPlayer" parent="Audio" unique_id=1463387104]
+stream = ExtResource("14_y3sm8")
+bus = &"SFX"
+
+[node name="ZentaBlock" type="AudioStreamPlayer" parent="Audio" unique_id=1983570179]
+stream = ExtResource("15_jcb3f")
+bus = &"SFX"

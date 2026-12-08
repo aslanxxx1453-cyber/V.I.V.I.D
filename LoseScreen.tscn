@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cab14he2we72g"]
+
+[ext_resource type="Script" uid="uid://bsb5fa5imk5mi" path="res://LoseScreen.gd" id="1_rrrys"]
+[ext_resource type="AudioStream" uid="uid://chw5s356dkg23" path="res://Assets/Sounds/Rüya Kaybetme Sesi.mp3" id="2_4y7rf"]
+
+[node name="LoseScreen" type="CanvasLayer" unique_id=2075013082 node_paths=PackedStringArray("lose_sting")]
+script = ExtResource("1_rrrys")
+lose_sting = NodePath("AudioStreamPlayer")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1139543911]
+stream = ExtResource("2_4y7rf")
+bus = &"SFX"

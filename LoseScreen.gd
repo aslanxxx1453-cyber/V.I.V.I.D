@@ -1,14 +1,17 @@
 class_name LoseScreen
 extends CanvasLayer
-## Üç rüyanın ortak kaybetme ekranı. LevelManager kodla oluşturur ve yönetir; sahneye eklenmez.
-## Açılınca oyun duraklar (LevelManager yapar), ekran kararır, "lose sting" çalar.
+## Üç rüyanın ortak kaybetme ekranı. LevelManager oyun başında LoseScreen.tscn'den bir kez oluşturur ve yönetir;
+## başka sahnelere eklenmez. Açılınca oyun duraklar (LevelManager yapar), ekran kararır, kaybetme sesi çalar.
+## Beklenen node yapısı (LoseScreen.tscn):
+##   LoseScreen (CanvasLayer, bu script)
+##     └─ AudioStreamPlayer  ← lose_sting (sesi editörde seçilir; boşsa sessiz)
 ## "Tekrar Dene" (tık, Enter, Space veya E) → retry_pressed sinyali → LevelManager rüyayı yeniden başlatır.
 ## TODO (W15): UI ekibinin tasarımıyla değiştirilecek (font, arka plan, buton stili).
 
 signal retry_pressed
 
-## Ortak "lose sting" sesinin yolu. Dosya yoksa ses çalmaz (hata vermez).
-const LOSE_STING_PATH: String = "res://Assets/Audio/LoseSting.ogg"
+## Ekran açılınca çalan kaybetme sesi.
+@export var lose_sting: AudioStreamPlayer
 
 ## Ekranın kararma süresi (saniye).
 var fade_duration: float = 0.4
@@ -22,7 +25,6 @@ var is_open: bool = false
 
 var _root: Control
 var _retry_button: Button
-var _sting_player: AudioStreamPlayer
 var _accepts_input: bool = false
 
 
@@ -41,8 +43,8 @@ func open() -> void:
 	_retry_button.disabled = true
 	visible = true
 	_root.modulate.a = 0.0
-	if _sting_player.stream != null:
-		_sting_player.play()
+	if lose_sting != null and lose_sting.stream != null:
+		lose_sting.play()
 
 	var tween: Tween = create_tween()
 	tween.tween_property(_root, "modulate:a", 1.0, fade_duration)
@@ -110,8 +112,3 @@ func _build_ui() -> void:
 	_retry_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_retry_button.pressed.connect(_on_retry_button_pressed)
 	box.add_child(_retry_button)
-
-	_sting_player = AudioStreamPlayer.new()
-	if ResourceLoader.exists(LOSE_STING_PATH):
-		_sting_player.stream = load(LOSE_STING_PATH)
-	add_child(_sting_player)

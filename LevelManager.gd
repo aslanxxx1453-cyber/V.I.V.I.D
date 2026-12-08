@@ -17,6 +17,8 @@ const HUB_SCENE_PATH: String = "res://Dilara_s Room.tscn"
 const LAST_EPISODE: int = 3
 ## preload: autoload, global sınıf listesi güncellenmeden de LoseScreen'i bulabilsin.
 const LoseScreenScript = preload("res://LoseScreen.gd")
+## Ortak kaybetme ekranı sahnesi (kaybetme sesi bunun içindeki AudioStreamPlayer'da seçilir).
+const LOSE_SCREEN_SCENE_PATH: String = "res://LoseScreen.tscn"
 
 ## Siyah ekrana kararma / açılma süresi (saniye).
 @export var fade_duration: float = 0.6
@@ -42,10 +44,23 @@ func _ready() -> void:
 	# Lose screen açıkken oyun duraklatılır; geçiş efektleri yine de çalışsın.
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_create_fade_overlay()
-	_lose_screen = LoseScreenScript.new()
+	_lose_screen = _create_lose_screen()
 	_lose_screen.retry_pressed.connect(_on_lose_screen_retry_pressed)
 	add_child(_lose_screen)
 	PlayerInventory.reset_episode_flags(current_episode)
+
+
+## LoseScreen.tscn'den oluşturur. Sahne yoksa/bozuksa sessiz bir yedek ekran kurar (oyun çökmesin).
+func _create_lose_screen() -> LoseScreenScript:
+	if ResourceLoader.exists(LOSE_SCREEN_SCENE_PATH):
+		var scene: PackedScene = load(LOSE_SCREEN_SCENE_PATH) as PackedScene
+		if scene != null:
+			var node: Node = scene.instantiate()
+			if node is LoseScreenScript:
+				return node as LoseScreenScript
+			node.free()
+	push_warning("LevelManager: %s bulunamadı veya kökünde LoseScreen.gd yok; sessiz yedek ekran kullanılıyor." % LOSE_SCREEN_SCENE_PATH)
+	return LoseScreenScript.new()
 
 
 ## Sadece debug build: rüyadayken F9 → lose screen (test kısayolu, oyunda yok).

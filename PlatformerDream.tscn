@@ -840,6 +840,7 @@ metadata/_edit_use_anchors_ = true
 position = Vector2(120, 630)
 script = ExtResource("5_w0nfu")
 jump_height = 150.0
+jump_buffer_time = 0.1
 sprite = NodePath("Sprite")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1604764793]

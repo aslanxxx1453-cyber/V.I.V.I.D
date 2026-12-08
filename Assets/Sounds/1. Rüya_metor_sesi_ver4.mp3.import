@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b6cubrej82vlk"
+path="res://.godot/imported/1. Rüya_metor_sesi_ver4.mp3-a1d61b89ba494e722ade97ad630b8c16.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sounds/1. Rüya_metor_sesi_ver4.mp3"
+dest_files=["res://.godot/imported/1. Rüya_metor_sesi_ver4.mp3-a1d61b89ba494e722ade97ad630b8c16.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

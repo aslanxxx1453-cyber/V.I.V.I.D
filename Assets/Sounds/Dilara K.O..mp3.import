@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://clm1omkgfi3rv"
+path="res://.godot/imported/Dilara K.O..mp3-ca755fbc2bfd39f3617d4a0f48864398.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sounds/Dilara K.O..mp3"
+dest_files=["res://.godot/imported/Dilara K.O..mp3-ca755fbc2bfd39f3617d4a0f48864398.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
