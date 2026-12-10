@@ -79,6 +79,8 @@ enum BossState { WAITING, IDLE, WINDUP, OPEN, RECOVER, KO }
 @export var lose_delay: float = 1.2
 ## Popsie nakavt olunca bölüm bitişine kadar bekleme.
 @export var win_delay: float = 2.0
+## Kazanınca oynayan bölüm sonu videosu (taksi; .ogv). Boşsa normal kararmayla odaya dönülür.
+@export var exit_cutscene: VideoStream
 
 var player_hp: int
 var boss_hp: int
@@ -271,8 +273,12 @@ func _on_boss_defeated() -> void:
 	boss_knocked_out.emit()
 	if OS.is_debug_build():
 		print("[Boxing] Popsie Man nakavt")
-	await get_tree().create_timer(win_delay).timeout
-	LevelManager.complete_episode()
+	# Timer'a bağlanıyor (await değil): sahne bu arada kapanırsa çağrı kendiliğinden düşer.
+	get_tree().create_timer(win_delay).timeout.connect(_on_win_delay_finished)
+
+
+func _on_win_delay_finished() -> void:
+	LevelManager.complete_episode(exit_cutscene)
 
 
 ## Sol kroşe soldan gelir → sağa kaçılır; sağ kroşe → sola; düz → herhangi bir yön.

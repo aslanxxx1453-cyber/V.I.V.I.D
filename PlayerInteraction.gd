@@ -38,7 +38,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func try_interact() -> void:
-	if not can_interact or LevelManager.is_transitioning or current_target == null:
+	if not can_interact or LevelManager.is_player_locked() or current_target == null:
 		return
 	current_target.interact(self)
 	get_viewport().set_input_as_handled()

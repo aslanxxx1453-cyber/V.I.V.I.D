@@ -11,6 +11,7 @@ signal dream_restarted
 signal reality_returned
 signal transition_finished
 signal episode_completed(episode_id: int)
+signal cutscene_finished
 
 ## Hub sahnesi (Dilara'nın odası). Bölüm bitince buraya dönülür.
 const HUB_SCENE_PATH: String = "res://Dilara_s Room.tscn"
@@ -19,6 +20,8 @@ const LAST_EPISODE: int = 3
 const LoseScreenScript = preload("res://LoseScreen.gd")
 ## Ortak kaybetme ekranı sahnesi (kaybetme sesi bunun içindeki AudioStreamPlayer'da seçilir).
 const LOSE_SCREEN_SCENE_PATH: String = "res://LoseScreen.tscn"
+## Cutscene videosunu geçme tuşu (Input Map aksiyonu).
+const CUTSCENE_SKIP_ACTION: StringName = &"ui_cancel"
 
 ## Siyah ekrana kararma / açılma süresi (saniye).
 @export var fade_duration: float = 0.6
@@ -31,6 +34,9 @@ var current_dream_path: String = ""
 ## Rüyadan dönülecek gerçek dünya sahnesi (rüyaya girerken kaydedilir).
 var reality_scene_path: String = ""
 var is_transitioning: bool = false
+## Geçiş efekti (ör. TV'ye zoom) oynarken oyuncu hareket/etkileşim yapamasın. Sahne değişince sıfırlanır.
+var is_input_locked: bool = false
+var is_cutscene_playing: bool = false
 ## Rüya içi kayıt noktası. 0 = baştan. Ep 3'te Faz 2'ye geçince BossDreamController 2 yapar;
 ## restart_dream() sonrası yeni sahne bunu okuyup Faz 2'den başlar.
 var dream_checkpoint: int = 0
@@ -38,12 +44,17 @@ var dream_checkpoint: int = 0
 var _fade_layer: CanvasLayer
 var _fade_rect: ColorRect
 var _lose_screen: LoseScreenScript
+## Yeni sahnenin istediği açılış süresi (SceneIntro ayarlar). -1 = varsayılan fade_duration.
+var _next_fade_in: float = -1.0
+var _cutscene_layer: CanvasLayer
+var _video_player: VideoStreamPlayer
 
 
 func _ready() -> void:
 	# Lose screen açıkken oyun duraklatılır; geçiş efektleri yine de çalışsın.
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_create_fade_overlay()
+	_create_cutscene_overlay()
 	_lose_screen = _create_lose_screen()
 	_lose_screen.retry_pressed.connect(_on_lose_screen_retry_pressed)
 	add_child(_lose_screen)
@@ -65,6 +76,10 @@ func _create_lose_screen() -> LoseScreenScript:
 
 ## Sadece debug build: rüyadayken F9 → lose screen (test kısayolu, oyunda yok).
 func _unhandled_input(event: InputEvent) -> void:
+	if is_cutscene_playing and event.is_action_pressed(CUTSCENE_SKIP_ACTION):
+		get_viewport().set_input_as_handled()
+		_end_cutscene()
+		return
 	if not OS.is_debug_build() or not is_in_dream:
 		return
 	var key_event: InputEventKey = event as InputEventKey
@@ -93,8 +108,23 @@ func change_reality_scene(scene_path: String) -> void:
 	await _change_scene_with_fade(scene_path)
 
 
-## TargetNPC uyutulunca çağırır. Gerçek dünya sahnesini kaydeder, rüya sahnesine geçer.
-func load_dream_scene(scene_path: String) -> void:
+## Oyuncu şu an hareket/etkileşim yapamaz mı (geçiş, geçiş efekti veya cutscene).
+func is_player_locked() -> bool:
+	return is_transitioning or is_input_locked or is_cutscene_playing
+
+
+## Yeni açılan sahne, siyah ekranın ne kadar sürede açılacağını ister (SceneIntro, kendi _ready'sinde).
+## Sadece bir sahne geçişi sürerken geçerlidir.
+func request_fade_in(duration: float) -> void:
+	if is_transitioning:
+		_next_fade_in = duration
+
+
+## TargetNPC uyutulunca (veya DreamEntryTransition efektinin sonunda) çağırır.
+## Gerçek dünya sahnesini kaydeder, rüya sahnesine geçer.
+## flash_color: geçiş ekranının rengi (Ep 1: beyaz). fade_out_time / fade_in_time: -1 = fade_duration.
+func load_dream_scene(scene_path: String, flash_color: Color = Color.BLACK,
+		fade_out_time: float = -1.0, fade_in_time: float = -1.0) -> void:
 	if is_transitioning:
 		return
 	if not ResourceLoader.exists(scene_path):
@@ -108,7 +138,7 @@ func load_dream_scene(scene_path: String) -> void:
 	current_dream_path = scene_path
 	dream_checkpoint = 0
 	is_in_dream = true # Yeni sahnenin _ready'si doğru değeri görsün diye geçişten önce.
-	await _change_scene_with_fade(scene_path)
+	await _change_scene_with_fade(scene_path, flash_color, fade_out_time, fade_in_time)
 	dream_entered.emit(scene_path)
 
 
@@ -162,9 +192,10 @@ func restart_dream() -> void:
 
 
 ## Rüya kazanılınca dream controller çağırır: (cutscene) → sonraki bölüm → Dilara'nın odası.
-## TODO (W14): Bölüm sonu cutscene'i (Ep 1/2 taksi, Ep 3 final) burada oynatılacak.
+## cutscene verilirse: ekran anında kararır, video oynar (CUTSCENE_SKIP_ACTION ile geçilir), sonra oda açılır.
+## cutscene null ise normal kararma ile odaya geçilir.
 ## TODO (W15): Ep 3 sonrası jenerik → ana menü.
-func complete_episode() -> void:
+func complete_episode(cutscene: VideoStream = null) -> void:
 	if not is_in_dream or is_transitioning:
 		return
 	var finished_episode: int = current_episode
@@ -176,6 +207,16 @@ func complete_episode() -> void:
 		push_warning("LevelManager: Final cutscene ve ana menü henüz yok, hub'a dönülüyor.")
 	else:
 		start_episode(finished_episode + 1)
+	if cutscene == null:
+		await _change_scene_with_fade(HUB_SCENE_PATH)
+		return
+	# Ani kesme: siyah ekran, rüya sahnesi kapanır, video oynar.
+	is_transitioning = true
+	_fade_rect.color = Color.BLACK
+	var dream_scene: Node = get_tree().current_scene
+	if dream_scene != null:
+		dream_scene.queue_free()
+	await _play_cutscene(cutscene)
 	await _change_scene_with_fade(HUB_SCENE_PATH)
 
 
@@ -194,22 +235,76 @@ func return_to_reality() -> void:
 
 # --- İç yardımcılar ---
 
-func _change_scene_with_fade(scene_path: String) -> void:
+## Ekranı color'a karartır, sahneyi değiştirir, açar. Süreler -1 ise fade_duration kullanılır.
+## Yeni sahne request_fade_in() ile açılış süresini değiştirebilir.
+func _change_scene_with_fade(scene_path: String, color: Color = Color.BLACK,
+		fade_out_time: float = -1.0, fade_in_time: float = -1.0) -> void:
 	is_transitioning = true
-	await _fade_to(1.0)
+	_next_fade_in = -1.0
+	if _fade_rect.color.a <= 0.0:
+		_fade_rect.color = Color(color, 0.0)
+	await _fade_to(1.0, fade_out_time)
+	is_input_locked = false
 	var error: Error = get_tree().change_scene_to_file(scene_path)
 	if error != OK:
 		push_error("LevelManager: Sahne yüklenemedi (%s): %s" % [error_string(error), scene_path])
 	await get_tree().create_timer(hold_duration).timeout
-	await _fade_to(0.0)
+	var open_time: float = _next_fade_in if _next_fade_in >= 0.0 else fade_in_time
+	_next_fade_in = -1.0
+	await _fade_to(0.0, open_time)
 	is_transitioning = false
 	transition_finished.emit()
 
 
-func _fade_to(target_alpha: float) -> void:
+func _fade_to(target_alpha: float, duration: float = -1.0) -> void:
+	var time: float = fade_duration if duration < 0.0 else duration
+	if time <= 0.0:
+		_fade_rect.color.a = target_alpha
+		return
 	var tween: Tween = create_tween()
-	tween.tween_property(_fade_rect, "color:a", target_alpha, fade_duration)
+	tween.tween_property(_fade_rect, "color:a", target_alpha, time)
 	await tween.finished
+
+
+## Videoyu tam ekran oynatır; bitince veya geçilince döner.
+func _play_cutscene(stream: VideoStream) -> void:
+	is_cutscene_playing = true
+	_video_player.stream = stream
+	_cutscene_layer.visible = true
+	_video_player.play()
+	if not _video_player.is_playing():
+		push_warning("LevelManager: Cutscene videosu oynatılamadı (Godot sadece .ogv oynatır).")
+		_end_cutscene()
+		return
+	await cutscene_finished
+
+
+func _end_cutscene() -> void:
+	if not is_cutscene_playing:
+		return
+	is_cutscene_playing = false
+	_video_player.stop()
+	_cutscene_layer.visible = false
+	cutscene_finished.emit()
+
+
+func _on_video_finished() -> void:
+	_end_cutscene()
+
+
+## Cutscene katmanı siyah ekranın üstünde durur: video biterken arkada siyah kalır.
+func _create_cutscene_overlay() -> void:
+	_cutscene_layer = CanvasLayer.new()
+	_cutscene_layer.layer = 101
+	_cutscene_layer.visible = false
+	add_child(_cutscene_layer)
+
+	_video_player = VideoStreamPlayer.new()
+	_video_player.expand = true
+	_video_player.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_video_player.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_video_player.finished.connect(_on_video_finished)
+	_cutscene_layer.add_child(_video_player)
 
 
 ## Siyah geçiş katmanı kodla oluşturulur; autoload'ın çocuğu olduğu için sahne değişince kaybolmaz.

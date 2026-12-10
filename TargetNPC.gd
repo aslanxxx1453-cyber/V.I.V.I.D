@@ -15,6 +15,8 @@ signal target_neutralized(target_name: String)
 @export var is_conscious: bool = true
 ## Uyuttuktan sonra rüyaya geçmeden önce bekleme süresi (saniye).
 @export var transition_delay: float = 0.5
+## Bölüme özel rüyaya giriş efekti (Ep 1: TvDreamEntry). Boşsa düz siyah geçiş.
+@export var entry_transition: DreamEntryTransition
 
 
 func _init() -> void:
@@ -54,4 +56,7 @@ func trigger_dream_transition() -> void:
 	if dream_scene_path.is_empty():
 		push_error("TargetNPC (%s): dream_scene_path boş. Inspector'dan rüya sahnesini seç." % target_name)
 		return
-	LevelManager.load_dream_scene(dream_scene_path)
+	if entry_transition != null:
+		entry_transition.play(dream_scene_path)
+	else:
+		LevelManager.load_dream_scene(dream_scene_path)

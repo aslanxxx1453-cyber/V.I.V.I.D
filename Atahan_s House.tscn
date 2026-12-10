@@ -23,6 +23,12 @@
 [ext_resource type="Texture2D" uid="uid://cpnywj6v6hytw" path="res://Assets/Object PNG_s/Atahan_s House/Koltuk Kolluk Yan.png" id="20_0s7om"]
 [ext_resource type="Script" uid="uid://bju1gpvqfjicb" path="res://InteractableObject.gd" id="22_k1slo"]
 [ext_resource type="Script" uid="uid://ccebt1on4gp7c" path="res://TargetNPC.gd" id="23_ug4y4"]
+[ext_resource type="Script" uid="uid://bq0sw8om0f372" path="res://SceneIntro.gd" id="24_ghdum"]
+[ext_resource type="AudioStream" uid="uid://w6c7b608css1" path="res://Assets/Sounds/Kapı Açma Sesi.mp3" id="25_164me"]
+[ext_resource type="AudioStream" uid="uid://c6213nol0iory" path="res://Assets/Sounds/Tv Cızırtısı.mp3" id="26_164me"]
+[ext_resource type="Script" uid="uid://diasnmr4ktsek" path="res://TvDreamEntry.gd" id="27_3p1bi"]
+[ext_resource type="AudioStream" uid="uid://cubtyy5f1bdia" path="res://Assets/Sounds/TV Kötü sinyal sesleri.mp3" id="28_w3rax"]
+[ext_resource type="AudioStream" uid="uid://by1mvqwv2bgc8" path="res://Assets/Sounds/TV Kapantma Sesi.mp3" id="29_q2a6b"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wrbay"]
 height = 4.0
@@ -641,11 +647,12 @@ grant_message = "Bir şişe eter aldın"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2758789, 0, 1.300293)
 shape = SubResource("BoxShape3D_gxqjq")
 
-[node name="AtahanTarget" type="Area3D" parent="Interactables" unique_id=1453311347]
+[node name="AtahanTarget" type="Area3D" parent="Interactables" unique_id=1453311347 node_paths=PackedStringArray("entry_transition")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1203613, 1.2133808, -1.1164925)
 script = ExtResource("23_ug4y4")
 target_name = "Atahan"
 dream_scene_path = "uid://digtuoiwf5l7w"
+entry_transition = NodePath("../../DreamEntry")
 object_id = "atahan"
 required_flag = "has_soaked_towel"
 grant_message = "Atahan bayıldı"
@@ -654,3 +661,35 @@ empty_message = "You can't do that"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/AtahanTarget" unique_id=1136541573]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05493164, 0, 0.85910034)
 shape = SubResource("BoxShape3D_5bnra")
+
+[node name="Intro" type="Node" parent="." unique_id=1738564810 node_paths=PackedStringArray("first_sound", "follow_sounds")]
+script = ExtResource("24_ghdum")
+first_sound = NodePath("Door")
+follow_sounds = [NodePath("TV")]
+
+[node name="Door" type="AudioStreamPlayer" parent="Intro" unique_id=1242793722]
+stream = ExtResource("25_164me")
+bus = &"SFX"
+
+[node name="TV" type="AudioStreamPlayer" parent="Intro" unique_id=1485329961]
+stream = ExtResource("26_164me")
+volume_db = -24.151
+
+[node name="TvZoomPoint" type="Marker3D" parent="." unique_id=1281507140]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.833488, 3.1888473, -4.6309495)
+
+[node name="DreamEntry" type="Node" parent="." unique_id=1727790289 node_paths=PackedStringArray("camera", "zoom_target", "static_sound", "channel_switch_sound", "distorted_sounds")]
+script = ExtResource("27_3p1bi")
+camera = NodePath("../Camera3D")
+zoom_target = NodePath("../TvZoomPoint")
+static_sound = NodePath("TVBad")
+channel_switch_sound = NodePath("TVClose")
+distorted_sounds = [NodePath("../Intro/TV")]
+
+[node name="TVBad" type="AudioStreamPlayer" parent="DreamEntry" unique_id=195474712]
+stream = ExtResource("28_w3rax")
+bus = &"SFX"
+
+[node name="TVClose" type="AudioStreamPlayer" parent="DreamEntry" unique_id=671412033]
+stream = ExtResource("29_q2a6b")
+bus = &"SFX"

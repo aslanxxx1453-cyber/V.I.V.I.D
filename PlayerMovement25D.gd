@@ -53,7 +53,7 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 
 	var input_x: float = 0.0
-	if can_move and not LevelManager.is_transitioning:
+	if can_move and not LevelManager.is_player_locked():
 		input_x = Input.get_axis(&"move_left", &"move_right")
 
 	move_along_route(input_x)
