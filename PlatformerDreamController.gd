@@ -22,6 +22,11 @@ signal candy_meter_changed(current: int, required: int)
 ## reason: "barrel", "foam" veya "meter"
 signal player_died(reason: String)
 signal dream_won
+## Ses/görüntü için olaylar (oyun kuralı içermez).
+signal candy_collected(current: int, required: int)
+signal candy_meter_filled
+signal barrel_thrown(tier: int)
+signal barrel_bounced(tier: int)
 
 @export var player: DreamPlatformerPlayer
 @export var foam: RisingFoam
@@ -64,6 +69,8 @@ signal dream_won
 @export var lose_delay: float = 1.0
 ## Kazanınca köpüğün ekranı kaplama süresi (saniye).
 @export var engulf_duration: float = 1.0
+## Bu rüyanın kaybetme ekranı görseli. Boşsa düz karartma.
+@export var lose_image: Texture2D
 
 var candy_meter: int = 0
 ## Köpüğün başlangıçtan bu yana yükseldiği mesafe (piksel).
@@ -77,6 +84,7 @@ var _submerged_time: float = 0.0
 
 func _ready() -> void:
 	LevelManager.debug_register_dream(scene_file_path)
+	LevelManager.lose_image = lose_image
 	_rng.randomize()
 	if drown_overlay != null:
 		drown_overlay.modulate.a = 0.0
@@ -186,8 +194,12 @@ func _update_breath(delta: float) -> void:
 func _on_candy_collected(value: int) -> void:
 	if is_over:
 		return
+	var was_full: bool = candy_meter >= candy_required
 	candy_meter = mini(candy_meter + value, candy_required)
 	_update_candy_bar()
+	candy_collected.emit(candy_meter, candy_required)
+	if not was_full and candy_meter >= candy_required:
+		candy_meter_filled.emit()
 
 
 func _on_goal_body_entered(body: Node2D) -> void:
@@ -240,6 +252,8 @@ func _collect_lanes() -> void:
 			continue
 		_lanes.append(lane)
 		lane.barrel_hit_player.connect(on_barrel_hit)
+		lane.barrel_bounced.connect(barrel_bounced.emit)
+		lane.thrower.barrel_thrown.connect(barrel_thrown.emit)
 	if _lanes.is_empty():
 		push_warning("PlatformerDreamController: Çalışan hiç BarrelLane yok, fıçı atılmayacak.")
 

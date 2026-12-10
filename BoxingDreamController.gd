@@ -79,6 +79,8 @@ enum BossState { WAITING, IDLE, WINDUP, OPEN, RECOVER, KO }
 @export var lose_delay: float = 1.2
 ## Popsie nakavt olunca bölüm bitişine kadar bekleme.
 @export var win_delay: float = 2.0
+## Bu rüyanın kaybetme ekranı görseli. Boşsa düz karartma.
+@export var lose_image: Texture2D
 ## Kazanınca oynayan bölüm sonu videosu (taksi; .ogv). Boşsa normal kararmayla odaya dönülür.
 @export var exit_cutscene: VideoStream
 
@@ -101,6 +103,7 @@ var _jabs_this_window: int = 0
 func _ready() -> void:
 	# Bu script rüya sahnesinin kök node'unda olmalı (scene_file_path = rüya sahnesi).
 	LevelManager.debug_register_dream(scene_file_path)
+	LevelManager.lose_image = lose_image
 	_rng.randomize()
 	player_hp = player_max_hp
 	boss_hp = boss_max_hp

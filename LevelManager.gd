@@ -40,6 +40,8 @@ var is_cutscene_playing: bool = false
 ## Rüya içi kayıt noktası. 0 = baştan. Ep 3'te Faz 2'ye geçince BossDreamController 2 yapar;
 ## restart_dream() sonrası yeni sahne bunu okuyup Faz 2'den başlar.
 var dream_checkpoint: int = 0
+## Şu anki rüyanın kaybetme görseli. Rüya kontrolcüsü _ready'de ayarlar; sahne değişince sıfırlanır.
+var lose_image: Texture2D
 
 var _fade_layer: CanvasLayer
 var _fade_rect: ColorRect
@@ -173,7 +175,7 @@ func show_lose_screen() -> void:
 		return
 	get_tree().paused = true
 	dream_lost.emit()
-	_lose_screen.open()
+	_lose_screen.open(lose_image)
 
 
 func _on_lose_screen_retry_pressed() -> void:
@@ -245,6 +247,7 @@ func _change_scene_with_fade(scene_path: String, color: Color = Color.BLACK,
 		_fade_rect.color = Color(color, 0.0)
 	await _fade_to(1.0, fade_out_time)
 	is_input_locked = false
+	lose_image = null
 	var error: Error = get_tree().change_scene_to_file(scene_path)
 	if error != OK:
 		push_error("LevelManager: Sahne yüklenemedi (%s): %s" % [error_string(error), scene_path])

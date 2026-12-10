@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c7sbx6qp32apg" path="res://BoxingDreamController.gd" id="1_0fpla"]
 [ext_resource type="Script" uid="uid://bd2kj3a8itq2u" path="res://BoxingDreamView.gd" id="2_5svrs"]
+[ext_resource type="Texture2D" uid="uid://cjm2g8hw16og2" path="res://Assets/Sprites/Dream1_GameOver_Screen.png" id="2_km6ny"]
 [ext_resource type="Script" uid="uid://dexv5h7wwx4ie" path="res://BoxingDreamAudio.gd" id="3_6ge2h"]
 [ext_resource type="Texture2D" uid="uid://qkws5n412lab" path="res://Assets/Sprites/Zenta_Woman_İdle.png" id="3_ao1t5"]
 [ext_resource type="Texture2D" uid="uid://dbf5mq8763vp" path="res://Assets/Sprites/Sprite-0010.png" id="3_jcb3f"]
@@ -308,6 +309,7 @@ bg_color = Color(0.8821055, 0.48222053, 9.62615e-07, 1)
 
 [node name="MetroDream" type="Node2D" unique_id=1465080573]
 script = ExtResource("1_0fpla")
+lose_image = ExtResource("2_km6ny")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1225253100]
 position = Vector2(573, 324.00003)

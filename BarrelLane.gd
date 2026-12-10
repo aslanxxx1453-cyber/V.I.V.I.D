@@ -13,6 +13,8 @@ extends Node2D
 
 ## Bu kolun bir fıçısı Dilara'ya değdi.
 signal barrel_hit_player
+## Bu kolun bir fıçısı basamağa indi (ses için).
+signal barrel_bounced(tier: int)
 
 ## Kolun dibinde, kenarın dışındaki nokta. Fıçı buraya seker, sonra düşüp kaybolur.
 @export var exit_point: Marker2D
@@ -48,6 +50,7 @@ func spawn_barrel(barrel_scene: PackedScene, tier: int, speed: float) -> Barrel:
 	_points[0] = to_local(thrower.get_launch_position())
 	barrel.setup(_points, tier, speed)
 	barrel.hit_player.connect(_on_barrel_hit_player)
+	barrel.bounced.connect(barrel_bounced.emit)
 	add_child(barrel)
 	thrower.register_barrel(barrel)
 	return barrel

@@ -5,7 +5,7 @@ extends CharacterBody2D
 ## Beklenen node yapısı:
 ##   Player (CharacterBody2D, bu script)
 ##     ├─ CollisionShape2D
-##     ├─ Sprite (AnimatedSprite2D)  ← sprite  (animasyonlar: idle, run, jump, fall, dead)
+##     ├─ Sprite (AnimatedSprite2D)  ← sprite  (animasyon adları Inspector'da, "Animasyonlar" grubu)
 ##     └─ Camera2D                   (Dilara'yı takip eder)
 ## Input Map: move_left, move_right, jump.
 
@@ -21,7 +21,21 @@ extends CharacterBody2D
 ## false iken girdi yok sayılır.
 @export var can_move: bool = true
 
+@export_group("Animasyonlar")
+## SpriteFrames'teki animasyon adları. Boş veya bulunamayan ad atlanır.
+@export var anim_idle: StringName = &"idle"
+@export var anim_run: StringName = &"run"
+@export var anim_jump: StringName = &"jump"
+@export var anim_fall: StringName = &"fall"
+@export var anim_dead: StringName = &"dead"
+
+## Zıpladı (ses için).
+signal jumped
+## Havadan yere indi (ses için).
+signal landed
+
 var is_dead: bool = false
+var _was_on_floor: bool = true
 
 var _gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
 var _coyote_timer: float = 0.0
@@ -46,8 +60,13 @@ func _physics_process(delta: float) -> void:
 		velocity.y = -sqrt(2.0 * _gravity * jump_height)
 		_jump_buffer_timer = 0.0
 		_coyote_timer = 0.0
+		jumped.emit()
 
 	move_and_slide()
+	var on_floor: bool = is_on_floor()
+	if on_floor and not _was_on_floor and not is_dead:
+		landed.emit()
+	_was_on_floor = on_floor
 	_update_animation(input_x)
 
 
@@ -55,7 +74,7 @@ func _physics_process(delta: float) -> void:
 func die() -> void:
 	is_dead = true
 	velocity = Vector2.ZERO
-	_play(&"dead")
+	_play(anim_dead)
 
 
 ## Kazanınca: hareket kilitlenir.
@@ -69,13 +88,15 @@ func _update_animation(input_x: float) -> void:
 	if input_x != 0.0:
 		sprite.flip_h = input_x < 0.0
 	if not is_on_floor():
-		_play(&"jump" if velocity.y < 0.0 else &"fall")
+		_play(anim_jump if velocity.y < 0.0 else anim_fall)
 	elif input_x != 0.0:
-		_play(&"run")
+		_play(anim_run)
 	else:
-		_play(&"idle")
+		_play(anim_idle)
 
 
 func _play(animation_name: StringName) -> void:
+	if animation_name.is_empty():
+		return
 	if sprite != null and sprite.sprite_frames != null and sprite.sprite_frames.has_animation(animation_name):
 		sprite.play(animation_name)

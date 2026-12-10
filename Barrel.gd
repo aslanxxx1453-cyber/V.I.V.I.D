@@ -13,12 +13,14 @@ extends Area2D
 ##   Barrel (Area2D, bu script)
 ##     ├─ CollisionShape2D
 ##     └─ görsel (AnimatedSprite2D veya ColorRect)  ← visual
-## visual bir AnimatedSprite2D ise "green", "yellow", "red" animasyonlarını oynatır; yoksa tier rengine boyanır.
+## visual bir AnimatedSprite2D ise renge göre anim_green/yellow/red animasyonunu oynatır; yoksa tier rengine boyanır.
 ## Atıcılar yeni fıçıyı bir kalıptan kopyaladığı için bu yapı bir .tscn dosyası olarak kaydedilir
 ## ve kökteki barrel_scene alanına verilir.
 
 ## Dilara'ya değdi.
 signal hit_player
+## Bir basamağa indi (ses için).
+signal bounced(tier: int)
 
 enum State { WAITING, POPPING, HOPPING, LEAVING, FADING, FROZEN }
 
@@ -33,6 +35,12 @@ enum State { WAITING, POPPING, HOPPING, LEAVING, FADING, FROZEN }
 @export var visual: CanvasItem
 ## Sprite yoksa kullanılan renkler: yeşil, sarı, kırmızı.
 @export var tier_colors: Array[Color] = [Color(0.3, 0.9, 0.3), Color(1.0, 0.85, 0.2), Color(0.95, 0.25, 0.2)]
+
+@export_group("Animasyonlar")
+## visual'ın SpriteFrames'indeki renk animasyonları.
+@export var anim_green: StringName = &"green"
+@export var anim_yellow: StringName = &"yellow"
+@export var anim_red: StringName = &"red"
 
 ## 1 = Yeşil, 2 = Sarı, 3 = Kırmızı.
 var rhythm_jump_tier: int = 1
@@ -138,6 +146,7 @@ func _on_hop_finished() -> void:
 		_enter_state(State.FADING)
 		return
 	_index = _hop_target_index
+	bounced.emit(rhythm_jump_tier)
 	execute_rhythm_jump(rhythm_jump_tier)
 
 
@@ -166,7 +175,7 @@ func _apply_tier_look() -> void:
 	if visual == null:
 		return
 	var sprite: AnimatedSprite2D = visual as AnimatedSprite2D
-	var animation_name: StringName = [&"green", &"yellow", &"red"][rhythm_jump_tier - 1]
+	var animation_name: StringName = [anim_green, anim_yellow, anim_red][rhythm_jump_tier - 1]
 	if sprite != null and sprite.sprite_frames != null and sprite.sprite_frames.has_animation(animation_name):
 		sprite.play(animation_name)
 	elif rhythm_jump_tier - 1 < tier_colors.size():
