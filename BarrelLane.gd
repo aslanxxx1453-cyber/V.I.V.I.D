@@ -3,13 +3,15 @@ extends Node2D
 ## Rüya 2'de bir zikzak kolu: fıçının yolunu bilir. Yol = atıcının ağzı → basamaklar (tepeden aşağı) → kenar dışı çıkış.
 ## Ne zaman fıçı atılacağına BarrelThrower, rengine/hızına PlatformerDreamController karar verir.
 ##
+## Basamakların kendisi (görüntü + collision) TileMapLayer'a boyanır; bu script sadece fıçının yolunu bilir.
 ## Beklenen node yapısı:
 ##   Lane (Node2D, bu script)
 ##     ├─ BarrelThrower           ← thrower (zorunlu)
-##     ├─ basamaklar              (StaticBody2D; her birinin içinde "Landing" adlı Marker2D = fıçının indiği nokta)
-##     │                          (sıraları önemli değil, yüksekliğe göre sıralanır; en az 2 basamak)
+##     ├─ Marker2D'ler            (her basamağın üstünde bir tane = fıçının indiği nokta; fıçının merkezi buraya gelir,
+##     │                           yani basamağın üst yüzeyinden fıçı yarıçapı kadar yukarı. Sıraları ve adları
+##     │                           önemli değil, yüksekliğe göre sıralanır; en az 2 tane)
 ##     └─ Marker2D                ← exit_point (son basamağın dışında, fıçının sekip düşeceği yer)
-## Öneri: basamakları bir sahne dosyası yaparsan görünümünü tek yerden değiştirebilirsin.
+## Eski yapı da çalışır: içinde "Landing" Marker2D'si olan StaticBody2D basamaklar.
 
 ## Bu kolun bir fıçısı Dilara'ya değdi.
 signal barrel_hit_player
@@ -20,7 +22,7 @@ signal barrel_bounced(tier: int)
 @export var exit_point: Marker2D
 ## Bu kolun varil atıcısı.
 @export var thrower: BarrelThrower
-## Basamaklar tek yönlü olsun: altından zıplayarak içinden geçilir, kafa çarpmaz; üstüne basılır.
+## Sadece eski yapı (StaticBody2D basamaklar) için: tek yönlü yap. Tile basamaklarda bunu TileSet ayarlar.
 @export var one_way_steps: bool = true
 
 var _points: PackedVector2Array = PackedVector2Array() # Bu node'a göre yerel: [atıcı, basamaklar..., çıkış]
@@ -71,6 +73,13 @@ func _collect_points() -> bool:
 		return false
 	var landings: Array[Marker2D] = []
 	for child: Node in get_children():
+		if child == exit_point:
+			continue
+		var marker: Marker2D = child as Marker2D
+		if marker != null:
+			landings.append(marker)
+			continue
+		# Eski yapı: basamak node'unun içindeki "Landing".
 		var landing: Marker2D = child.get_node_or_null(^"Landing") as Marker2D
 		if landing == null:
 			continue
@@ -78,7 +87,7 @@ func _collect_points() -> bool:
 		if one_way_steps:
 			_make_one_way(child)
 	if landings.size() < 2:
-		push_error("BarrelLane (%s): içinde Landing'li en az 2 basamak olmalı." % name)
+		push_error("BarrelLane (%s): en az 2 iniş noktası (Marker2D) olmalı." % name)
 		return false
 	# Tepeden aşağı (Godot'ta yukarı = küçük y).
 	landings.sort_custom(func(a: Marker2D, b: Marker2D) -> bool: return a.global_position.y < b.global_position.y)

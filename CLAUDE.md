@@ -73,7 +73,7 @@
 
 Milestone 0 hedefi: Ep 1 gerçek dünyası (path → etkileşim → bayrak kontrolü → rüyaya geçiş) uçtan uca çalışmalı. ✅ **Tamamlandı (26 Kas 2026).**
 
-## Durum (son güncelleme: 8 Ara 2026)
+## Durum (son güncelleme: 10 Ara 2026)
 **Bitenler (Milestone 0):**
 - Input Map: `move_left` (A, ←), `move_right` (D, →), `interact` (E). Autoload: `PlayerInventory` (üstte), `LevelManager`.
 - `PlayerInventory.gd`: 10 bayrak, `set_flag/get_flag/check_requirement`, eter + havlu → ıslak havlu otomatik birleşir. Debug build'de bayrak değişimlerini Output'a yazar.
@@ -97,13 +97,21 @@ Milestone 0 hedefi: Ep 1 gerçek dünyası (path → etkileşim → bayrak kontr
 - `PlatformerDream.tscn` (kök `HalilDream`): 4 zikzak kolu (`BarrelLane`), her kolda `BarrelThrower`, tek yönlü basamaklar, şekerler, Goal (Halil), Player, Foam, HUD. Kalıplar: `Barrel.tscn`, `Step.tscn`, `Candy.tscn`.
 - `PlatformerDreamController.gd` (kurallar, renk/hız seçimi, şeker, nefes/köpük, kazan/kaybet), `BarrelThrower.gd` (zamanlama + `max_barrels` sınırı), `BarrelLane.gd` (yol), `Barrel.gd` (tween'siz durum makinesi), `DreamPlatformerPlayer.gd`, `Candy.gd`, `RisingFoam.gd`.
 - Rüyalardan gelen "beklemeli" çağrılar `await` yerine Timer/Tween sinyaline bağlanır (sahne kapanınca yarım kalan coroutine hatası olmasın).
+- **(10 Ara) Rüzgar'ın 16×16 tileset'ine geçildi:** Dünya gerçek piksel (1 tile = 16 px), büyütmeyi `Player/Camera2D` zoom'u yapar (şu an 2.4); sprite Scale'leri 1. Basamaklar `Ground` TileMapLayer'ına boyanır, collision + tek yön TileSet'te. Fıçı yolu her `BarrelLane`'in doğrudan çocuğu olan Marker2D'lerden okunur (yüksekliğe göre sıralanır; `exit_point` hariç; atıcının `launch_point`'i atıcının içinde kalmalı). Eski StaticBody2D+"Landing" basamak yapısı hâlâ çalışır. Kol eklemek/silmek kod gerektirmez (`Lanes` altına BarrelLane). Köpük de TileMapLayer (Foam'un içinde, collision kapalı, saydamlık Modulate ile).
+- `Candy.gd` görünümü: `texture` → `random_textures` → Sprite2D sprite sheet'i (Hframes/Vframes, `sheet_frame` / `sheet_frame_count`). Sahnedeki şekerler `Candy.tscn` instance'ı.
+- `DreamPlatformerPlayer.gd` zıplaması yükseklik + süreden hesaplanır (`jump_time_to_peak`, `jump_time_to_descent`, `max_fall_speed`); `variable_jump` kapalı (tasarım: sabit yükseklik).
+
+**Bitenler (Ep 1 geçişleri + lose screen, 9 Ara):**
+- `DreamEntryTransition.gd` (taban) → `TvDreamEntry.gd`: TV'ye zoom + statik + beyaz flaş ile rüyaya giriş; `TargetNPC.entry_transition` doluysa onu oynatır. `SceneIntro.gd`: sahne açılışında fade-in + giriş sesleri.
+- `LevelManager.complete_episode(cutscene)`: rüya kazanılınca video cutscene (`ui_cancel` ile geçilir) → hub. `BoxingDreamController.exit_cutscene` (taksi videosu .ogv, Rüzgar).
+- Her rüya controller'ı `lose_image` export'u ile kendi lose screen görselini `LevelManager.lose_image`'e verir; sahne değişince sıfırlanır.
 
 **Bilinen / ertelenenler:**
 - Yol noktaları ve etkileşim alanlarının konum/boyutları Rüzgar ile düzeltilecek — bunlara takılma, sadece çalışıp çalışmadığını kontrol et.
 - Bölüme özel geçiş efektleri ve bölüm sonu cutscene'leri yok (W14). Lose screen görünümü geçici (UI ekibi W15).
 - Sahneler (oda, rüya) kodla değil editörde kurulur; script'ler sadece sahnedeki node'ları `@export` ile kullanır. Script açıklamalarında "beklenen node yapısı" yazılır, "X.tscn" varsayılmaz; bir yapıyı sahne dosyası yapmak sadece Aslan'a öneri olarak sunulur (istisna: oyun sırasında kopyalanan kalıplar, ör. `Barrel.tscn`).
 - Projede **physics interpolation açık**: koddan konumu birden değiştirilen node'larda `reset_physics_interpolation()` çağır, hareket ettiren tween'leri `TWEEN_PROCESS_PHYSICS` yap; yoksa node kayarak/ışınlanarak çizilir.
-- Ses dosyaları `Assets/Sounds/` altında (Ömer). **Ses ve animasyon seçimi koda yazılmaz:** script her olay için `@export` AudioStreamPlayer / animasyon adı alanı açar, hangi sesin/animasyonun gideceğini Aslan/Ömer editörde seçer (örnek: `BoxingDreamAudio.gd`, `BoxingDreamView.gd`). Bus'lar: Master, Music, SFX. Pixel art sprite'ları aynı Scale'de (3.6, viewport 1152×648).
+- Ses dosyaları `Assets/Sounds/` altında (Ömer). **Ses ve animasyon seçimi koda yazılmaz:** script her olay için `@export` AudioStreamPlayer / animasyon adı alanı açar, hangi sesin/animasyonun gideceğini Aslan/Ömer editörde seçer (örnek: `BoxingDreamAudio.gd`, `BoxingDreamView.gd`). Bus'lar: Master, Music, SFX. Pixel art sprite'ları aynı Scale'de (boks: 3.6, viewport 1152×648; Rüya 2: Scale 1 + kamera zoom). Görseller rüyaya göre `Assets/Sprites/MetroDreamAssets/`, `Assets/Sprites/PlatformDreamAssets/`.
 - Mesajlar geçici Label3D; UI ekibinin mesaj kutusuyla değişecek. Metinler `tr()` ile sarılı, çeviri dosyası henüz yok.
 - Eski `CharacterMovement.gd` / `CharacterPathMovement.gd` artık hiçbir sahnede kullanılmıyor (silinmedi).
 

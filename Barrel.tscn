@@ -1,20 +1,57 @@
 [gd_scene format=3 uid="uid://35alw3mxej4j"]
 
 [ext_resource type="Script" uid="uid://cje7qqgdbti4o" path="res://Barrel.gd" id="1_vtl75"]
+[ext_resource type="Texture2D" uid="uid://ccodb1g378ujp" path="res://Assets/Sprites/PlatformDreamAssets/Second_Dream_Barrel_Types.png" id="2_cbg4j"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_skb7t"]
-radius = 16.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kuhlg"]
+atlas = ExtResource("2_cbg4j")
+region = Rect2(0, 0, 20, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d25dd"]
+atlas = ExtResource("2_cbg4j")
+region = Rect2(42, 0, 20, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ewdp"]
+atlas = ExtResource("2_cbg4j")
+region = Rect2(21, 0, 20, 20)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_skb7t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kuhlg")
+}],
+"loop": 1,
+"name": &"green",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d25dd")
+}],
+"loop": 1,
+"name": &"red",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ewdp")
+}],
+"loop": 1,
+"name": &"yellow",
+"speed": 5.0
+}]
 
 [node name="Barrel" type="Area2D" unique_id=1585128973 node_paths=PackedStringArray("visual")]
 script = ExtResource("1_vtl75")
-visual = NodePath("Visual")
+arc_height_per_step = 14.0
+visual = NodePath("AnimatedSprite2D")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=590237285]
 shape = SubResource("CircleShape2D_skb7t")
 
-[node name="Visual" type="ColorRect" parent="." unique_id=96681982]
-offset_left = -16.0
-offset_top = -16.0
-offset_right = 16.0
-offset_bottom = 16.0
-mouse_filter = 2
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1352926662]
+sprite_frames = SubResource("SpriteFrames_skb7t")
+animation = &"yellow"

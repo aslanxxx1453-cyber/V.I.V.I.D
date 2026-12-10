@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cjm2g8hw16og2"
-path="res://.godot/imported/Dream1_GameOver_Screen.png-c2fb7ec7527677ebde54990dcaf35733.ctex"
+uid="uid://cq32m601mt2or"
+path="res://.godot/imported/Candies.png-6a9098a1d907a15c99c3664d63596f8d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Dream1_GameOver_Screen.png"
-dest_files=["res://.godot/imported/Dream1_GameOver_Screen.png-c2fb7ec7527677ebde54990dcaf35733.ctex"]
+source_file="res://Assets/Sprites/PlatformDreamAssets/Candies.png"
+dest_files=["res://.godot/imported/Candies.png-6a9098a1d907a15c99c3664d63596f8d.ctex"]
 
 [params]
 

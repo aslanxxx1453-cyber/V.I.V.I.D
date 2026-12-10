@@ -11,8 +11,6 @@ extends CharacterBody2D
 
 ## Yatay hız (piksel/saniye).
 @export var move_speed: float = 240.0
-## Zıplama yüksekliği (piksel). Bir basamaktan yüksek, iki basamaktan alçak olmalı.
-@export var jump_height: float = 96.0
 ## Kenardan düştükten sonra hâlâ zıplanabilen kısa süre (saniye).
 @export var coyote_time: float = 0.08
 ## Yere inmeden hemen önce basılan zıplamanın hatırlanma süresi (saniye).
@@ -20,6 +18,22 @@ extends CharacterBody2D
 @export var sprite: AnimatedSprite2D
 ## false iken girdi yok sayılır.
 @export var can_move: bool = true
+
+## Zıplama yer çekiminden değil, yükseklik + süreden hesaplanır: yükseklik sabit kalırken hissi süreler belirler.
+## Kısa süreler = daha keskin, kontrollü zıplama. Düşüş süresi yükselişten kısa olunca "süzülme" kaybolur.
+@export_group("Ziplama")
+## Zıplama yüksekliği (piksel). Bir basamaktan yüksek, iki basamaktan alçak olmalı.
+@export var jump_height: float = 96.0
+## Yerden tepeye çıkış süresi (saniye).
+@export var jump_time_to_peak: float = 0.3
+## Tepeden aynı yüksekliğe iniş süresi (saniye). Kenardan yürüyerek düşerken de bu yer çekimi kullanılır.
+@export var jump_time_to_descent: float = 0.22
+## En yüksek düşüş hızı (piksel/saniye). 0 = sınırsız.
+@export var max_fall_speed: float = 600.0
+## Açıksa Space erken bırakılınca zıplama kısalır (Hollow Knight gibi). Kapalıyken her zıplama aynı yükseklikte.
+@export var variable_jump: bool = false
+## variable_jump açıkken Space bırakılınca kalan yükselme hızının çarpanı (0 = hemen düşmeye başlar).
+@export_range(0.0, 1.0) var jump_cut_multiplier: float = 0.4
 
 @export_group("Animasyonlar")
 ## SpriteFrames'teki animasyon adları. Boş veya bulunamayan ad atlanır.
@@ -37,14 +51,15 @@ signal landed
 var is_dead: bool = false
 var _was_on_floor: bool = true
 
-var _gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
 var _coyote_timer: float = 0.0
 var _jump_buffer_timer: float = 0.0
 
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
-		velocity.y += _gravity * delta
+		velocity.y += _current_gravity() * delta
+		if max_fall_speed > 0.0:
+			velocity.y = minf(velocity.y, max_fall_speed)
 
 	var accepts_input: bool = can_move and not is_dead and not LevelManager.is_transitioning
 	var input_x: float = Input.get_axis(&"move_left", &"move_right") if accepts_input else 0.0
@@ -57,10 +72,12 @@ func _physics_process(delta: float) -> void:
 		_jump_buffer_timer = maxf(_jump_buffer_timer - delta, 0.0)
 
 	if _jump_buffer_timer > 0.0 and _coyote_timer > 0.0:
-		velocity.y = -sqrt(2.0 * _gravity * jump_height)
+		velocity.y = _jump_velocity()
 		_jump_buffer_timer = 0.0
 		_coyote_timer = 0.0
 		jumped.emit()
+	elif variable_jump and velocity.y < 0.0 and Input.is_action_just_released(&"jump"):
+		velocity.y *= jump_cut_multiplier
 
 	move_and_slide()
 	var on_floor: bool = is_on_floor()
@@ -75,6 +92,17 @@ func die() -> void:
 	is_dead = true
 	velocity = Vector2.ZERO
 	_play(anim_dead)
+
+
+## Yükselirken yükseliş, düşerken düşüş yer çekimi. h = g·t²/2 → g = 2h / t².
+func _current_gravity() -> float:
+	var time: float = jump_time_to_peak if velocity.y < 0.0 else jump_time_to_descent
+	return 2.0 * jump_height / pow(maxf(time, 0.01), 2.0)
+
+
+## Tepeye tam jump_time_to_peak'te varan başlangıç hızı: v = 2h / t (yukarı = eksi).
+func _jump_velocity() -> float:
+	return -2.0 * jump_height / maxf(jump_time_to_peak, 0.01)
 
 
 ## Kazanınca: hareket kilitlenir.

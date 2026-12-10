@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://qkws5n412lab"
-path="res://.godot/imported/Zenta_Woman_İdle.png-c323548d3b29dc91bd39af076f274ce3.ctex"
+uid="uid://c6koujobaywsd"
+path="res://.godot/imported/Sol Yumruk.png-f5efcb0a9c314391f6375b911caeaef8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Zenta_Woman_İdle.png"
-dest_files=["res://.godot/imported/Zenta_Woman_İdle.png-c323548d3b29dc91bd39af076f274ce3.ctex"]
+source_file="res://Assets/Sprites/MetroDreamAssets/Sol Yumruk.png"
+dest_files=["res://.godot/imported/Sol Yumruk.png-f5efcb0a9c314391f6375b911caeaef8.ctex"]
 
 [params]
 

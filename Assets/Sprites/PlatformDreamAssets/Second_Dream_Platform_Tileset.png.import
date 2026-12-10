@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://x0h2chcqot30"
-path="res://.godot/imported/Popsi Man İdle 2.png-29d04a802f1e408236557d0e71f9b3bf.ctex"
+uid="uid://c48wx7e204cmw"
+path="res://.godot/imported/Second_Dream_Platform_Tileset.png-73f9c305ea97e30227336679c3e64ecf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Popsi Man İdle 2.png"
-dest_files=["res://.godot/imported/Popsi Man İdle 2.png-29d04a802f1e408236557d0e71f9b3bf.ctex"]
+source_file="res://Assets/Sprites/PlatformDreamAssets/Second_Dream_Platform_Tileset.png"
+dest_files=["res://.godot/imported/Second_Dream_Platform_Tileset.png-73f9c305ea97e30227336679c3e64ecf.ctex"]
 
 [params]
 

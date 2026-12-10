@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c6koujobaywsd"
-path="res://.godot/imported/Sol Yumruk.png-c4ec8d401260c2aed2bd708bd6ede90f.ctex"
+uid="uid://d0035y70r0w0m"
+path="res://.godot/imported/Chibi_Dilara_Walking.png-ea20f5e497f1113dbd5af74dd93f3390.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Sol Yumruk.png"
-dest_files=["res://.godot/imported/Sol Yumruk.png-c4ec8d401260c2aed2bd708bd6ede90f.ctex"]
+source_file="res://Assets/Sprites/PlatformDreamAssets/Chibi_Dilara_Walking.png"
+dest_files=["res://.godot/imported/Chibi_Dilara_Walking.png-ea20f5e497f1113dbd5af74dd93f3390.ctex"]
 
 [params]
 

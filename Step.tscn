@@ -9,12 +9,5 @@ size = Vector2(96, 16)
 shape = SubResource("RectangleShape2D_skb7t")
 one_way_collision = true
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=2002648901]
-offset_left = -48.0
-offset_top = -8.0
-offset_right = 48.0
-offset_bottom = 8.0
-mouse_filter = 2
-
 [node name="Landing" type="Marker2D" parent="." unique_id=1111062483]
 position = Vector2(0, -32)

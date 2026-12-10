@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cry3fy0hmtok8"
-path="res://.godot/imported/Popsi_Man.png-df8fd1d19368d8e095e2f5dd1609bc22.ctex"
+uid="uid://ccodb1g378ujp"
+path="res://.godot/imported/Second_Dream_Barrel_Types.png-97a851cf1b1df6fe207681b861d489af.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Popsi_Man.png"
-dest_files=["res://.godot/imported/Popsi_Man.png-df8fd1d19368d8e095e2f5dd1609bc22.ctex"]
+source_file="res://Assets/Sprites/PlatformDreamAssets/Second_Dream_Barrel_Types.png"
+dest_files=["res://.godot/imported/Second_Dream_Barrel_Types.png-97a851cf1b1df6fe207681b861d489af.ctex"]
 
 [params]
 

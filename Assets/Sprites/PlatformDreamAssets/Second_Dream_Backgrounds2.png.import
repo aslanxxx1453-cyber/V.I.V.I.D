@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dbf5mq8763vp"
-path="res://.godot/imported/Sprite-0010.png-162731dd0ac985f491f042d3b11d6454.ctex"
+uid="uid://dqdu0gy4qpwjj"
+path="res://.godot/imported/Second_Dream_Backgrounds2.png-22a7a33681842783fa8efb727ab2f2b3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Sprite-0010.png"
-dest_files=["res://.godot/imported/Sprite-0010.png-162731dd0ac985f491f042d3b11d6454.ctex"]
+source_file="res://Assets/Sprites/PlatformDreamAssets/Second_Dream_Backgrounds2.png"
+dest_files=["res://.godot/imported/Second_Dream_Backgrounds2.png-22a7a33681842783fa8efb727ab2f2b3.ctex"]
 
 [params]
 

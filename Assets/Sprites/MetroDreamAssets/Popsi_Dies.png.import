@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://qaaahsqm0ult"
-path="res://.godot/imported/Zenta_Dodge1-export.png-701abf8b1c72bac351c8677ba334052e.ctex"
+uid="uid://cnwluuatjxh15"
+path="res://.godot/imported/Popsi_Dies.png-a99bbf2a28f70aab0c8dd9287826e063.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Zenta_Dodge1-export.png"
-dest_files=["res://.godot/imported/Zenta_Dodge1-export.png-701abf8b1c72bac351c8677ba334052e.ctex"]
+source_file="res://Assets/Sprites/MetroDreamAssets/Popsi_Dies.png"
+dest_files=["res://.godot/imported/Popsi_Dies.png-a99bbf2a28f70aab0c8dd9287826e063.ctex"]
 
 [params]
 

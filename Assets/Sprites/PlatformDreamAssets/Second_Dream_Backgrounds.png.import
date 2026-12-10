@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://umwrxu3sb3pb"
-path="res://.godot/imported/Zenta_Woman.png-caaef29fb26d803ab1b898eb90367814.ctex"
+uid="uid://dnbpwv2f1dsdg"
+path="res://.godot/imported/Second_Dream_Backgrounds.png-8b62362f4235ba65a5d2a1254f34331d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Zenta_Woman.png"
-dest_files=["res://.godot/imported/Zenta_Woman.png-caaef29fb26d803ab1b898eb90367814.ctex"]
+source_file="res://Assets/Sprites/PlatformDreamAssets/Second_Dream_Backgrounds.png"
+dest_files=["res://.godot/imported/Second_Dream_Backgrounds.png-8b62362f4235ba65a5d2a1254f34331d.ctex"]
 
 [params]
 

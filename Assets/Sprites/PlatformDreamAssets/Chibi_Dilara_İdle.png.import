@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://be3qg4hk7scqk"
-path="res://.godot/imported/Sağ Yumruk.png-d8f992da6275a1b72063b17c69955293.ctex"
+uid="uid://cecgddfiolq83"
+path="res://.godot/imported/Chibi_Dilara_İdle.png-fa500e852f76e7df33cea3ff22fcf85c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Sağ Yumruk.png"
-dest_files=["res://.godot/imported/Sağ Yumruk.png-d8f992da6275a1b72063b17c69955293.ctex"]
+source_file="res://Assets/Sprites/PlatformDreamAssets/Chibi_Dilara_İdle.png"
+dest_files=["res://.godot/imported/Chibi_Dilara_İdle.png-fa500e852f76e7df33cea3ff22fcf85c.ctex"]
 
 [params]
 

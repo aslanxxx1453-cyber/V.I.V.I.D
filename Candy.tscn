@@ -1,20 +1,18 @@
 [gd_scene format=3 uid="uid://dnccpe7v6t4q5"]
 
 [ext_resource type="Script" uid="uid://ddn6nyckb2lyu" path="res://Candy.gd" id="1_pvwsy"]
+[ext_resource type="Texture2D" uid="uid://cq32m601mt2or" path="res://Assets/Sprites/PlatformDreamAssets/Candies.png" id="2_vvvbn"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_gxqjq"]
-radius = 14.0
+radius = 8.0
 
-[node name="Candy" type="Area2D" unique_id=1122112781]
+[node name="Candy" type="Area2D" unique_id=1122112781 node_paths=PackedStringArray("sprite")]
 script = ExtResource("1_pvwsy")
+sprite = NodePath("Sprite2D")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1592260636]
 shape = SubResource("CircleShape2D_gxqjq")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=180654473]
-offset_left = -12.0
-offset_top = -12.0
-offset_right = 12.0
-offset_bottom = 12.0
-mouse_filter = 2
-color = Color(1, 0.62352943, 1, 1)
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2127844424]
+texture = ExtResource("2_vvvbn")
+hframes = 11

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cnwluuatjxh15"
-path="res://.godot/imported/Popsi_Dies.png-74bbf78c9a3053c1532b5617a88e0716.ctex"
+uid="uid://d0uh1ap5rkaha"
+path="res://.godot/imported/Second_Dream_Drink_Wall_Bottom.png-52fb85877a53bbbf2f1b8e7a7ab6b8d4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Popsi_Dies.png"
-dest_files=["res://.godot/imported/Popsi_Dies.png-74bbf78c9a3053c1532b5617a88e0716.ctex"]
+source_file="res://Assets/Sprites/PlatformDreamAssets/Second_Dream_Drink_Wall_Bottom.png"
+dest_files=["res://.godot/imported/Second_Dream_Drink_Wall_Bottom.png-52fb85877a53bbbf2f1b8e7a7ab6b8d4.ctex"]
 
 [params]
 
