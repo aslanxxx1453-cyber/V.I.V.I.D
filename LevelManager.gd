@@ -20,6 +20,9 @@ const LAST_EPISODE: int = 3
 const LoseScreenScript = preload("res://LoseScreen.gd")
 ## Ortak kaybetme ekranı sahnesi (kaybetme sesi bunun içindeki AudioStreamPlayer'da seçilir).
 const LOSE_SCREEN_SCENE_PATH: String = "res://LoseScreen.tscn"
+const SubtitleBoxScript = preload("res://SubtitleBox.gd")
+## Ekranın altındaki mesaj kutusu sahnesi (isteğe bağlı; yoksa kod sade bir altyazı kurar).
+const SUBTITLE_SCENE_PATH: String = "res://SubtitleBox.tscn"
 ## Cutscene videosunu geçme tuşu (Input Map aksiyonu).
 const CUTSCENE_SKIP_ACTION: StringName = &"ui_cancel"
 
@@ -46,6 +49,7 @@ var lose_image: Texture2D
 var _fade_layer: CanvasLayer
 var _fade_rect: ColorRect
 var _lose_screen: LoseScreenScript
+var _subtitles: SubtitleBoxScript
 ## Yeni sahnenin istediği açılış süresi (SceneIntro ayarlar). -1 = varsayılan fade_duration.
 var _next_fade_in: float = -1.0
 var _cutscene_layer: CanvasLayer
@@ -60,6 +64,8 @@ func _ready() -> void:
 	_lose_screen = _create_lose_screen()
 	_lose_screen.retry_pressed.connect(_on_lose_screen_retry_pressed)
 	add_child(_lose_screen)
+	_subtitles = _create_subtitle_box()
+	add_child(_subtitles)
 	PlayerInventory.reset_episode_flags(current_episode)
 
 
@@ -74,6 +80,25 @@ func _create_lose_screen() -> LoseScreenScript:
 			node.free()
 	push_warning("LevelManager: %s bulunamadı veya kökünde LoseScreen.gd yok; sessiz yedek ekran kullanılıyor." % LOSE_SCREEN_SCENE_PATH)
 	return LoseScreenScript.new()
+
+
+## SubtitleBox.tscn'den oluşturur; yoksa kodla kurulan sade altyazı.
+func _create_subtitle_box() -> SubtitleBoxScript:
+	if ResourceLoader.exists(SUBTITLE_SCENE_PATH):
+		var scene: PackedScene = load(SUBTITLE_SCENE_PATH) as PackedScene
+		if scene != null:
+			var node: Node = scene.instantiate()
+			if node is SubtitleBoxScript:
+				return node as SubtitleBoxScript
+			node.free()
+		push_warning("LevelManager: %s kökünde SubtitleBox.gd yok; kodla kurulan altyazı kullanılıyor." % SUBTITLE_SCENE_PATH)
+	return SubtitleBoxScript.new()
+
+
+## Ekranın altında altyazı gibi mesaj gösterir (etkileşim mesajları vb.).
+## queued = true: o an görünen mesaj bitince gösterilir (art arda iki mesaj için).
+func show_message(text: String, duration: float = 2.0, queued: bool = false) -> void:
+	_subtitles.show_message(text, duration, queued)
 
 
 ## Sadece debug build: rüyadayken F9 → lose screen (test kısayolu, oyunda yok).
@@ -248,6 +273,7 @@ func _change_scene_with_fade(scene_path: String, color: Color = Color.BLACK,
 	await _fade_to(1.0, fade_out_time)
 	is_input_locked = false
 	lose_image = null
+	_subtitles.clear()
 	var error: Error = get_tree().change_scene_to_file(scene_path)
 	if error != OK:
 		push_error("LevelManager: Sahne yüklenemedi (%s): %s" % [error_string(error), scene_path])

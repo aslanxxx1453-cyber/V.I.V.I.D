@@ -29,6 +29,8 @@
 [ext_resource type="Script" uid="uid://diasnmr4ktsek" path="res://TvDreamEntry.gd" id="27_3p1bi"]
 [ext_resource type="AudioStream" uid="uid://cubtyy5f1bdia" path="res://Assets/Sounds/TV Kötü sinyal sesleri.mp3" id="28_w3rax"]
 [ext_resource type="AudioStream" uid="uid://by1mvqwv2bgc8" path="res://Assets/Sounds/TV Kapantma Sesi.mp3" id="29_q2a6b"]
+[ext_resource type="Script" uid="uid://c1hivt0fuu477" path="res://PixelArtSprites3D.gd" id="30_q2a6b"]
+[ext_resource type="Shader" uid="uid://clsb1at5bex63" path="res://PixelArt3D.gdshader" id="31_jcvx2"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wrbay"]
 height = 4.0
@@ -684,7 +686,7 @@ camera = NodePath("../Camera3D")
 zoom_target = NodePath("../TvZoomPoint")
 static_sound = NodePath("TVBad")
 channel_switch_sound = NodePath("TVClose")
-distorted_sounds = [NodePath("../Intro/TV")]
+distorted_sounds = [null]
 
 [node name="TVBad" type="AudioStreamPlayer" parent="DreamEntry" unique_id=195474712]
 stream = ExtResource("28_w3rax")
@@ -693,3 +695,7 @@ bus = &"SFX"
 [node name="TVClose" type="AudioStreamPlayer" parent="DreamEntry" unique_id=671412033]
 stream = ExtResource("29_q2a6b")
 bus = &"SFX"
+
+[node name="PixelArtSprites" type="Node" parent="." unique_id=947428397]
+script = ExtResource("30_q2a6b")
+shader = ExtResource("31_jcvx2")

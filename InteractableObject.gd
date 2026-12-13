@@ -5,6 +5,7 @@ extends Area3D
 ##   InteractableObject (Area3D, bu script) ← ÖLÇEKSİZ (scale 1,1,1) bir node altında olmalı
 ##     └─ CollisionShape3D  (Dilara'nın bu alana girince etkileşebileceği bölge)
 ## Akış: gereken bayrak yoksa locked_message → verilecek bayrak varsa ver + grant_message → yoksa empty_message.
+## Mesajlar ekranın altında altyazı olarak çıkar (LevelManager.show_message); "E" yazısı nesnenin üstünde kalır.
 
 signal interacted(object_id: String)
 
@@ -22,6 +23,10 @@ signal interacted(object_id: String)
 @export var locked_message: String = ""
 ## Verilecek bir şey kalmadıysa gösterilir.
 @export var empty_message: String = "Nothing here"
+## Verilen eşya hemen başka bir eşyayla birleşirse grant_message'dan sonra gösterilir.
+## Örn. eter + havlu → ıslak havlu: "Eteri havluya döktün. Islak bir bez elde ettin."
+## İkinci alınan eşya birleşmeyi tetikler; bu yüzden birleşen eşyaların hepsine aynı metni yaz.
+@export_multiline var combined_message: String = ""
 ## Mesajın ekranda kalma süresi (saniye).
 @export var message_duration: float = 2.0
 
@@ -40,15 +45,13 @@ var is_used: bool = false
 var _is_highlighted: bool = false
 var _original_modulates: Array[Color] = []
 var _prompt_label: Label3D
-var _message_label: Label3D
-var _message_timer: Timer
 
 
 func _ready() -> void:
 	add_to_group(&"interactable")
 	for sprite: SpriteBase3D in highlight_sprites:
 		_original_modulates.append(sprite.modulate if sprite != null else Color.WHITE)
-	_create_labels()
+	_prompt_label = _make_label(prompt_text, 72)
 
 
 ## PlayerInteraction, E'ye basılınca çağırır. TargetNPC bunu override eder.
@@ -59,6 +62,9 @@ func interact(_player: PlayerInteraction) -> void:
 		is_used = true
 		PlayerInventory.set_flag(grants_flag, true)
 		show_message(grant_message)
+		# Bayrak verildiği an tekrar false olduysa eşya bir birleşmede tüketildi (ör. ıslak havlu oldu).
+		if not combined_message.is_empty() and not PlayerInventory.get_flag(grants_flag):
+			show_message(combined_message, true)
 	else:
 		show_message(empty_message)
 	interacted.emit(object_id)
@@ -66,7 +72,7 @@ func interact(_player: PlayerInteraction) -> void:
 
 func show_highlight() -> void:
 	_is_highlighted = true
-	_prompt_label.visible = not _message_label.visible
+	_prompt_label.visible = true
 	for sprite: SpriteBase3D in highlight_sprites:
 		if sprite != null:
 			sprite.modulate = highlight_color
@@ -80,28 +86,10 @@ func hide_highlight() -> void:
 			highlight_sprites[i].modulate = _original_modulates[i]
 
 
-## Nesnenin üstünde kısa bir yazı gösterir. (Geçici: ileride UI ekibinin mesaj kutusuyla değişecek.)
-func show_message(text: String) -> void:
-	if text.is_empty():
-		return
-	_message_label.text = tr(text)
-	_message_label.visible = true
-	_prompt_label.visible = false
-	_message_timer.start(message_duration)
-
-
-func _on_message_timer_timeout() -> void:
-	_message_label.visible = false
-	_prompt_label.visible = _is_highlighted
-
-
-func _create_labels() -> void:
-	_prompt_label = _make_label(prompt_text, 72)
-	_message_label = _make_label("", 48)
-	_message_timer = Timer.new()
-	_message_timer.one_shot = true
-	_message_timer.timeout.connect(_on_message_timer_timeout)
-	add_child(_message_timer)
+## Ekranın altında altyazı olarak mesaj gösterir. queued = true: o anki mesaj bitince gösterilir.
+## (Geçici görünüm: UI ekibi SubtitleBox.tscn ile kendi tasarımını yapabilir.)
+func show_message(text: String, queued: bool = false) -> void:
+	LevelManager.show_message(text, message_duration, queued)
 
 
 func _make_label(text: String, font_size: int) -> Label3D:

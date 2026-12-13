@@ -2,21 +2,20 @@
 
 [ext_resource type="Script" uid="uid://c7sbx6qp32apg" path="res://BoxingDreamController.gd" id="1_0fpla"]
 [ext_resource type="Script" uid="uid://bd2kj3a8itq2u" path="res://BoxingDreamView.gd" id="2_5svrs"]
-[ext_resource type="Texture2D" uid="uid://cjm2g8hw16og2" path="res://Assets/Sprites/Dream1_GameOver_Screen.png" id="2_km6ny"]
 [ext_resource type="Script" uid="uid://dexv5h7wwx4ie" path="res://BoxingDreamAudio.gd" id="3_6ge2h"]
-[ext_resource type="Texture2D" uid="uid://qkws5n412lab" path="res://Assets/Sprites/Zenta_Woman_İdle.png" id="3_ao1t5"]
-[ext_resource type="Texture2D" uid="uid://dbf5mq8763vp" path="res://Assets/Sprites/Sprite-0010.png" id="3_jcb3f"]
-[ext_resource type="Texture2D" uid="uid://cnwluuatjxh15" path="res://Assets/Sprites/Popsi_Dies.png" id="4_e7abb"]
-[ext_resource type="Texture2D" uid="uid://x0h2chcqot30" path="res://Assets/Sprites/Popsi Man İdle 2.png" id="4_jcb3f"]
+[ext_resource type="Texture2D" uid="uid://qkws5n412lab" path="res://Assets/Sprites/MetroDreamAssets/Zenta_Woman_İdle.png" id="3_ao1t5"]
+[ext_resource type="Texture2D" uid="uid://dbf5mq8763vp" path="res://Assets/Sprites/MetroDreamAssets/Sprite-0010.png" id="3_jcb3f"]
+[ext_resource type="Texture2D" uid="uid://cnwluuatjxh15" path="res://Assets/Sprites/MetroDreamAssets/Popsi_Dies.png" id="4_e7abb"]
+[ext_resource type="Texture2D" uid="uid://x0h2chcqot30" path="res://Assets/Sprites/MetroDreamAssets/Popsi Man İdle 2.png" id="4_jcb3f"]
 [ext_resource type="AudioStream" uid="uid://bqi6eme7yag2c" path="res://Assets/Sounds/Zil Sesi.mp3" id="4_w1e7i"]
-[ext_resource type="Texture2D" uid="uid://c6koujobaywsd" path="res://Assets/Sprites/Sol Yumruk.png" id="5_av2sy"]
+[ext_resource type="Texture2D" uid="uid://c6koujobaywsd" path="res://Assets/Sprites/MetroDreamAssets/Sol Yumruk.png" id="5_av2sy"]
 [ext_resource type="AudioStream" uid="uid://besqornpux5l6" path="res://Assets/Sounds/1.Rüya Sağ Yumruk Sesi.mp3" id="5_edakv"]
-[ext_resource type="Texture2D" uid="uid://be3qg4hk7scqk" path="res://Assets/Sprites/Sağ Yumruk.png" id="6_acteg"]
+[ext_resource type="Texture2D" uid="uid://be3qg4hk7scqk" path="res://Assets/Sprites/MetroDreamAssets/Sağ Yumruk.png" id="6_acteg"]
 [ext_resource type="AudioStream" uid="uid://dhws2x83p5els" path="res://Assets/Sounds/1.Rüya Sol Yumruk Sesi.mp3" id="6_md3fu"]
-[ext_resource type="Texture2D" uid="uid://ctvyc10qrph8y" path="res://Assets/Sprites/Zenta_Dodge1.png" id="7_acteg"]
-[ext_resource type="Texture2D" uid="uid://qaaahsqm0ult" path="res://Assets/Sprites/Zenta_Dodge1-export.png" id="7_gjh70"]
+[ext_resource type="Texture2D" uid="uid://ctvyc10qrph8y" path="res://Assets/Sprites/MetroDreamAssets/Zenta_Dodge1.png" id="7_acteg"]
+[ext_resource type="Texture2D" uid="uid://qaaahsqm0ult" path="res://Assets/Sprites/MetroDreamAssets/Zenta_Dodge1-export.png" id="7_gjh70"]
 [ext_resource type="AudioStream" uid="uid://8rk6mqhe7qsf" path="res://Assets/Sounds/1.Rüya Sağ Boşa Yumruk Atma Sesi.mp3" id="7_kds4v"]
-[ext_resource type="Texture2D" uid="uid://umwrxu3sb3pb" path="res://Assets/Sprites/Zenta_Woman.png" id="7_krsqc"]
+[ext_resource type="Texture2D" uid="uid://umwrxu3sb3pb" path="res://Assets/Sprites/MetroDreamAssets/Zenta_Woman.png" id="7_krsqc"]
 [ext_resource type="AudioStream" uid="uid://todq4gbi34e0" path="res://Assets/Sounds/1.Rüya Sola Boşa Yumruk Atma Sesi.mp3" id="8_p4rop"]
 [ext_resource type="AudioStream" uid="uid://bd8fqbxd284q2" path="res://Assets/Sounds/Popsie K.O. 2.mp3" id="9_2mx3r"]
 [ext_resource type="AudioStream" uid="uid://cks8asbhpafjq" path="res://Assets/Sounds/1. Rüya Yumruktan Kaçma Sesi.mp3" id="9_p4rop"]
@@ -298,18 +297,21 @@ animations = [{
 }],
 "loop": 1,
 "name": &"ZentaIdle",
-"speed": 8.0
+"speed": 7.0
 }]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_skb7t"]
-bg_color = Color(8.278489e-06, 0.65461004, 0.8716204, 1)
+bg_color = Color(0.9882353, 0.8117647, 0.0627451, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5bnra"]
-bg_color = Color(0.8821055, 0.48222053, 9.62615e-07, 1)
+bg_color = Color(0.7254902, 0, 0.29411766, 1)
 
 [node name="MetroDream" type="Node2D" unique_id=1465080573]
 script = ExtResource("1_0fpla")
-lose_image = ExtResource("2_km6ny")
+boss_max_hp = 300
+windup_time = 0.7
+windup_time_phase2 = 0.5
+windup_time_phase3 = 0.3
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1225253100]
 position = Vector2(573, 324.00003)
@@ -351,9 +353,8 @@ position = Vector2(576, 270)
 position = Vector2(0, 22)
 scale = Vector2(3.6, 3.6)
 sprite_frames = SubResource("SpriteFrames_y3sm8")
-animation = &"PopsieDie"
-frame = 4
-frame_progress = 1.0
+animation = &"PopsieIdle"
+frame_progress = 0.22626607
 
 [node name="RightGlove" type="Sprite2D" parent="View/Popsie" unique_id=337311530]
 position = Vector2(94, 52.600006)
@@ -372,7 +373,8 @@ position = Vector2(576, 530)
 position = Vector2(0, -83)
 scale = Vector2(3.6, 3.6)
 sprite_frames = SubResource("SpriteFrames_2mx3r")
-animation = &"Attack"
+animation = &"DodgeRight"
+frame_progress = 0.32499173
 
 [node name="HUD" type="CanvasLayer" parent="View" unique_id=203864670]
 layer = 10

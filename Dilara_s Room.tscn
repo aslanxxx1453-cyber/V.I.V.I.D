@@ -142,7 +142,7 @@ size = Vector3(1.2700195, 5.493286, 1)
 script = ExtResource("1_3ndjk")
 door = NodePath("Intearctables/Kapi")
 briefcase = NodePath("Intearctables/Canta")
-ep1_target_scene = "uid://siblekjjbuf4"
+ep1_target_scene = "uid://cs4t63l3xa0qf"
 ep2_target_scene = "uid://djo8y7l4dq4sb"
 ep3_target_scene = "uid://dpiaqqvxxobr8"
 

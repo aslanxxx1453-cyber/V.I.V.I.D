@@ -22,7 +22,7 @@ LevelManager="*uid://c2edaycxh4f88"
 
 [display]
 
-window/size/mode=2
+window/size/mode=3
 window/stretch/mode="canvas_items"
 
 [importer_defaults]

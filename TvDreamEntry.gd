@@ -39,10 +39,13 @@ extends DreamEntryTransition
 func _run() -> void:
 	if camera != null:
 		# Kamera takip script'i (Camera.gd) zoom'u ezmesin.
+		camera.set_process(false)
 		camera.set_physics_process(false)
+		camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	if static_sound != null and static_sound.stream != null:
 		static_sound.play()
-	var tween: Tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	# Kamera interpolasyonsuz (Camera.gd), bu yüzden tween her karede (idle) ilerler; fizikte ilerlerse kesik kesik görünür.
+	var tween: Tween = create_tween()
 	tween.set_parallel(true)
 	tween.tween_interval(maxf(zoom_duration, 0.01))
 	if camera != null and zoom_target != null:
