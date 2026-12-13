@@ -145,7 +145,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"walk",
-"speed": 8.0
+"speed": 12.0
 }]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_vsfvp"]
@@ -223,6 +223,7 @@ alpha_cut = 1
 texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_arvqt")
 animation = &"idle"
+frame_progress = 0.92229146
 
 [node name="PlayerInteraction" type="Node3D" parent="CharacterBody3D" unique_id=688279298 node_paths=PackedStringArray("interact_area")]
 script = ExtResource("4_axbxp")

@@ -30,6 +30,11 @@ const CUTSCENE_SKIP_ACTION: StringName = &"ui_cancel"
 @export var fade_duration: float = 0.6
 ## Ekran tamamen siyahken bekleme süresi (saniye).
 @export var hold_duration: float = 0.3
+## FPS tavanı. Oyun açılışta bunu ekranın yenileme hızına tam bölünen en yakın değere çeker
+## (240 Hz → 120, 144 Hz → 72, 120 Hz → 120, 60 Hz → 60). 0 = sınırsız.
+## Neden: kenarlıksız Fullscreen'de çift ekran kartlı laptoplarda yüksek FPS'te kareler düzensiz gelip
+## görüntü titriyor; Exclusive Fullscreen bunu çözüyor ama açılışta donduruyor.
+@export var frame_rate_limit: int = 120
 
 var current_episode: int = 1
 var is_in_dream: bool = false
@@ -59,6 +64,7 @@ var _video_player: VideoStreamPlayer
 func _ready() -> void:
 	# Lose screen açıkken oyun duraklatılır; geçiş efektleri yine de çalışsın.
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	_apply_frame_rate_limit()
 	_create_fade_overlay()
 	_create_cutscene_overlay()
 	_lose_screen = _create_lose_screen()
@@ -80,6 +86,20 @@ func _create_lose_screen() -> LoseScreenScript:
 			node.free()
 	push_warning("LevelManager: %s bulunamadı veya kökünde LoseScreen.gd yok; sessiz yedek ekran kullanılıyor." % LOSE_SCREEN_SCENE_PATH)
 	return LoseScreenScript.new()
+
+
+## FPS'i ekranın yenileme hızının tam bölenine sınırlar: her kare ekranda eşit sayıda yenileme kalır.
+func _apply_frame_rate_limit() -> void:
+	if frame_rate_limit <= 0:
+		return
+	var refresh: float = DisplayServer.screen_get_refresh_rate()
+	if refresh <= 0.0: # Bazı sistemlerde okunamıyor.
+		Engine.max_fps = frame_rate_limit
+		return
+	var divisor: int = maxi(ceili(refresh / float(frame_rate_limit) - 0.01), 1)
+	Engine.max_fps = roundi(refresh / float(divisor))
+	if OS.is_debug_build():
+		print("[LevelManager] Ekran %.0f Hz → FPS tavanı %d" % [refresh, Engine.max_fps])
 
 
 ## SubtitleBox.tscn'den oluşturur; yoksa kodla kurulan sade altyazı.
