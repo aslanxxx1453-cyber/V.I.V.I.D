@@ -1134,7 +1134,7 @@ camera = NodePath("../Camera3D")
 zoom_target = NodePath("../TvZoomPoint")
 static_sound = NodePath("TVBad")
 channel_switch_sound = NodePath("TVClose")
-distorted_sounds = [null]
+distorted_sounds = [NodePath("../Intro/TV")]
 
 [node name="TVBad" type="AudioStreamPlayer" parent="DreamEntry" unique_id=518917025]
 stream = ExtResource("69_hmp4q")

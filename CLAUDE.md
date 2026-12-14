@@ -30,7 +30,7 @@
 | `TargetNPC` | InteractableObject | `target_name`, `is_conscious`, `dream_scene_path`. `neutralize_target()` → `trigger_dream_transition()` → LevelManager. |
 | `BoxingDreamController` | Node2D | Ep1. `player_hp`, `boss_hp`, `dodge_state`. `dodge_left/right()`, `counter_punch()`, `on_player_defeated()`. |
 | `PlatformerDreamController` | Node2D | Ep2. `candy_meter`, `foam_height`. `spawn_barrel()`, `on_barrel_hit()`, `check_top_reached()`, `trigger_abrupt_wakeup()`. **UML'den sapma:** ritim tier'ı oyuncunun değil fıçının özelliği → `rhythm_jump_tier` ve `execute_rhythm_jump(tier)` `Barrel.gd`'de (bkz. Rüya 2 kuralları). |
-| `BossDreamController` | Node2D | Ep3. `current_phase`, `sabotaged_gears`, `boss_stamina`. `interact_gear_mechanism()`, `start_phase_two()`, `deplete_boss_stamina()`, `on_player_died()`. |
+| `BossDreamController` | Node2D | Ep3. `current_phase`, `boss_stamina`. `start_phase_two()`, `deplete_boss_stamina()`, `on_player_died()`. **UML'den sapma (14 Ara):** Faz 1 dişli sabotajı yerine mektup konveyörü oldu → `sabotaged_gears` / `interact_gear_mechanism()` yok; Faz 1 kuralları `MailPhase.gd`'de (`DepartmentMachine`, `DepartmentButton`, `Letter`). |
 
 **İletişim kuralı:** Dream controller'lar, interaction ve inventory birbirini doğrudan çağırmaz; LevelManager ve sinyaller üzerinden haberleşir.
 
@@ -45,7 +45,7 @@
 - **Gerçek dünya:** A/D veya ok tuşları → path boyunca sol/sağ; `E` → etkileşim
 - **Rüya 1 (boks):** A/D → sola/sağa kaçın; Space veya sol tık → counter jab
 - **Rüya 2 (platformer):** A/D → yatay; Space → sabit yükseklikte zıplama (her basamak zıplanarak çıkılır, fıçı üstünden atlanır). Ritim göstergesi YOK; ritim fıçılarda.
-- **Rüya 3 (boss):** Faz 1 `E` ile dişli/kol sabotajı; Faz 2 2D platform hareketi + zıplama
+- **Rüya 3 (boss):** Faz 1 A/D ile kafanın içinde yürüme + `E` basılı tutarak departman butonu; Faz 2 2D platform hareketi + zıplama
 
 ## Kazanma / Kaybetme
 - Her rüyada kaybedince **ortak lose screen + restart** akışı (Milestone 1 şartı: tek, yeniden kullanılabilir sistem). Ortak "lose sting" sesi çalar.
@@ -54,6 +54,9 @@
   - **Rüya 2 kuralları (GDD'yi düzelttik, 2 Ara):** Platform zikzak merdivenlerden oluşur (altta Start, tepede Halil). Her zikzak kolunun tepesinin dışında bir varil atıcı (`BarrelThrower`) var; atıcı kolun 0. basamağı sayılır. Fıçılar rastgele renkte gelir ve rengine göre seker: Yeşil=1, Sarı=2, Kırmızı=3 basamak; hız renk başına ayarlanır (saniyede basamak, eşitken hepsi aynı hızda iner). Atlanan basamaklarda duran Dilara'ya değmez. Kolun dibinde kenardan düşer, zararsız olur, solup kaybolur. Tüm atıcılar baştan itibaren bağımsız ve aynı anda çalışır; her atıcının kendi `max_barrels` sınırı var (varsayılan 2): sınır dolmamışken atışlar arası rastgele bekleme, doluyken bir fıçısı kaybolduğu an hemen yenisi. Basamaklar tek yönlü (alttan zıplayarak geçilir). (8 Ara) GDD'deki "drinks" = fıçılar (ayrı içki objesi yok).
   - Şekerler basamaklara dağılı; sayacı doldurmak için hepsi değil belli bir sayı yeter (`@export`). Köpük aşağıdan yükselir, hızı zamanla artar; içinde nefes süresi kadar kalınabilir (ekran kararır, ses yok), süre dolunca ölüm. Kamera Dilara'yı dikey takip eder.
 - Rüya 3: Faz 2'de ölürse → **Faz 2'in başından** restart. Gözde stamina 0 → kazan.
+  - **Rüya 3 Faz 1 kuralları (GDD'yi düzelttik, 14 Ara — GDD'deki "dişli/kol sabotajı" yerine bu geçerli):** Dilara Gözde'nin kafasının içinde yürür. Aşağıda mektupları ileri taşıyan bir konveyör makinesi var; başında renkli mühürlü mektupların düştüğü bir dağıtıcı, sonunda bir kâğıt öğütücü. Konveyörün üstünde sırayla 3 departman makinesi durur: **İletişim, Finans, Bilim**. Her departmanın bir rengi var ve sadece o renkteki mektubu içine çeker; çektiğinde üstündeki departman amblemi bir kez parlayıp söner. Mektuplar zamanla daha sık gönderilir.
+  - Departman başına 1 buton var (toplam 3). Butona **basılı tutulduğu sürece** o makine çalışmaz, mektubu çekemez; bu sürede makinenin amblemi kırmızı yanıp söner.
+  - **Sinir barı:** öğütücüye ulaşan her mektup barı artırır ve ekranı kısa titretir; bir makinenin çektiği her mektup barı düşürür. Bar dolunca Faz 2'ye geçilir. Faz 1'de kaybetme yok.
 
 ## Geçişler ve Cutscene'ler
 - Temel geçiş: siyah ekran + zamanlı opaklık, kamera zoom, ışık flaşı, ses. (Polish hedefi: siyah ekran yerine V.I.V.I.D. beyin dalgası UI'ı — sadece zaman kalırsa.)
@@ -106,6 +109,10 @@ Milestone 0 hedefi: Ep 1 gerçek dünyası (path → etkileşim → bayrak kontr
 - `LevelManager.complete_episode(cutscene)`: rüya kazanılınca video cutscene (`ui_cancel` ile geçilir) → hub. `BoxingDreamController.exit_cutscene` (taksi videosu .ogv, Rüzgar).
 - Her rüya controller'ı `lose_image` export'u ile kendi lose screen görselini `LevelManager.lose_image`'e verir; sahne değişince sıfırlanır.
 
+**Devam eden (W13 — Rüya 3, 14 Ara):**
+- Faz 1 script'leri yazıldı: `BossDreamController.gd` (fazlar, Faz 1→2 geçişi: sarsıntı → `TransitionCamera` göze zoom → kararma, `dream_checkpoint` = 2 ise doğrudan Faz 2), `MailPhase.gd` (dağıtıcı, konveyör, zorluk artışı, sinir barı), `DepartmentMachine.gd`, `DepartmentButton.gd` (basılı tut + ısınma: `overheat_time`, `cooldown_time`), `Letter.gd` (kalıp sahne `Letter.tscn`), `ShakeCamera2D.gd`, `BossDreamAudio.gd`. `DreamPlatformerPlayer.can_jump` (Faz 1'de kapalı). Sahne (`GozdeDream.tscn`) Aslan'da.
+- Faz 2 (boss platformer) henüz tasarlanmadı: stamina nasıl düşer, saldırı türleri — Faz 1 bitince konuşulacak.
+
 **Bilinen / ertelenenler:**
 - Yol noktaları ve etkileşim alanlarının konum/boyutları Rüzgar ile düzeltilecek — bunlara takılma, sadece çalışıp çalışmadığını kontrol et.
 - Bölüme özel geçiş efektleri ve bölüm sonu cutscene'leri yok (W14). Lose screen görünümü geçici (UI ekibi W15).
@@ -119,7 +126,8 @@ Milestone 0 hedefi: Ep 1 gerçek dünyası (path → etkileşim → bayrak kontr
 
 **Sıradaki adım:**
 1. Halil'in kulübü (gerçek dünya bulmacası: `has_drink` → `is_guard_distracted` → `has_vip_sedative`), Halil `TargetNPC` → `PlatformerDream.tscn`.
-2. W13 — Rüya 3 (boss): Faz 1 dişli sabotajı + sinir barı, Faz 2 boss platformer, `dream_checkpoint` ile Faz 2 restart.
+2. W13 — Rüya 3 (boss): Faz 1 mektup konveyörü + departman butonları + sinir barı, Faz 2 boss platformer, `dream_checkpoint` ile Faz 2 restart.
+(14 Ara) Gerçek dünya kısımları (Halil'in kulübü, Gözde'nin ofisi) sona bırakıldı; önce Rüya 3.
 
 ## Kod Kuralları
 - **Dosya/klasör adları:** Mevcut dosya ve klasörlerin adlarına dokunma (`Atahan_s House.tscn`, `Character PNG_s/` vb. olduğu gibi kalır). Yeni oluşturulan dosya/klasörler mevcut projedeki gibi `PascalCase` olur ama boşluk, alt çizgi ve özel karakter içermez (`PlayerInventory.gd`, `LevelManager.gd`, `MetroDream.tscn`).
@@ -148,4 +156,4 @@ Milestone 0 hedefi: Ep 1 gerçek dünyası (path → etkileşim → bayrak kontr
 - [ ] Kayıt/yükleme sistemi olacak mı (bölüm seçimi, checkpoint)? olacak hangi bölümdeysek (bölüm seçimi olsun.)
 - [ ] Rüyalardaki saldırılar her rüyada random mu çalışacak? evet boksörün vuruşları da, varillerin düşme sırası da, Faz 1 basmamız gerekenler, Faz 2 boss hareketleri de random olucak.
 - [ ] Ana menü ve pause menü olucak mı? evet olucak. Ana menüde "Start/Resume, Chapters, Credits, Settings(Ses kapat/aç, dil(inglizce, türkçe)), Exit ve Help" buttonları olucak. Pause menüde "Resume, Restart, Settings(sadece ses), Main Menu" buttonları olucak.
-- [ ] 3. Rüyanın Faz 1' inde kaybedebiliyor muyuz? Kaybedebiliyorsak kaybedince ne oluyor? Annemizin bir sinir barı olucak, basmamız gereken dişli/button' lara zamanında basınca dolucak,zamanında basamazsak sürekli eksilicek, bar tamamlanınca ikinci faza geçilecek, bar tamamlanana kadar devam edicek yani kaybetme olmayacak.
+- [ ] 3. Rüyanın Faz 1' inde kaybedebiliyor muyuz? Kaybedebiliyorsak kaybedince ne oluyor? Kaybetme yok; sinir barı tamamlanınca ikinci faza geçilir. (14 Ara) Bar artık öğütülen mektupla dolup çekilen mektupla düşüyor, ayrıntılar "Rüya 3 Faz 1 kuralları"nda.

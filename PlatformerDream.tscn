@@ -302,8 +302,10 @@ metadata/_edit_use_anchors_ = true
 z_index = 10
 position = Vector2(-8, 736)
 script = ExtResource("6_p1lor")
-start_speed = 6.0
-max_speed = 70.0
+start_delay = 0.8
+start_speed = 23.0
+acceleration = 1.7
+max_speed = 120.0
 
 [node name="TileMapLayer" type="TileMapLayer" parent="Foam" unique_id=1587852420]
 position = Vector2(0, -726)
@@ -386,6 +388,7 @@ script = ExtResource("4_j8xv1")
 sprite = NodePath("Sprite")
 launch_point = NodePath("LaunchPoint")
 max_barrels = 1
+throw_interval_max = 1.5
 
 [node name="Sprite" type="AnimatedSprite2D" parent="Lanes/LaneA/BarrelThrower" unique_id=1901708460]
 
@@ -523,6 +526,7 @@ position = Vector2(64, -114)
 script = ExtResource("4_j8xv1")
 sprite = NodePath("Sprite")
 launch_point = NodePath("LaunchPoint")
+max_barrels = 1
 
 [node name="Sprite" type="AnimatedSprite2D" parent="Lanes/LaneD/BarrelThrower" unique_id=952603070]
 

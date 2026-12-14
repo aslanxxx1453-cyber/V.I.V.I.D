@@ -1,0 +1,388 @@
+[gd_scene format=4 uid="uid://dnnh3xs41rxr0"]
+
+[ext_resource type="Script" uid="uid://bsyb4n13137w3" path="res://BossDreamController.gd" id="1_8m1a7"]
+[ext_resource type="Script" uid="uid://8qjh41r3oxxc" path="res://MailPhase.gd" id="2_lbrtj"]
+[ext_resource type="PackedScene" uid="uid://da1q4hoxjae60" path="res://Letter.tscn" id="3_tashd"]
+[ext_resource type="Texture2D" uid="uid://c48wx7e204cmw" path="res://Assets/Sprites/PlatformDreamAssets/Second_Dream_Platform_Tileset.png" id="4_lbrtj"]
+[ext_resource type="Script" uid="uid://brfqijmly8q2l" path="res://DepartmentMachine.gd" id="4_wp6si"]
+[ext_resource type="Script" uid="uid://b6c0mlag12rpu" path="res://DepartmentButton.gd" id="5_j5esp"]
+[ext_resource type="Script" uid="uid://bhswlghegt6wq" path="res://DreamPlatformerPlayer.gd" id="6_rldpo"]
+[ext_resource type="Texture2D" uid="uid://y7xibknuveq3" path="res://icon.svg" id="6_tashd"]
+[ext_resource type="Texture2D" uid="uid://jrksw0ogpk8u" path="res://Assets/Sprites/PlatformDreamAssets/Chibi_Dilara_Death.png" id="7_y6c38"]
+[ext_resource type="Texture2D" uid="uid://cq44kbqa04qkh" path="res://Assets/Sprites/PlatformDreamAssets/Chibi_Dilara_Jump.png" id="8_d887w"]
+[ext_resource type="Texture2D" uid="uid://cecgddfiolq83" path="res://Assets/Sprites/PlatformDreamAssets/Chibi_Dilara_İdle.png" id="9_56njc"]
+[ext_resource type="Texture2D" uid="uid://d0035y70r0w0m" path="res://Assets/Sprites/PlatformDreamAssets/Chibi_Dilara_Walking.png" id="10_svc7m"]
+[ext_resource type="Script" uid="uid://bpirxldbcjv5y" path="res://ShakeCamera2D.gd" id="11_oqkuq"]
+[ext_resource type="Script" uid="uid://bme8fi88yoxwf" path="res://BossDreamAudio.gd" id="12_l80de"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v7q4e"]
+texture = ExtResource("4_lbrtj")
+margins = Vector2i(17, 0)
+separation = Vector2i(1, 0)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0/physics_layer_0/polygon_0/one_way = true
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:0/0/physics_layer_0/polygon_0/one_way = true
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:0/0/physics_layer_0/polygon_0/one_way = true
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:0/0/physics_layer_0/polygon_0/one_way = true
+4:0/0 = 0
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:0/0/physics_layer_0/polygon_0/one_way = true
+5:0/0 = 0
+5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:0/0/physics_layer_0/polygon_0/one_way = true
+6:0/0 = 0
+6:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:0/0/physics_layer_0/polygon_0/one_way = true
+7:0/0 = 0
+7:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:0/0/physics_layer_0/polygon_0/one_way = true
+8:0/0 = 0
+8:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:0/0/physics_layer_0/polygon_0/one_way = true
+9:0/0 = 0
+10:0/0 = 0
+11:0/0 = 0
+12:0/0 = 0
+13:0/0 = 0
+14:0/0 = 0
+15:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_skb7t"]
+physics_layer_0/collision_layer = 1
+sources/1 = SubResource("TileSetAtlasSource_v7q4e")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gm3ap"]
+size = Vector2(24, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eiyq1"]
+size = Vector2(11, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c2li2"]
+atlas = ExtResource("7_y6c38")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ury3"]
+atlas = ExtResource("8_d887w")
+region = Rect2(17, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rtv8x"]
+atlas = ExtResource("8_d887w")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ibi4b"]
+atlas = ExtResource("9_56njc")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_37mqi"]
+atlas = ExtResource("9_56njc")
+region = Rect2(17, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v5gva"]
+atlas = ExtResource("8_d887w")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_72vcn"]
+atlas = ExtResource("8_d887w")
+region = Rect2(17, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_00hvs"]
+atlas = ExtResource("10_svc7m")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p5xeb"]
+atlas = ExtResource("10_svc7m")
+region = Rect2(17, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4ticj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c2li2")
+}],
+"loop": 1,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ury3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rtv8x")
+}],
+"loop": 0,
+"name": &"fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ibi4b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_37mqi")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v5gva")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_72vcn")
+}],
+"loop": 0,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_00hvs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p5xeb")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 6.0
+}]
+
+[node name="GozdeDream" type="Node2D" unique_id=708267139 node_paths=PackedStringArray("phase_one", "phase_two", "eye_point", "transition_camera", "fade_overlay")]
+script = ExtResource("1_8m1a7")
+phase_one = NodePath("PhaseOne")
+phase_two = NodePath("PhaseTwo")
+eye_point = NodePath("EyePoint")
+transition_camera = NodePath("TransitionCamera")
+fade_overlay = NodePath("HUD/Fade")
+
+[node name="PhaseOne" type="Node2D" parent="." unique_id=1078793483 node_paths=PackedStringArray("player", "camera", "machines_root", "buttons_root", "letters_root", "dispenser_point", "belt_start", "belt_end", "belt_sprite", "nerve_bar", "hud")]
+script = ExtResource("2_lbrtj")
+player = NodePath("Player")
+camera = NodePath("Player/Camera2D")
+letter_scene = ExtResource("3_tashd")
+machines_root = NodePath("Machines")
+buttons_root = NodePath("Buttons")
+letters_root = NodePath("Letters")
+dispenser_point = NodePath("Dispenser")
+belt_start = NodePath("BeltStart")
+belt_end = NodePath("BeltEnd")
+belt_sprite = NodePath("Belt")
+nerve_bar = NodePath("../HUD/NerveBar")
+hud = NodePath("../HUD/NerveBar")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="PhaseOne" unique_id=1342692970]
+tile_map_data = PackedByteArray("AAAAACkAAQAAAAAAAAABACkAAQAAAAAAAAACACkAAQAAAAAAAAADACkAAQAAAAAAAAAEACkAAQAAAAAAAAAFACkAAQAAAAAAAAAGACkAAQAAAAAAAAAHACkAAQAAAAAAAAAIACkAAQAAAAAAAAAJACkAAQAAAAAAAAAKACkAAQAAAAAAAAALACkAAQAAAAAAAAAMACkAAQAAAAAAAAANACkAAQAAAAAAAAAOACkAAQAAAAAAAAAPACkAAQAAAAAAAAAQACkAAQAAAAAAAAARACkAAQAAAAAAAAASACkAAQAAAAAAAAATACkAAQAAAAAAAAAUACkAAQAAAAAAAAAVACkAAQAAAAAAAAAWACkAAQAAAAAAAAAXACkAAQAAAAAAAAAYACkAAQAAAAAAAAAZACkAAQAAAAAAAAAaACkAAQAAAAAAAAAbACkAAQAAAAAAAAAcACkAAQAAAAAAAAAdACkAAQAAAAAAAAAeACkAAQAAAAAAAAA=")
+tile_set = SubResource("TileSet_skb7t")
+
+[node name="Machines" type="Node2D" parent="PhaseOne" unique_id=1022791139]
+position = Vector2(78, 580)
+
+[node name="Iletisim" type="Node2D" parent="PhaseOne/Machines" unique_id=2045566143 node_paths=PackedStringArray("emblem", "intake_point")]
+position = Vector2(113, 0)
+script = ExtResource("4_wp6si")
+seal_color = Color(0.7317153, 0.42114437, 0.027208313, 1)
+emblem = NodePath("Emblem")
+intake_point = NodePath("IntakePoint")
+
+[node name="Sprite" type="Sprite2D" parent="PhaseOne/Machines/Iletisim" unique_id=1539099192]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("6_tashd")
+
+[node name="Emblem" type="Sprite2D" parent="PhaseOne/Machines/Iletisim" unique_id=1287576197]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("6_tashd")
+
+[node name="IntakePoint" type="Marker2D" parent="PhaseOne/Machines/Iletisim" unique_id=613760839]
+
+[node name="Finans" type="Node2D" parent="PhaseOne/Machines" unique_id=447163280 node_paths=PackedStringArray("emblem", "intake_point")]
+position = Vector2(216, 0)
+script = ExtResource("4_wp6si")
+department_name = "Finans"
+seal_color = Color(0.32961634, 0.5749564, 0, 1)
+emblem = NodePath("Emblem")
+intake_point = NodePath("IntakePoint")
+
+[node name="Sprite" type="Sprite2D" parent="PhaseOne/Machines/Finans" unique_id=1000607229]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("6_tashd")
+
+[node name="Emblem" type="Sprite2D" parent="PhaseOne/Machines/Finans" unique_id=1845958957]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("6_tashd")
+
+[node name="IntakePoint" type="Marker2D" parent="PhaseOne/Machines/Finans" unique_id=400844654]
+
+[node name="Bilim" type="Node2D" parent="PhaseOne/Machines" unique_id=623163847 node_paths=PackedStringArray("emblem", "intake_point")]
+position = Vector2(318, 0)
+script = ExtResource("4_wp6si")
+department_name = "Bilim"
+seal_color = Color(0.57215333, 0.018539196, 0.6621479, 1)
+emblem = NodePath("Emblem")
+intake_point = NodePath("IntakePoint")
+
+[node name="Sprite" type="Sprite2D" parent="PhaseOne/Machines/Bilim" unique_id=803548767]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("6_tashd")
+
+[node name="Emblem" type="Sprite2D" parent="PhaseOne/Machines/Bilim" unique_id=1067305012]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("6_tashd")
+
+[node name="IntakePoint" type="Marker2D" parent="PhaseOne/Machines/Bilim" unique_id=1805205792]
+
+[node name="Buttons" type="Node2D" parent="PhaseOne" unique_id=1762309881]
+position = Vector2(78, 635)
+
+[node name="IletisimButton" type="Area2D" parent="PhaseOne/Buttons" unique_id=250244392 node_paths=PackedStringArray("machine", "prompt", "heat_bar")]
+position = Vector2(145, 0)
+script = ExtResource("5_j5esp")
+machine = NodePath("../../Machines/Iletisim")
+prompt = NodePath("Label")
+heat_bar = NodePath("ProgressBar")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PhaseOne/Buttons/IletisimButton" unique_id=1388792773]
+shape = SubResource("RectangleShape2D_gm3ap")
+
+[node name="Sprite2D" type="Sprite2D" parent="PhaseOne/Buttons/IletisimButton" unique_id=1434074807]
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("6_tashd")
+
+[node name="Label" type="Label" parent="PhaseOne/Buttons/IletisimButton" unique_id=218808733]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "E"
+
+[node name="ProgressBar" type="ProgressBar" parent="PhaseOne/Buttons/IletisimButton" unique_id=972516966]
+offset_right = 4.0
+offset_bottom = 27.0
+
+[node name="FinansButton" type="Area2D" parent="PhaseOne/Buttons" unique_id=1772962949 node_paths=PackedStringArray("machine", "prompt", "heat_bar")]
+position = Vector2(217, 0)
+script = ExtResource("5_j5esp")
+machine = NodePath("../../Machines/Finans")
+prompt = NodePath("Label")
+heat_bar = NodePath("ProgressBar")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PhaseOne/Buttons/FinansButton" unique_id=27993697]
+shape = SubResource("RectangleShape2D_gm3ap")
+
+[node name="Sprite2D" type="Sprite2D" parent="PhaseOne/Buttons/FinansButton" unique_id=2062376629]
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("6_tashd")
+
+[node name="Label" type="Label" parent="PhaseOne/Buttons/FinansButton" unique_id=1131334795]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "E"
+
+[node name="ProgressBar" type="ProgressBar" parent="PhaseOne/Buttons/FinansButton" unique_id=1037807821]
+offset_right = 4.0
+offset_bottom = 27.0
+
+[node name="BilimButton" type="Area2D" parent="PhaseOne/Buttons" unique_id=1908292730 node_paths=PackedStringArray("machine", "prompt", "heat_bar")]
+position = Vector2(288, 0)
+script = ExtResource("5_j5esp")
+machine = NodePath("../../Machines/Bilim")
+prompt = NodePath("Label")
+heat_bar = NodePath("ProgressBar")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PhaseOne/Buttons/BilimButton" unique_id=1741838920]
+shape = SubResource("RectangleShape2D_gm3ap")
+
+[node name="Sprite2D" type="Sprite2D" parent="PhaseOne/Buttons/BilimButton" unique_id=1057851734]
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("6_tashd")
+
+[node name="Label" type="Label" parent="PhaseOne/Buttons/BilimButton" unique_id=1306520037]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "E"
+
+[node name="ProgressBar" type="ProgressBar" parent="PhaseOne/Buttons/BilimButton" unique_id=1465191086]
+offset_right = 4.0
+offset_bottom = 27.0
+
+[node name="Dispenser" type="Marker2D" parent="PhaseOne" unique_id=977738041]
+position = Vector2(73, 620)
+
+[node name="BeltStart" type="Marker2D" parent="PhaseOne" unique_id=580508290]
+position = Vector2(73, 628)
+
+[node name="BeltEnd" type="Marker2D" parent="PhaseOne" unique_id=831343936]
+position = Vector2(436, 628)
+
+[node name="Belt" type="AnimatedSprite2D" parent="PhaseOne" unique_id=904972719]
+
+[node name="Letters" type="Node2D" parent="PhaseOne" unique_id=915804930]
+
+[node name="Player" type="CharacterBody2D" parent="PhaseOne" unique_id=594905071 node_paths=PackedStringArray("sprite")]
+position = Vector2(23, 647)
+script = ExtResource("6_rldpo")
+move_speed = 150.0
+jump_buffer_time = 0.1
+sprite = NodePath("Sprite")
+can_jump = false
+jump_height = 70.0
+variable_jump = true
+anim_run = &"walk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PhaseOne/Player" unique_id=789275699]
+position = Vector2(-0.5, 0.5)
+shape = SubResource("RectangleShape2D_eiyq1")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="PhaseOne/Player" unique_id=1424745377]
+sprite_frames = SubResource("SpriteFrames_4ticj")
+animation = &"idle"
+
+[node name="Camera2D" type="Camera2D" parent="PhaseOne/Player" unique_id=1148472206]
+zoom = Vector2(2.4, 2.4)
+process_callback = 0
+limit_left = 0
+limit_right = 1152
+limit_bottom = 676
+limit_smoothed = true
+position_smoothing_enabled = true
+position_smoothing_speed = 1.0
+script = ExtResource("11_oqkuq")
+
+[node name="PhaseTwo" type="Node2D" parent="." unique_id=1904797270]
+
+[node name="EyePoint" type="Marker2D" parent="." unique_id=1434287828]
+
+[node name="TransitionCamera" type="Camera2D" parent="." unique_id=1002003202]
+enabled = false
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1709598561]
+
+[node name="NerveBar" type="ProgressBar" parent="HUD" unique_id=1687521264]
+offset_left = 11.0
+offset_top = 24.0
+offset_right = 311.0
+offset_bottom = 44.0
+show_percentage = false
+
+[node name="Fade" type="ColorRect" parent="HUD" unique_id=1163386573]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 494.0
+offset_top = -10.0
+offset_right = 494.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Audio" type="Node" parent="." unique_id=2118894236 node_paths=PackedStringArray("controller", "mail_phase")]
+script = ExtResource("12_l80de")
+controller = NodePath("..")
+mail_phase = NodePath("../PhaseOne")

@@ -18,6 +18,8 @@ extends CharacterBody2D
 @export var sprite: AnimatedSprite2D
 ## false iken girdi yok sayılır.
 @export var can_move: bool = true
+## false iken Space ile zıplanamaz (Rüya 3 Faz 1: sadece yürüme).
+@export var can_jump: bool = true
 
 ## Zıplama yer çekiminden değil, yükseklik + süreden hesaplanır: yükseklik sabit kalırken hissi süreler belirler.
 ## Kısa süreler = daha keskin, kontrollü zıplama. Düşüş süresi yükselişten kısa olunca "süzülme" kaybolur.
@@ -66,7 +68,7 @@ func _physics_process(delta: float) -> void:
 	velocity.x = input_x * move_speed
 
 	_coyote_timer = coyote_time if is_on_floor() else maxf(_coyote_timer - delta, 0.0)
-	if accepts_input and Input.is_action_just_pressed(&"jump"):
+	if accepts_input and can_jump and Input.is_action_just_pressed(&"jump"):
 		_jump_buffer_timer = jump_buffer_time
 	else:
 		_jump_buffer_timer = maxf(_jump_buffer_timer - delta, 0.0)

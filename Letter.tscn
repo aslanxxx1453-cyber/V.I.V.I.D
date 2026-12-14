@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://da1q4hoxjae60"]
+
+[ext_resource type="Script" uid="uid://1odhd0n244ne" path="res://Letter.gd" id="1_7k17h"]
+[ext_resource type="Texture2D" uid="uid://y7xibknuveq3" path="res://icon.svg" id="2_u57or"]
+
+[node name="Letter" type="Node2D" unique_id=1054056137 node_paths=PackedStringArray("sprite")]
+script = ExtResource("1_7k17h")
+sprite = NodePath("Sprite")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1346181747]
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("2_u57or")
