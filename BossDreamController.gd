@@ -1,25 +1,33 @@
 class_name BossDreamController
 extends Node2D
-## Rüya 3 (Gözde): iki fazlı boss rüyası. Fazları ve aralarındaki geçişi yönetir.
+## Rüya 3 (Gözde): iki fazlı boss rüyası. Her faz AYRI sahnedir; bu script iki sahnenin de kökünde durur.
+## Hangi fazın sahnesi olduğu bağlı olan alandan anlaşılır: phase_one doluysa Faz 1, phase_two doluysa Faz 2.
 ##
-## - Faz 1 (MailPhase): mektup konveyörü + departman butonları. Kaybetme yok; sinir barı dolunca Faz 2.
-## - Faz 1 → 2 geçişi (GDD §4.2): Gözde kendi kafasına vurur (ekran sarsılır) → kamera göze zoom yapar
-##   → kararma → Faz 2. Dilara'nın göz çukurundan masaya düşmesi Faz 2'nin açılışında (TODO).
-## - Faz 2: boss platformer (TODO: henüz tasarlanmadı). Faz 2'de ölünce lose screen → rüya Faz 2'nin
-##   başından açılır (LevelManager.dream_checkpoint = 2).
+## - Faz 1 sahnesi (MailPhase): mektup konveyörü + departman butonları. Kaybetme yok; sinir barı dolunca geçiş:
+##   Gözde kendi kafasına vurur (ekran sarsılır) → kamera göze zoom yapar → kararma → Faz 2 sahnesi
+##   (LevelManager.change_dream_scene). Bundan sonra "Tekrar Dene" Faz 2 sahnesini açar.
+## - Faz 2 sahnesi (BossPhase): Makine-Ejderha Gözde'nin saldırılarından kaçma. Her saldırı Gözde'yi yorar
+##   (boss_stamina düşer); 0 olunca bayılır → kazanılır. Faz 2'de ölünce lose screen → Faz 2 baştan.
 ##
-## Beklenen node yapısı (bu script rüya sahnesinin kökünde):
+## Beklenen node yapısı — Faz 1 sahnesi:
 ##   GozdeDream (Node2D, bu script)
 ##     ├─ PhaseOne (MailPhase)            ← phase_one (içinde kendi Player + ShakeCamera2D'si)
-##     ├─ PhaseTwo (Node2D)               ← phase_two (şimdilik boş olabilir)
 ##     ├─ EyePoint (Marker2D)             ← eye_point: geçişte kameranın zoom yaptığı göz
-##     ├─ TransitionCamera (Camera2D)     ← transition_camera: sadece geçişte kullanılır, Enabled açık kalabilir
+##     ├─ TransitionCamera (Camera2D)     ← transition_camera: sadece geçişte kullanılır
 ##     ├─ HUD (CanvasLayer)
 ##     │    ├─ NerveBar (ProgressBar)     (MailPhase'e bağlı)
 ##     │    └─ Fade (ColorRect, siyah, tam ekran) ← fade_overlay
 ##     └─ Audio (Node, BossDreamAudio)
+##   + Inspector'da phase_two_scene = Faz 2 sahne dosyası.
+##
+## Beklenen node yapısı — Faz 2 sahnesi:
+##   GozdeBossDream (Node2D, bu script)
+##     ├─ PhaseTwo (BossPhase)            ← phase_two (içinde kendi Player + sabit kamerası)
+##     ├─ HUD (CanvasLayer)
+##     │    └─ StaminaBar (ProgressBar)   (BossPhase'e bağlı)
+##     └─ Audio (Node, BossDreamAudio)
 
-## Faz değişti (1 veya 2).
+## Faz başladı (1 veya 2). Sahne açılışında verilir.
 signal phase_changed(phase: int)
 ## Sinir barı doldu, Gözde kafasına vuruyor (ses / görüntü için).
 signal phase_transition_started
@@ -28,10 +36,14 @@ signal boss_stamina_changed(value: float, max_value: float)
 signal player_died
 signal dream_won
 
+## Faz 1 sahnesinde bağlanır.
 @export var phase_one: MailPhase
-@export var phase_two: Node2D
+## Faz 2 sahnesinde bağlanır.
+@export var phase_two: BossPhase
 
-@export_group("Faz Geçişi")
+@export_group("Faz Geçişi (Faz 1 sahnesi)")
+## Sinir barı dolunca açılacak Faz 2 sahnesi.
+@export_file("*.tscn") var phase_two_scene: String = ""
 ## Gözde kafasına vurunca ekran sarsıntısı (piksel / saniye).
 @export var head_hit_shake_strength: float = 10.0
 @export var head_hit_shake_duration: float = 1.0
@@ -42,15 +54,18 @@ signal dream_won
 ## Gözün içine girerkenki son zoom.
 @export var eye_zoom: Vector2 = Vector2(8.0, 8.0)
 @export var eye_zoom_duration: float = 1.5
-## Tam ekran siyah ColorRect (HUD içinde). Boşsa kararma atlanır.
+## Tam ekran siyah ColorRect (HUD içinde). Boşsa kararma LevelManager'ın geçişiyle yapılır.
 @export var fade_overlay: CanvasItem
 @export var fade_out_time: float = 0.4
 ## Karanlıkta bekleme (saniye).
 @export var black_hold_time: float = 0.4
+## Faz 2 sahnesinin açılma süresi (saniye).
 @export var fade_in_time: float = 0.6
 
-@export_group("Faz 2")
+@export_group("Faz 2 (Faz 2 sahnesi)")
 @export var max_boss_stamina: float = 100.0
+## Gözde bayıldıktan sonra rüyanın bitmesine kadar bekleme (saniye).
+@export var collapse_delay: float = 2.5
 ## Ölünce lose screen'e kadar bekleme (saniye).
 @export var lose_delay: float = 1.0
 ## Bu rüyanın kaybetme ekranı görseli. Boşsa düz karartma.
@@ -69,36 +84,33 @@ func _ready() -> void:
 	boss_stamina = max_boss_stamina
 	if fade_overlay != null:
 		fade_overlay.modulate.a = 0.0
-	if phase_one == null:
-		push_error("BossDreamController: phase_one bağlı değil.")
-		return
-	phase_one.nerve_filled.connect(_on_nerve_filled)
 	if transition_camera != null:
 		# Tween'le idle'da hareket ettirilir; interpolasyon kapalı olmazsa kayarak çizilir.
 		transition_camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 		transition_camera.enabled = false
-	if LevelManager.dream_checkpoint >= 2:
+	if phase_one != null:
+		_start_phase_one()
+	elif phase_two != null:
 		start_phase_two()
 	else:
-		_start_phase_one()
+		push_error("BossDreamController: phase_one (Faz 1 sahnesi) veya phase_two (Faz 2 sahnesi) bağlı değil.")
 
 
 # --- UML fonksiyonları ---
 
-## Faz 2'yi başlatır. Faz 1 → 2 geçişinin sonunda veya Faz 2 checkpoint'inden restart'ta çağrılır.
+## Faz 2 sahnesi açılınca başlar (geçişten sonra veya "Tekrar Dene" ile).
 func start_phase_two() -> void:
 	current_phase = 2
-	LevelManager.dream_checkpoint = 2
-	phase_one.stop()
-	phase_one.hide_hud()
-	_set_phase_active(phase_one, false)
-	_set_phase_active(phase_two, true)
 	boss_stamina = max_boss_stamina
+	phase_two.attack_finished.connect(_on_attack_finished)
+	phase_two.player_hit.connect(on_player_died)
+	phase_two.tiredness = 0.0
+	phase_two.update_stamina(boss_stamina, max_boss_stamina)
+	phase_two.start()
 	boss_stamina_changed.emit(boss_stamina, max_boss_stamina)
 	phase_changed.emit(2)
 	if OS.is_debug_build():
-		print("[Gözde Rüyası] Faz 2 başladı (TODO: boss platformer henüz yok)")
-	# TODO (Faz 2): Dilara göz çukurundan masaya düşer, ejderhaya döner; Faz 2 kamerası make_current().
+		print("[Gözde Rüyası] Faz 2 başladı")
 
 
 ## Faz 2: Gözde'nin staminasını düşürür; 0 olunca kazanılır.
@@ -106,17 +118,26 @@ func deplete_boss_stamina(amount: float) -> void:
 	if is_over or current_phase != 2:
 		return
 	boss_stamina = maxf(boss_stamina - amount, 0.0)
+	phase_two.tiredness = 1.0 - boss_stamina / maxf(max_boss_stamina, 0.01)
+	phase_two.update_stamina(boss_stamina, max_boss_stamina)
 	boss_stamina_changed.emit(boss_stamina, max_boss_stamina)
+	if OS.is_debug_build():
+		print("[Gözde Rüyası] Gözde yoruldu → stamina %.0f" % boss_stamina)
 	if boss_stamina <= 0.0:
 		_win()
 
 
-## Faz 2'de Dilara ölünce: lose screen → "Tekrar Dene" → rüya Faz 2'den açılır.
+## Faz 2'de Dilara ölünce: lose screen → "Tekrar Dene" → Faz 2 sahnesi baştan.
 func on_player_died() -> void:
 	if is_over:
 		return
 	is_over = true
+	phase_two.stop()
+	if phase_two.player != null:
+		phase_two.player.die()
 	player_died.emit()
+	if OS.is_debug_build():
+		print("[Gözde Rüyası] Dilara öldü → lose screen, Faz 2'den tekrar")
 	# Timer'a bağlanıyor (await değil): sahne bu arada kapanırsa çağrı kendiliğinden düşer.
 	get_tree().create_timer(lose_delay).timeout.connect(_on_lose_delay_finished)
 
@@ -125,8 +146,7 @@ func on_player_died() -> void:
 
 func _start_phase_one() -> void:
 	current_phase = 1
-	_set_phase_active(phase_two, false)
-	_set_phase_active(phase_one, true)
+	phase_one.nerve_filled.connect(_on_nerve_filled)
 	phase_one.start()
 	phase_changed.emit(1)
 
@@ -168,41 +188,43 @@ func _zoom_to_eye() -> void:
 
 func _fade_out() -> void:
 	if fade_overlay == null:
-		_on_black()
+		# Kendi karartmamız yok: LevelManager kendi süresiyle karartır.
+		_go_to_phase_two(-1.0)
 		return
 	var tween: Tween = create_tween()
 	tween.tween_property(fade_overlay, "modulate:a", 1.0, maxf(fade_out_time, 0.01))
 	tween.tween_interval(maxf(black_hold_time, 0.0))
-	tween.tween_callback(_on_black)
+	tween.tween_callback(_go_to_phase_two.bind(0.0))
 
 
-func _on_black() -> void:
-	if transition_camera != null:
-		transition_camera.enabled = false
-	start_phase_two()
-	_is_transitioning = false
-	if fade_overlay != null:
-		var tween: Tween = create_tween()
-		tween.tween_property(fade_overlay, "modulate:a", 0.0, maxf(fade_in_time, 0.01))
+func _go_to_phase_two(level_fade_out: float) -> void:
+	if phase_two_scene.is_empty():
+		push_error("BossDreamController: phase_two_scene seçilmemiş (Faz 2 sahnesi).")
+		return
+	LevelManager.change_dream_scene(phase_two_scene, level_fade_out, fade_in_time)
 
 
 # --- İç akış ---
 
+func _on_attack_finished(_attack: int, stamina_cost: float) -> void:
+	deplete_boss_stamina(stamina_cost)
+
+
 func _win() -> void:
 	is_over = true
+	phase_two.stop()
+	phase_two.play_collapse()
 	dream_won.emit()
-	# TODO (Faz 2 / W14): Gözde çöker, gözlerinden ve ağzından altın akar, imzalı belge iner,
+	if OS.is_debug_build():
+		print("[Gözde Rüyası] Gözde bayıldı → kazanıldı")
+	# TODO (W14): Gözde çöker, gözlerinden ve ağzından altın akar, imzalı belge iner,
 	# altına değince beyaz ışık patlaması → final cutscene (GDD §4.2).
+	get_tree().create_timer(maxf(collapse_delay, 0.01)).timeout.connect(_on_collapse_finished)
+
+
+func _on_collapse_finished() -> void:
 	LevelManager.complete_episode()
 
 
 func _on_lose_delay_finished() -> void:
 	LevelManager.show_lose_screen()
-
-
-## Kapalı fazın node'ları görünmez, işlem yapmaz ve çarpışmaları kapanır.
-func _set_phase_active(phase: Node2D, active: bool) -> void:
-	if phase == null:
-		return
-	phase.visible = active
-	phase.process_mode = Node.PROCESS_MODE_INHERIT if active else Node.PROCESS_MODE_DISABLED

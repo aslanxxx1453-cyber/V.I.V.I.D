@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c7sbx6qp32apg" path="res://BoxingDreamController.gd" id="1_0fpla"]
 [ext_resource type="Script" uid="uid://bd2kj3a8itq2u" path="res://BoxingDreamView.gd" id="2_5svrs"]
+[ext_resource type="Texture2D" uid="uid://cjm2g8hw16og2" path="res://Assets/Sprites/MetroDreamAssets/Dream1_GameOver_Screen.png" id="2_km6ny"]
 [ext_resource type="Script" uid="uid://dexv5h7wwx4ie" path="res://BoxingDreamAudio.gd" id="3_6ge2h"]
 [ext_resource type="Texture2D" uid="uid://qkws5n412lab" path="res://Assets/Sprites/MetroDreamAssets/Zenta_Woman_İdle.png" id="3_ao1t5"]
 [ext_resource type="Texture2D" uid="uid://dbf5mq8763vp" path="res://Assets/Sprites/MetroDreamAssets/Sprite-0010.png" id="3_jcb3f"]
@@ -244,6 +245,10 @@ region = Rect2(426, 0, 71, 114)
 atlas = ExtResource("3_ao1t5")
 region = Rect2(497, 0, 71, 114)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_nqlfk"]
+atlas = ExtResource("7_krsqc")
+region = Rect2(0, 0, 70, 112)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_2mx3r"]
 animations = [{
 "frames": [{
@@ -298,6 +303,14 @@ animations = [{
 "loop": 1,
 "name": &"ZentaIdle",
 "speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nqlfk")
+}],
+"loop": 0,
+"name": &"ko",
+"speed": 5.0
 }]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_skb7t"]
@@ -312,6 +325,7 @@ boss_max_hp = 300
 windup_time = 0.7
 windup_time_phase2 = 0.5
 windup_time_phase3 = 0.3
+lose_image = ExtResource("2_km6ny")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1225253100]
 position = Vector2(573, 324.00003)
@@ -373,8 +387,7 @@ position = Vector2(576, 530)
 position = Vector2(0, -83)
 scale = Vector2(3.6, 3.6)
 sprite_frames = SubResource("SpriteFrames_2mx3r")
-animation = &"DodgeRight"
-frame_progress = 0.32499173
+animation = &"ko"
 
 [node name="HUD" type="CanvasLayer" parent="View" unique_id=203864670]
 layer = 10

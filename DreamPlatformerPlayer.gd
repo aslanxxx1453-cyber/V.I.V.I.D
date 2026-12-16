@@ -7,7 +7,7 @@ extends CharacterBody2D
 ##     ├─ CollisionShape2D
 ##     ├─ Sprite (AnimatedSprite2D)  ← sprite  (animasyon adları Inspector'da, "Animasyonlar" grubu)
 ##     └─ Camera2D                   (Dilara'yı takip eder)
-## Input Map: move_left, move_right, jump.
+## Input Map: move_left, move_right, jump; aşağı inme açıksa move_down.
 
 ## Yatay hız (piksel/saniye).
 @export var move_speed: float = 240.0
@@ -36,6 +36,15 @@ extends CharacterBody2D
 @export var variable_jump: bool = false
 ## variable_jump açıkken Space bırakılınca kalan yükselme hızının çarpanı (0 = hemen düşmeye başlar).
 @export_range(0.0, 1.0) var jump_cut_multiplier: float = 0.4
+
+@export_group("Aşağı İnme")
+## Açıksa üstünde durduğu BreakablePlatform'dan drop_action ile aşağı iner (Rüya 3 Faz 2). Masa gibi diğer
+## zeminlerden inilmez.
+@export var can_drop_through: bool = false
+## Input Map'teki aşağı inme aksiyonu.
+@export var drop_action: StringName = &"move_down"
+## Platformun içinden geçerken çarpışmanın kapalı kaldığı süre (saniye). Platformdan tamamen çıkacak kadar uzun olmalı.
+@export var drop_through_time: float = 0.25
 
 @export_group("Animasyonlar")
 ## SpriteFrames'teki animasyon adları. Boş veya bulunamayan ad atlanır.
@@ -81,6 +90,10 @@ func _physics_process(delta: float) -> void:
 	elif variable_jump and velocity.y < 0.0 and Input.is_action_just_released(&"jump"):
 		velocity.y *= jump_cut_multiplier
 
+	if accepts_input and can_drop_through and is_on_floor() and InputMap.has_action(drop_action) \
+			and Input.is_action_pressed(drop_action):
+		_try_drop_through()
+
 	move_and_slide()
 	var on_floor: bool = is_on_floor()
 	if on_floor and not _was_on_floor and not is_dead:
@@ -94,6 +107,28 @@ func die() -> void:
 	is_dead = true
 	velocity = Vector2.ZERO
 	_play(anim_dead)
+
+
+## Üstünde durduğu BreakablePlatform'la çarpışmayı kısa süre kapatır; Dilara içinden aşağı düşer.
+func _try_drop_through() -> void:
+	for i: int in get_slide_collision_count():
+		var collision: KinematicCollision2D = get_slide_collision(i)
+		if collision.get_normal().y > -0.7:
+			continue # Zemin değil (duvar / tavan).
+		var platform: BreakablePlatform = collision.get_collider() as BreakablePlatform
+		if platform == null:
+			continue
+		add_collision_exception_with(platform)
+		velocity.y = maxf(velocity.y, 1.0)
+		# Timer'a bağlanıyor (await değil): sahne kapanırsa çağrı kendiliğinden düşer.
+		get_tree().create_timer(maxf(drop_through_time, 0.01), false, true).timeout \
+				.connect(_end_drop_through.bind(platform))
+		return
+
+
+func _end_drop_through(platform: BreakablePlatform) -> void:
+	if is_instance_valid(platform):
+		remove_collision_exception_with(platform)
 
 
 ## Yükselirken yükseliş, düşerken düşüş yer çekimi. h = g·t²/2 → g = 2h / t².

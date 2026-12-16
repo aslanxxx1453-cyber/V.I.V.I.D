@@ -45,9 +45,6 @@ var is_transitioning: bool = false
 ## Geçiş efekti (ör. TV'ye zoom) oynarken oyuncu hareket/etkileşim yapamasın. Sahne değişince sıfırlanır.
 var is_input_locked: bool = false
 var is_cutscene_playing: bool = false
-## Rüya içi kayıt noktası. 0 = baştan. Ep 3'te Faz 2'ye geçince BossDreamController 2 yapar;
-## restart_dream() sonrası yeni sahne bunu okuyup Faz 2'den başlar.
-var dream_checkpoint: int = 0
 ## Şu anki rüyanın kaybetme görseli. Rüya kontrolcüsü _ready'de ayarlar; sahne değişince sıfırlanır.
 var lose_image: Texture2D
 
@@ -140,7 +137,6 @@ func start_episode(episode_id: int) -> void:
 	is_in_dream = false
 	current_dream_path = ""
 	reality_scene_path = ""
-	dream_checkpoint = 0
 	PlayerInventory.reset_episode_flags(episode_id)
 
 
@@ -183,10 +179,22 @@ func load_dream_scene(scene_path: String, flash_color: Color = Color.BLACK,
 		reality_scene_path = current_scene.scene_file_path
 
 	current_dream_path = scene_path
-	dream_checkpoint = 0
 	is_in_dream = true # Yeni sahnenin _ready'si doğru değeri görsün diye geçişten önce.
 	await _change_scene_with_fade(scene_path, flash_color, fade_out_time, fade_in_time)
 	dream_entered.emit(scene_path)
+
+
+## Rüyanın içinde bir sonraki sahneye geçer (Ep 3: Faz 1 → Faz 2). Rüyada kalınır; current_dream_path
+## yeni sahne olur, böylece kaybedince "Tekrar Dene" bu sahneden başlar.
+## fade_out_time 0: ekran zaten karartıldıysa (rüyanın kendi geçiş efekti) hemen geçer.
+func change_dream_scene(scene_path: String, fade_out_time: float = -1.0, fade_in_time: float = -1.0) -> void:
+	if not is_in_dream or is_transitioning:
+		return
+	if not ResourceLoader.exists(scene_path):
+		push_error("LevelManager: Rüya sahnesi bulunamadı: %s" % scene_path)
+		return
+	current_dream_path = scene_path
+	await _change_scene_with_fade(scene_path, Color.BLACK, fade_out_time, fade_in_time)
 
 
 ## Sadece debug build: rüya sahnesi editörden doğrudan (F6) açıldıysa onu rüya olarak kaydeder,
@@ -196,7 +204,6 @@ func debug_register_dream(scene_path: String) -> void:
 		return
 	is_in_dream = true
 	current_dream_path = scene_path
-	dream_checkpoint = 0
 	print("[LevelManager] DEBUG: Rüya sahnesi doğrudan açıldı, rüya olarak kaydedildi: %s" % scene_path)
 
 
@@ -229,8 +236,8 @@ func _on_lose_screen_retry_pressed() -> void:
 	restart_dream()
 
 
-## Rüya sahnesini baştan yükler.
-## Ep 3 Faz 2'den başlatma kararını BossDreamController kendi içinde verir.
+## Rüya sahnesini (current_dream_path) baştan yükler.
+## Ep 3'te Faz 2'ye geçilince current_dream_path Faz 2 sahnesi olur → restart Faz 2'den başlar.
 func restart_dream() -> void:
 	if current_dream_path.is_empty() or is_transitioning:
 		return
@@ -248,7 +255,6 @@ func complete_episode(cutscene: VideoStream = null) -> void:
 	var finished_episode: int = current_episode
 	is_in_dream = false
 	current_dream_path = ""
-	dream_checkpoint = 0
 	episode_completed.emit(finished_episode)
 	if finished_episode >= LAST_EPISODE:
 		push_warning("LevelManager: Final cutscene ve ana menü henüz yok, hub'a dönülüyor.")

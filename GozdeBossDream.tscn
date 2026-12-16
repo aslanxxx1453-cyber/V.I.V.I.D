@@ -1,0 +1,396 @@
+[gd_scene format=4 uid="uid://caqv0n2go76xn"]
+
+[ext_resource type="Script" uid="uid://bsyb4n13137w3" path="res://BossDreamController.gd" id="1_poahc"]
+[ext_resource type="Script" uid="uid://cri6ttjsin1mf" path="res://BossPhase.gd" id="2_mull1"]
+[ext_resource type="Script" uid="uid://bpirxldbcjv5y" path="res://ShakeCamera2D.gd" id="3_nbjrr"]
+[ext_resource type="Texture2D" uid="uid://c48wx7e204cmw" path="res://Assets/Sprites/PlatformDreamAssets/Second_Dream_Platform_Tileset.png" id="4_4ugrr"]
+[ext_resource type="Script" uid="uid://bme8fi88yoxwf" path="res://BossDreamAudio.gd" id="5_21mqq"]
+[ext_resource type="Script" uid="uid://dv0i7m52wv4cu" path="res://BurningFloor.gd" id="5_mull1"]
+[ext_resource type="Texture2D" uid="uid://cq32m601mt2or" path="res://Assets/Sprites/PlatformDreamAssets/Candies.png" id="6_xe0ou"]
+[ext_resource type="Script" uid="uid://nx381suxbajg" path="res://BreakablePlatform.gd" id="7_6eenf"]
+[ext_resource type="Texture2D" uid="uid://ca33kmeoreaq5" path="res://Assets/Object PNG_s/Atahan_s House/Kapı Yan.png" id="8_hj4d0"]
+[ext_resource type="Texture2D" uid="uid://b6bffda3cnux5" path="res://Assets/Object PNG_s/Atahan_s House/Kapı Alt.png" id="9_8d2di"]
+[ext_resource type="Script" uid="uid://b5uq2de5k5lnx" path="res://BossClaw.gd" id="10_0gd68"]
+[ext_resource type="Texture2D" uid="uid://be3qg4hk7scqk" path="res://Assets/Sprites/MetroDreamAssets/Sağ Yumruk.png" id="11_gbeww"]
+[ext_resource type="Texture2D" uid="uid://c6koujobaywsd" path="res://Assets/Sprites/MetroDreamAssets/Sol Yumruk.png" id="12_d47y2"]
+[ext_resource type="Script" uid="uid://p1dhvtkjytvn" path="res://BossFireball.gd" id="13_crqrh"]
+[ext_resource type="Texture2D" uid="uid://y7xibknuveq3" path="res://icon.svg" id="14_f83tk"]
+[ext_resource type="Script" uid="uid://bhswlghegt6wq" path="res://DreamPlatformerPlayer.gd" id="15_1c38s"]
+[ext_resource type="Texture2D" uid="uid://jrksw0ogpk8u" path="res://Assets/Sprites/PlatformDreamAssets/Chibi_Dilara_Death.png" id="16_wwrpb"]
+[ext_resource type="Texture2D" uid="uid://cq44kbqa04qkh" path="res://Assets/Sprites/PlatformDreamAssets/Chibi_Dilara_Jump.png" id="17_xgtsb"]
+[ext_resource type="Texture2D" uid="uid://cecgddfiolq83" path="res://Assets/Sprites/PlatformDreamAssets/Chibi_Dilara_İdle.png" id="18_qcs05"]
+[ext_resource type="Texture2D" uid="uid://d0035y70r0w0m" path="res://Assets/Sprites/PlatformDreamAssets/Chibi_Dilara_Walking.png" id="19_rfvmr"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v7q4e"]
+texture = ExtResource("4_4ugrr")
+margins = Vector2i(17, 0)
+separation = Vector2i(1, 0)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0/physics_layer_0/polygon_0/one_way = true
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:0/0/physics_layer_0/polygon_0/one_way = true
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:0/0/physics_layer_0/polygon_0/one_way = true
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:0/0/physics_layer_0/polygon_0/one_way = true
+4:0/0 = 0
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:0/0/physics_layer_0/polygon_0/one_way = true
+5:0/0 = 0
+5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:0/0/physics_layer_0/polygon_0/one_way = true
+6:0/0 = 0
+6:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:0/0/physics_layer_0/polygon_0/one_way = true
+7:0/0 = 0
+7:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:0/0/physics_layer_0/polygon_0/one_way = true
+8:0/0 = 0
+8:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:0/0/physics_layer_0/polygon_0/one_way = true
+9:0/0 = 0
+10:0/0 = 0
+11:0/0 = 0
+12:0/0 = 0
+13:0/0 = 0
+14:0/0 = 0
+15:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_skb7t"]
+physics_layer_0/collision_layer = 1
+sources/1 = SubResource("TileSetAtlasSource_v7q4e")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_skb7t"]
+size = Vector2(1153, 53)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jqqwx"]
+size = Vector2(290, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bru5l"]
+size = Vector2(279, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d3ryr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_44ukr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cnvaa"]
+size = Vector2(11, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c2li2"]
+atlas = ExtResource("16_wwrpb")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ury3"]
+atlas = ExtResource("17_xgtsb")
+region = Rect2(17, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rtv8x"]
+atlas = ExtResource("17_xgtsb")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ibi4b"]
+atlas = ExtResource("18_qcs05")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_37mqi"]
+atlas = ExtResource("18_qcs05")
+region = Rect2(17, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v5gva"]
+atlas = ExtResource("17_xgtsb")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_72vcn"]
+atlas = ExtResource("17_xgtsb")
+region = Rect2(17, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_00hvs"]
+atlas = ExtResource("19_rfvmr")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p5xeb"]
+atlas = ExtResource("19_rfvmr")
+region = Rect2(17, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7cltr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c2li2")
+}],
+"loop": 1,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ury3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rtv8x")
+}],
+"loop": 0,
+"name": &"fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ibi4b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_37mqi")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v5gva")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_72vcn")
+}],
+"loop": 0,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_00hvs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p5xeb")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 6.0
+}]
+
+[node name="GozdeBossDream" type="Node2D" unique_id=143788075 node_paths=PackedStringArray("phase_two")]
+script = ExtResource("1_poahc")
+phase_two = NodePath("PhaseTwo")
+max_boss_stamina = 200.0
+
+[node name="PhaseTwo" type="Node2D" parent="." unique_id=1130535233 node_paths=PackedStringArray("player", "camera", "left_claw", "right_claw", "platforms_root", "fireball", "burning_floor", "mouth_point", "exclamation", "arena_left", "arena_right", "sweep_lanes", "boss_body", "stamina_bar", "hud")]
+script = ExtResource("2_mull1")
+player = NodePath("Player")
+camera = NodePath("Camera")
+left_claw = NodePath("LeftClaw")
+right_claw = NodePath("RightClaw")
+platforms_root = NodePath("Platforms")
+fireball = NodePath("FireBall")
+burning_floor = NodePath("FloorFire")
+mouth_point = NodePath("Body/MouthPoint")
+exclamation = NodePath("Body/Exclamation")
+arena_left = NodePath("ArenaLeft")
+arena_right = NodePath("ArenaRight")
+sweep_lanes = [NodePath("SweepLanes/Top"), NodePath("SweepLanes/Bottom")]
+boss_body = NodePath("Body")
+slam_cost = 5.0
+sweep_cost = 5.0
+fireball_cost = 10.0
+stamina_bar = NodePath("../HUD/StaminaBar")
+hud = NodePath("../HUD/StaminaBar")
+stage_one_max_attacks = 2
+burn_duration = 4.0
+
+[node name="Camera" type="Camera2D" parent="PhaseTwo" unique_id=732786895]
+script = ExtResource("3_nbjrr")
+
+[node name="Body" type="AnimatedSprite2D" parent="PhaseTwo" unique_id=633768558]
+
+[node name="MouthPoint" type="Marker2D" parent="PhaseTwo/Body" unique_id=1310476952]
+position = Vector2(0, -37.477837)
+
+[node name="Sprite2D" type="Sprite2D" parent="PhaseTwo/Body" unique_id=37318774]
+position = Vector2(0, 57)
+scale = Vector2(-3.536479, 3.8470588)
+texture = ExtResource("14_f83tk")
+
+[node name="Sprite2D2" type="Sprite2D" parent="PhaseTwo/Body" unique_id=1803880664]
+position = Vector2(0, -64.47784)
+scale = Vector2(1.5237838, 1.5237838)
+texture = ExtResource("14_f83tk")
+
+[node name="Exclamation" type="Label" parent="PhaseTwo/Body" unique_id=36767533]
+modulate = Color(0.7498463, 0, 0.12563679, 1)
+offset_left = 90.0
+offset_top = -77.0
+offset_right = 130.0
+offset_bottom = 6.0
+theme_override_font_sizes/font_size = 60
+text = "!"
+
+[node name="Desk" type="StaticBody2D" parent="PhaseTwo" unique_id=779344164]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="PhaseTwo/Desk" unique_id=1765474246]
+tile_map_data = PackedByteArray("AADc/xMAAQADAAAAAADd/xMAAQAEAAAAAADe/xMAAQAEAAAAAADf/xMAAQAEAAAAAADg/xMAAQAEAAAAAADh/xMAAQAEAAAAAADi/xMAAQAEAAAAAADj/xMAAQAEAAAAAADk/xMAAQAEAAAAAADl/xMAAQAEAAAAAADm/xMAAQAEAAAAAADn/xMAAQAEAAAAAADo/xMAAQAEAAAAAADp/xMAAQAEAAAAAADq/xMAAQAEAAAAAADr/xMAAQAEAAAAAADs/xMAAQAEAAAAAADt/xMAAQAEAAAAAADu/xMAAQAEAAAAAADv/xMAAQAEAAAAAADw/xMAAQAEAAAAAADx/xMAAQAEAAAAAADy/xMAAQAEAAAAAADz/xMAAQAEAAAAAAD0/xMAAQAEAAAAAAD1/xMAAQAEAAAAAAD2/xMAAQAEAAAAAAD3/xMAAQAEAAAAAAD4/xMAAQAEAAAAAAD5/xMAAQAEAAAAAAD6/xMAAQAEAAAAAAD7/xMAAQAEAAAAAAD8/xMAAQAEAAAAAAD9/xMAAQAEAAAAAAD+/xMAAQAEAAAAAAD//xMAAQAEAAAAAAAAABMAAQAEAAAAAAABABMAAQAEAAAAAAACABMAAQAEAAAAAAADABMAAQAEAAAAAAAEABMAAQAEAAAAAAAFABMAAQAEAAAAAAAGABMAAQAEAAAAAAAHABMAAQAEAAAAAAAIABMAAQAEAAAAAAAJABMAAQAEAAAAAAAKABMAAQAEAAAAAAALABMAAQAEAAAAAAAMABMAAQAEAAAAAAANABMAAQAEAAAAAAAOABMAAQAEAAAAAAAPABMAAQAEAAAAAAAQABMAAQAEAAAAAAARABMAAQAEAAAAAAASABMAAQAEAAAAAAATABMAAQAEAAAAAAAUABMAAQAEAAAAAAAVABMAAQAEAAAAAAAWABMAAQAEAAAAAAAXABMAAQAEAAAAAAAYABMAAQAEAAAAAAAZABMAAQAEAAAAAAAaABMAAQAEAAAAAAAbABMAAQAEAAAAAAAcABMAAQAEAAAAAAAdABMAAQAEAAAAAAAeABMAAQAEAAAAAAAfABMAAQAEAAAAAAAgABMAAQAEAAAAAAAhABMAAQAEAAAAAAAiABMAAQAEAAAAAAAjABMAAQAFAAAAAAA=")
+tile_set = SubResource("TileSet_skb7t")
+
+[node name="FloorFire" type="Area2D" parent="PhaseTwo" unique_id=668576560 node_paths=PackedStringArray("fire_visual")]
+position = Vector2(0, 294)
+script = ExtResource("5_mull1")
+fire_visual = NodePath("Fire")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PhaseTwo/FloorFire" unique_id=875023795]
+position = Vector2(-0.5, -16.5)
+shape = SubResource("RectangleShape2D_skb7t")
+
+[node name="Fire" type="Sprite2D" parent="PhaseTwo/FloorFire" unique_id=580771995]
+position = Vector2(0, -17.000002)
+scale = Vector2(6.550976, 2.9552479)
+texture = ExtResource("6_xe0ou")
+
+[node name="Platforms" type="Node2D" parent="PhaseTwo" unique_id=906703233]
+position = Vector2(0, 89)
+
+[node name="LeftPlatform" type="StaticBody2D" parent="PhaseTwo/Platforms" unique_id=1725342762 node_paths=PackedStringArray("collision", "sprite")]
+position = Vector2(-244, 96)
+scale = Vector2(0.7399997, 1.5)
+script = ExtResource("7_6eenf")
+collision = NodePath("CollisionShape2D")
+sprite = NodePath("Sprite2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PhaseTwo/Platforms/LeftPlatform" unique_id=2108908875]
+position = Vector2(3, 0)
+shape = SubResource("RectangleShape2D_jqqwx")
+one_way_collision = true
+
+[node name="Sprite2D" type="Sprite2D" parent="PhaseTwo/Platforms/LeftPlatform" unique_id=1640193182]
+position = Vector2(2.0000002, -1)
+scale = Vector2(1.7224871, -0.69573)
+texture = ExtResource("8_hj4d0")
+
+[node name="RightPlatform" type="StaticBody2D" parent="PhaseTwo/Platforms" unique_id=1529797063 node_paths=PackedStringArray("collision", "sprite")]
+position = Vector2(226, 92)
+scale = Vector2(0.7399987, 1.5)
+script = ExtResource("7_6eenf")
+collision = NodePath("CollisionShape2D")
+sprite = NodePath("Sprite2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PhaseTwo/Platforms/RightPlatform" unique_id=567918592]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_bru5l")
+one_way_collision = true
+
+[node name="Sprite2D" type="Sprite2D" parent="PhaseTwo/Platforms/RightPlatform" unique_id=693748888]
+scale = Vector2(3.3241198, 0.6400777)
+texture = ExtResource("9_8d2di")
+
+[node name="LeftClaw" type="Node2D" parent="PhaseTwo" unique_id=1188679336 node_paths=PackedStringArray("slam_points", "hitbox", "sprite")]
+position = Vector2(-478, 232.99998)
+scale = Vector2(10, 10)
+script = ExtResource("10_0gd68")
+slam_points = [NodePath("../SlamPoints/Left")]
+hitbox = NodePath("Hitbox")
+sprite = NodePath("Sprite2D")
+slam_rise_height = 200.0
+sweep_telegraph_time = 0.6
+sweep_speed = 1500.0
+sweep_rotation_degrees = -90.0
+
+[node name="Sprite2D" type="Sprite2D" parent="PhaseTwo/LeftClaw" unique_id=556176082]
+rotation = 2.2090013
+texture = ExtResource("11_gbeww")
+
+[node name="Hitbox" type="Area2D" parent="PhaseTwo/LeftClaw" unique_id=1133237328]
+scale = Vector2(0.7880001, 0.7120001)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PhaseTwo/LeftClaw/Hitbox" unique_id=1008418208]
+shape = SubResource("RectangleShape2D_d3ryr")
+
+[node name="RightClaw" type="Node2D" parent="PhaseTwo" unique_id=841312929 node_paths=PackedStringArray("slam_points", "hitbox", "sprite")]
+position = Vector2(441, 232.99998)
+scale = Vector2(10, 10)
+script = ExtResource("10_0gd68")
+slam_points = [NodePath("../SlamPoints/Right")]
+hitbox = NodePath("Hitbox")
+sprite = NodePath("Sprite2D")
+slam_rise_height = 200.0
+sweep_telegraph_time = 0.6
+sweep_speed = 1500.0
+return_time = 0.9
+
+[node name="Sprite2D" type="Sprite2D" parent="PhaseTwo/RightClaw" unique_id=1661289424]
+rotation = -2.318587
+texture = ExtResource("12_d47y2")
+
+[node name="Hitbox" type="Area2D" parent="PhaseTwo/RightClaw" unique_id=890149557]
+scale = Vector2(0.776, 0.716)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PhaseTwo/RightClaw/Hitbox" unique_id=1250820502]
+shape = SubResource("RectangleShape2D_d3ryr")
+
+[node name="SlamPoints" type="Node2D" parent="PhaseTwo" unique_id=194528548]
+
+[node name="Left" type="Marker2D" parent="PhaseTwo/SlamPoints" unique_id=1736319802]
+position = Vector2(-242, 289)
+
+[node name="Right" type="Marker2D" parent="PhaseTwo/SlamPoints" unique_id=768097499]
+position = Vector2(227, 289)
+
+[node name="ArenaLeft" type="Marker2D" parent="PhaseTwo" unique_id=217742158]
+position = Vector2(-504, 0)
+
+[node name="ArenaRight" type="Marker2D" parent="PhaseTwo" unique_id=1298732421]
+position = Vector2(480, 0)
+
+[node name="SweepLanes" type="Node2D" parent="PhaseTwo" unique_id=1969042979]
+
+[node name="Top" type="Marker2D" parent="PhaseTwo/SweepLanes" unique_id=312718954]
+position = Vector2(0, 77)
+
+[node name="Bottom" type="Marker2D" parent="PhaseTwo/SweepLanes" unique_id=401502551]
+position = Vector2(0, 263)
+
+[node name="FireBall" type="Area2D" parent="PhaseTwo" unique_id=614578152]
+position = Vector2(0, -40)
+scale = Vector2(3.6, 3.6)
+script = ExtResource("13_crqrh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PhaseTwo/FireBall" unique_id=147930467]
+shape = SubResource("RectangleShape2D_44ukr")
+
+[node name="Sprite2D" type="Sprite2D" parent="PhaseTwo/FireBall" unique_id=475656419]
+scale = Vector2(0.16396616, 0.16280936)
+texture = ExtResource("14_f83tk")
+
+[node name="Player" type="CharacterBody2D" parent="PhaseTwo" unique_id=432353439 node_paths=PackedStringArray("sprite")]
+position = Vector2(-1, 269.00003)
+scale = Vector2(3.6, 3.6)
+script = ExtResource("15_1c38s")
+move_speed = 500.0
+jump_buffer_time = 0.1
+sprite = NodePath("Sprite")
+jump_height = 200.0
+variable_jump = true
+can_drop_through = true
+anim_run = &"walk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PhaseTwo/Player" unique_id=790253359]
+position = Vector2(-0.5, 0.5)
+shape = SubResource("RectangleShape2D_cnvaa")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="PhaseTwo/Player" unique_id=202641670]
+sprite_frames = SubResource("SpriteFrames_7cltr")
+animation = &"idle"
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1784421917]
+
+[node name="StaminaBar" type="ProgressBar" parent="HUD" unique_id=1250344726]
+modulate = Color(0.57254905, 1, 1, 1)
+offset_left = 20.0
+offset_top = 18.0
+offset_right = 420.0
+offset_bottom = 48.0
+show_percentage = false
+
+[node name="Audio" type="Node" parent="." unique_id=925911428 node_paths=PackedStringArray("controller", "boss_phase")]
+script = ExtResource("5_21mqq")
+controller = NodePath("..")
+boss_phase = NodePath("../PhaseTwo")

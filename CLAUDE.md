@@ -45,7 +45,7 @@
 - **Gerçek dünya:** A/D veya ok tuşları → path boyunca sol/sağ; `E` → etkileşim
 - **Rüya 1 (boks):** A/D → sola/sağa kaçın; Space veya sol tık → counter jab
 - **Rüya 2 (platformer):** A/D → yatay; Space → sabit yükseklikte zıplama (her basamak zıplanarak çıkılır, fıçı üstünden atlanır). Ritim göstergesi YOK; ritim fıçılarda.
-- **Rüya 3 (boss):** Faz 1 A/D ile kafanın içinde yürüme + `E` basılı tutarak departman butonu; Faz 2 2D platform hareketi + zıplama
+- **Rüya 3 (boss):** Faz 1 A/D ile kafanın içinde yürüme + `E` basılı tutarak departman butonu; Faz 2 2D platform hareketi + zıplama, `move_down` (S, ↓) ile kırılabilir platformdan aşağı inme
 
 ## Kazanma / Kaybetme
 - Her rüyada kaybedince **ortak lose screen + restart** akışı (Milestone 1 şartı: tek, yeniden kullanılabilir sistem). Ortak "lose sting" sesi çalar.
@@ -57,6 +57,15 @@
   - **Rüya 3 Faz 1 kuralları (GDD'yi düzelttik, 14 Ara — GDD'deki "dişli/kol sabotajı" yerine bu geçerli):** Dilara Gözde'nin kafasının içinde yürür. Aşağıda mektupları ileri taşıyan bir konveyör makinesi var; başında renkli mühürlü mektupların düştüğü bir dağıtıcı, sonunda bir kâğıt öğütücü. Konveyörün üstünde sırayla 3 departman makinesi durur: **İletişim, Finans, Bilim**. Her departmanın bir rengi var ve sadece o renkteki mektubu içine çeker; çektiğinde üstündeki departman amblemi bir kez parlayıp söner. Mektuplar zamanla daha sık gönderilir.
   - Departman başına 1 buton var (toplam 3). Butona **basılı tutulduğu sürece** o makine çalışmaz, mektubu çekemez; bu sürede makinenin amblemi kırmızı yanıp söner.
   - **Sinir barı:** öğütücüye ulaşan her mektup barı artırır ve ekranı kısa titretir; bir makinenin çektiği her mektup barı düşürür. Bar dolunca Faz 2'ye geçilir. Faz 1'de kaybetme yok.
+  - **Rüya 3 Faz 2 kuralları (15 Ara):** Kamera sabit, tüm arena tek ekranda. Altta boydan boya masa (kırılmaz zemin), sağda ve solda 1'er kırılabilir platform. Arkada Gözde'nin gövdesi, iki pençesi gövdeden ayrı hareket eder. Dilara saldıramaz, sadece kaçar (Rüya 2 zıplaması: Space erken bırakılınca kısalır). Her saldırıya değmek = anında ölüm.
+  - Saldırılar rastgele, aynı saldırı art arda gelmez. Her saldırıdan önce uyarı var:
+    - **Aşağı vurma:** pençe kendi tarafındaki rastgele bir sütunun üstüne yükselip titrer, sonra masaya iner. O sütundaki platformu kırar (sağ pençe sağdakini, sol pençe soldakini); platform bir süre sonra geri gelir. Masaya çarpınca saldırı biter.
+    - **Yatay savurma:** pençe kendi tarafındaki ekran kenarına gidip 90° dönerek yatay durur, rastgele bir katın hemen üstünden diğer kenara savrulur. Platformlara çarpmaz. Zıplayarak veya kat değiştirerek kaçılır.
+    - **Ateş topu:** ejderhanın başının yanında ünlem çıkar, ağzından masaya ateş topu atar. Masa boydan boya bir süre yanar, yanarken değen ölür. Ateş topunun kendisi de öldürür.
+    - Pençeler zararsızken (yerinde beklerken, uyarı sırasında, dönerken) kararmış durur; saldırdığı an normal rengine döner.
+  - **Stamina:** her saldırı Gözde'yi yorar (saldırı başına `@export` miktar), stamina barı ekranda. 0 → Gözde bayılır → kazan.
+  - **3 aşama (16 Ara):** yorgunluğa göre aşama 1 → 2 → 3; her aşamanın saldırı aralığı, aynı anda en fazla saldırı sayısı ve pençe hız çarpanı `@export`.
+  - **Adillik:** en az bir platform hep güvenli kalır. Ateş topu iki platform da kırıksa (veya kırılacaksa) gelmez; ateş varken pençe son güvenli platforma inmez. Ateş saldırısı top masaya çarpınca biter, masa yanarken diğer saldırılar sürer.
 
 ## Geçişler ve Cutscene'ler
 - Temel geçiş: siyah ekran + zamanlı opaklık, kamera zoom, ışık flaşı, ses. (Polish hedefi: siyah ekran yerine V.I.V.I.D. beyin dalgası UI'ı — sadece zaman kalırsa.)
@@ -91,7 +100,7 @@ Milestone 0 hedefi: Ep 1 gerçek dünyası (path → etkileşim → bayrak kontr
 **Bitenler (W11 — Rüya 1):**
 - Input Map: `dodge_left` (A, ←), `dodge_right` (D, →), `counter_punch` (Space, sol tık).
 - `LoseScreen.gd`: ortak kaybetme ekranı, LevelManager kodla oluşturur. `show_lose_screen()` oyunu duraklatır → "Tekrar Dene" → `restart_dream()`. LevelManager `res://LoseScreen.tscn`'yi yükler; lose sting o sahnedeki AudioStreamPlayer'da (`lose_sting`).
-- `LevelManager`: `dream_checkpoint` (Ep 3 Faz 2 restart için), `complete_episode()` (rüya kazanılınca → sonraki bölüm → Dilara'nın odası; cutscene TODO W14), `debug_register_dream()` (rüya sahnesi F6 ile açılınca), debug build'de rüyadayken F9 → lose screen.
+- `LevelManager`: `change_dream_scene()` (rüya içinde sahne değiştirir, `current_dream_path`'i günceller; Ep 3 Faz 1 → Faz 2), `complete_episode()` (rüya kazanılınca → sonraki bölüm → Dilara'nın odası; cutscene TODO W14), `debug_register_dream()` (rüya sahnesi F6 ile açılınca), debug build'de rüyadayken F9 → lose screen.
 - `BoxingDreamController.gd` (kurallar) + `BoxingDreamView.gd` (görüntü) + `BoxingDreamAudio.gd` (ses); ikisi de controller sinyallerini dinler. `MetroDream.tscn` sahnesi editörde kuruldu (placeholder ColorRect'ler). Rüzgar'ın sprite'ları `Popsie/Sprite` ve `Dilara/Sprite` AnimatedSprite2D'lerine; animasyon adları `BoxingDreamView.gd` başında.
 - `Halil's NightClub.tscn` ve `Gözde's Office.tscn` iskeletleri eklendi; hub kapısı Ep 2/3'te bunlara açılır.
 
@@ -110,8 +119,9 @@ Milestone 0 hedefi: Ep 1 gerçek dünyası (path → etkileşim → bayrak kontr
 - Her rüya controller'ı `lose_image` export'u ile kendi lose screen görselini `LevelManager.lose_image`'e verir; sahne değişince sıfırlanır.
 
 **Devam eden (W13 — Rüya 3, 14 Ara):**
-- Faz 1 script'leri yazıldı: `BossDreamController.gd` (fazlar, Faz 1→2 geçişi: sarsıntı → `TransitionCamera` göze zoom → kararma, `dream_checkpoint` = 2 ise doğrudan Faz 2), `MailPhase.gd` (dağıtıcı, konveyör, zorluk artışı, sinir barı), `DepartmentMachine.gd`, `DepartmentButton.gd` (basılı tut + ısınma: `overheat_time`, `cooldown_time`), `Letter.gd` (kalıp sahne `Letter.tscn`), `ShakeCamera2D.gd`, `BossDreamAudio.gd`. `DreamPlatformerPlayer.can_jump` (Faz 1'de kapalı). Sahne (`GozdeDream.tscn`) Aslan'da.
-- Faz 2 (boss platformer) henüz tasarlanmadı: stamina nasıl düşer, saldırı türleri — Faz 1 bitince konuşulacak.
+- Faz 1 script'leri yazıldı: `BossDreamController.gd` (Faz 1→2 geçişi: sarsıntı → `TransitionCamera` göze zoom → kararma → Faz 2 sahnesi), `MailPhase.gd` (dağıtıcı, konveyör, zorluk artışı, sinir barı), `DepartmentMachine.gd`, `DepartmentButton.gd` (basılı tut + ısınma: `overheat_time`, `cooldown_time`), `Letter.gd` (kalıp sahne `Letter.tscn`), `ShakeCamera2D.gd`, `BossDreamAudio.gd`. `DreamPlatformerPlayer.can_jump` (Faz 1'de kapalı). Sahne (`GozdeDream.tscn`) Aslan'da.
+- (15 Ara) Faz 2 script'leri yazıldı: `BossPhase.gd` (saldırı seçimi, uyarılar, isabet kontrolü, adillik kuralları: masa yanarken aşağı vurma yok, ateş topu sadece iki platform sağlamken), `BossClaw.gd`, `BreakablePlatform.gd`, `BurningFloor.gd`, `BossFireball.gd`. Stamina ve kazanma/kaybetme `BossDreamController`'da.
+- (15 Ara) **Fazlar ayrı sahne:** Faz 1 `GozdeDream.tscn`, Faz 2 ayrı sahne (ör. `GozdeBossDream.tscn`); ikisinin kökünde de `BossDreamController` (Faz 1'de `phase_one` + `phase_two_scene`, Faz 2'de `phase_two` bağlı). Geçiş `LevelManager.change_dream_scene()` ile; `current_dream_path` Faz 2 olduğu için ölünce Faz 2 baştan açılır. `dream_checkpoint` kaldırıldı. Faz 2 sahnesi F6 ile doğrudan test edilir.
 
 **Bilinen / ertelenenler:**
 - Yol noktaları ve etkileşim alanlarının konum/boyutları Rüzgar ile düzeltilecek — bunlara takılma, sadece çalışıp çalışmadığını kontrol et.
@@ -126,7 +136,7 @@ Milestone 0 hedefi: Ep 1 gerçek dünyası (path → etkileşim → bayrak kontr
 
 **Sıradaki adım:**
 1. Halil'in kulübü (gerçek dünya bulmacası: `has_drink` → `is_guard_distracted` → `has_vip_sedative`), Halil `TargetNPC` → `PlatformerDream.tscn`.
-2. W13 — Rüya 3 (boss): Faz 1 mektup konveyörü + departman butonları + sinir barı, Faz 2 boss platformer, `dream_checkpoint` ile Faz 2 restart.
+2. W13 — Rüya 3 (boss): Faz 1 mektup konveyörü + departman butonları + sinir barı, Faz 2 boss platformer (ayrı sahne, ölünce Faz 2 sahnesi baştan).
 (14 Ara) Gerçek dünya kısımları (Halil'in kulübü, Gözde'nin ofisi) sona bırakıldı; önce Rüya 3.
 
 ## Kod Kuralları

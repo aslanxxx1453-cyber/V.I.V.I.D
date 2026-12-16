@@ -1,6 +1,8 @@
 class_name BossDreamAudio
 extends Node
-## Rüya 3 (Gözde) sesleri. Sadece BossDreamController ve MailPhase sinyallerini dinler; oyun kuralı yok.
+## Rüya 3 (Gözde) sesleri. Sadece BossDreamController, MailPhase ve BossPhase sinyallerini dinler; oyun kuralı yok.
+## Her faz ayrı sahne: Faz 1 sahnesinde mail_phase, Faz 2 sahnesinde boss_phase bağlanır (diğeri boş kalır).
+## Her sahnenin müziği kendi Music AudioStreamPlayer'ında (Autoplay).
 ## Hangi sesin çalacağı burada değil, Inspector'da seçilir: her olay için bir AudioStreamPlayer bağla.
 ## Boş bırakılan olay sessiz geçer.
 ##
@@ -12,6 +14,7 @@ extends Node
 
 @export var controller: BossDreamController
 @export var mail_phase: MailPhase
+@export var boss_phase: BossPhase
 
 @export_group("Faz 1")
 ## Dağıtıcıdan mektup düştü.
@@ -32,11 +35,32 @@ extends Node
 @export_group("Faz Geçişi")
 ## Sinir barı doldu, Gözde kafasına vuruyor.
 @export var head_hit: AudioStreamPlayer
-## Faz 2 başladı (ör. düşüş / ejderha kükremesi).
+## Faz 2 sahnesi açıldı (ör. düşüş / ejderha kükremesi).
 @export var phase_two_started: AudioStreamPlayer
-## Faz 2'de çalmaya başlayacak müzik (Faz 1 müziği varsa onu durdurmak için phase_one_music'i de bağla).
-@export var phase_two_music: AudioStreamPlayer
-@export var phase_one_music: AudioStreamPlayer
+
+@export_group("Faz 2")
+## Pençe aşağı vurmak için yükselip titremeye başladı (uyarı).
+@export var slam_warning: AudioStreamPlayer
+## Pençe masaya indi.
+@export var claw_slammed: AudioStreamPlayer
+## Platform kırıldı.
+@export var platform_broken: AudioStreamPlayer
+## Pençe kenara gidip yatay durdu (uyarı).
+@export var sweep_warning: AudioStreamPlayer
+## Pençe savrulmaya başladı.
+@export var sweep_started: AudioStreamPlayer
+## Ünlem çıktı (ateş uyarısı).
+@export var fireball_warning: AudioStreamPlayer
+@export var fireball_launched: AudioStreamPlayer
+@export var fireball_impacted: AudioStreamPlayer
+## Masa yanarken çalar, sönünce durur (döngülü ses önerilir).
+@export var floor_burn_loop: AudioStreamPlayer
+## Gözde bayıldı.
+## Gözde yeni aşamaya geçti (2 ve 3).
+@export var stage_changed: AudioStreamPlayer
+@export var boss_collapsed: AudioStreamPlayer
+## Dilara öldü.
+@export var player_died: AudioStreamPlayer
 
 var _blocked_count: int = 0
 
@@ -53,6 +77,18 @@ func _ready() -> void:
 	if controller != null:
 		controller.phase_transition_started.connect(_on_phase_transition_started)
 		controller.phase_changed.connect(_on_phase_changed)
+		controller.dream_won.connect(_on_dream_won)
+		controller.player_died.connect(_play.bind(player_died))
+	if boss_phase != null:
+		boss_phase.attack_telegraphed.connect(_on_attack_telegraphed)
+		boss_phase.claw_slammed.connect(_play.bind(claw_slammed))
+		boss_phase.platform_broken.connect(_play.bind(platform_broken))
+		boss_phase.sweep_started.connect(_play.bind(sweep_started))
+		boss_phase.fireball_launched.connect(_play.bind(fireball_launched))
+		boss_phase.fireball_impacted.connect(_play.bind(fireball_impacted))
+		boss_phase.floor_ignited.connect(_play.bind(floor_burn_loop))
+		boss_phase.floor_extinguished.connect(_stop.bind(floor_burn_loop))
+		boss_phase.stage_changed.connect(_on_stage_changed)
 
 
 func _on_department_event(_department: int, player: AudioStreamPlayer) -> void:
@@ -76,14 +112,34 @@ func _on_phase_transition_started() -> void:
 
 
 func _on_phase_changed(phase: int) -> void:
-	if phase != 2:
-		return
-	if phase_one_music != null:
-		phase_one_music.stop()
-	_play(phase_two_started)
-	_play(phase_two_music)
+	if phase == 2:
+		_play(phase_two_started)
+
+
+func _on_attack_telegraphed(attack: int) -> void:
+	match attack:
+		BossPhase.Attack.SLAM:
+			_play(slam_warning)
+		BossPhase.Attack.SWEEP:
+			_play(sweep_warning)
+		BossPhase.Attack.FIREBALL:
+			_play(fireball_warning)
+
+
+func _on_dream_won() -> void:
+	_stop(floor_burn_loop)
+	_play(boss_collapsed)
+
+
+func _on_stage_changed(_stage: int) -> void:
+	_play(stage_changed)
 
 
 func _play(player: AudioStreamPlayer) -> void:
 	if player != null:
 		player.play()
+
+
+func _stop(player: AudioStreamPlayer) -> void:
+	if player != null:
+		player.stop()
