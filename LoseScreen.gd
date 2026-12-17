@@ -9,7 +9,7 @@ extends CanvasLayer
 ##     ├─ AudioStreamPlayer  ← lose_sting (sesi editörde seçilir; boşsa sessiz)
 ##     └─ TextureRect        ← image_rect (tam ekran; Texture boş bırakılır, koddan gelir)
 ## "Tekrar Dene" (tık, Enter, Space veya E) → retry_pressed sinyali → LevelManager rüyayı yeniden başlatır.
-## TODO (W15): UI ekibinin tasarımıyla değiştirilecek (font, arka plan, buton stili).
+## Görünümü UI ekibi LoseScreen.tscn'de değiştirebilir (font, arka plan, buton stili).
 
 signal retry_pressed
 

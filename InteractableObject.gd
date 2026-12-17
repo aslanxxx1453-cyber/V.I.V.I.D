@@ -36,6 +36,15 @@ signal interacted(object_id: String)
 ## böylece art arda E'ye basan oyuncu "eşyayı aldın" mesajını görmeden "boş" mesajıyla karşılaşmaz.
 @export var message_duration: float = 2.0
 
+@export_group("Sesler")
+## E'ye basılınca duruma göre çalan sesler (nesnenin altına eklenen AudioStreamPlayer'lar). Boş olan çalmaz.
+## Bayrak verildi / eylem yapıldı (ör. içki dökme, fotokopi, kâğıt hışırtısı).
+@export var grant_sound: AudioStreamPlayer
+## Şart sağlanmadı (locked_message ile birlikte).
+@export var locked_sound: AudioStreamPlayer
+## Zaten alınmış / verilecek bir şey yok (empty_message ile birlikte).
+@export var empty_sound: AudioStreamPlayer
+
 @export_group("Vurgu")
 ## Yaklaşınca renklenecek sprite'lar (isteğe bağlı).
 @export var highlight_sprites: Array[SpriteBase3D] = []
@@ -67,19 +76,27 @@ func interact(_player: PlayerInteraction) -> void:
 	if Time.get_ticks_msec() < _busy_until_msec:
 		return # Önceki mesaj hâlâ ekranda.
 	if not has_requirements():
+		play_sound(locked_sound)
 		show_message(locked_message if not locked_message.is_empty() else empty_message)
 	elif not grants_flag.is_empty() and not is_used:
 		is_used = true
 		if consumes_required_flag:
 			_consume_requirements()
+		play_sound(grant_sound)
 		PlayerInventory.set_flag(grants_flag, true)
 		show_message(grant_message)
 		# Bayrak verildiği an tekrar false olduysa eşya bir birleşmede tüketildi (ör. ıslak havlu oldu).
 		if not combined_message.is_empty() and not PlayerInventory.get_flag(grants_flag):
 			show_message(combined_message, true) # Sıradaki mesaj bitene kadar da beklenir.
 	else:
+		play_sound(empty_sound)
 		show_message(empty_message)
 	interacted.emit(object_id)
+
+
+func play_sound(player: AudioStreamPlayer) -> void:
+	if player != null and player.stream != null:
+		player.play()
 
 
 ## required_flag ve required_flags'in hepsi sağlanıyor mu? (Boş olanlar şart sayılmaz.)

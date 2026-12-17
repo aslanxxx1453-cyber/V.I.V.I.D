@@ -68,9 +68,9 @@
   - **Adillik:** en az bir platform hep güvenli kalır. Ateş topu iki platform da kırıksa (veya kırılacaksa) gelmez; ateş varken pençe son güvenli platforma inmez. Ateş saldırısı top masaya çarpınca biter, masa yanarken diğer saldırılar sürer.
 
 ## Geçişler ve Cutscene'ler
-- Temel geçiş: siyah ekran + zamanlı opaklık, kamera zoom, ışık flaşı, ses. (Polish hedefi: siyah ekran yerine V.I.V.I.D. beyin dalgası UI'ı — sadece zaman kalırsa.)
+- Temel geçiş: siyah ekran + zamanlı opaklık, kamera zoom, ışık flaşı, ses. (Beyin dalgası UI'ı yapılmayacak.)
 - Her bölümün uyanma, rüyaya giriş ve rüyadan çıkış efekti FARKLI; detaylar `docs/GDD.md` §4.2'de. Uygularken oradaki sıraya birebir uy.
-- İçsel monolog minimum; psikolojik bozulma ses, el titremesi, gölge ve glitch efektleriyle anlatılır.
+- İçsel monolog minimum; psikolojik bozulma seslerle anlatılır (etkileşim sesleri: `InteractableObject` grant/locked/empty_sound, çanta sesi `HubController` bölüme göre). Gölge gülümsemesi, el titremesi gibi süslemeler teslimden sonra (itch.io öncesi), şimdilik kapsam dışı.
 - Hub'ın her bölümdeki farkları (Atahan fotoğrafında kırmızı X, kapalı çantada "Nothing here" vb.) `current_episode`'a göre kurulur.
 
 ## Takvim (Aslan — yazılım)

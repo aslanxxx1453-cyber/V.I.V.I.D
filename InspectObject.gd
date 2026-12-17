@@ -43,9 +43,11 @@ func interact(player: PlayerInteraction) -> void:
 		end_inspect()
 		return
 	if not has_requirements():
+		play_sound(locked_sound)
 		show_message(locked_message if not locked_message.is_empty() else empty_message)
 		interacted.emit(object_id)
 		return
+	play_sound(grant_sound)
 	if not grants_flag.is_empty() and not is_used:
 		is_used = true
 		PlayerInventory.set_flag(grants_flag, true)

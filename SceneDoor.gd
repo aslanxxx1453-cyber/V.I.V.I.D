@@ -34,6 +34,7 @@ func interact(_player: PlayerInteraction) -> void:
 		return
 	interacted.emit(object_id)
 	if not has_requirements():
+		play_sound(locked_sound)
 		show_message(locked_message if not locked_message.is_empty() else empty_message)
 		return
 	if target_scene_path.is_empty():

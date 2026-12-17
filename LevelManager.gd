@@ -346,7 +346,6 @@ func debug_register_dream(scene_path: String) -> void:
 
 
 ## Temel geçiş: siyaha karar, bekle, aç. Sahne değiştirmez.
-## TODO (W14): Bölüme özel efektler (zoom, flaş, ses) — GDD §4.2 sırasına göre.
 func play_transition() -> void:
 	if is_transitioning:
 		return

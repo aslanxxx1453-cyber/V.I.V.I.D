@@ -28,9 +28,11 @@ func interact(_player: PlayerInteraction) -> void:
 	if not is_conscious:
 		return
 	if not has_requirements():
+		play_sound(locked_sound)
 		show_message(locked_message if not locked_message.is_empty() else empty_message)
 		interacted.emit(object_id)
 		return
+	play_sound(grant_sound)
 	interacted.emit(object_id)
 	neutralize_target()
 

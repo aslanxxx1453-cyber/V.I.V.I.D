@@ -19,6 +19,11 @@ extends Node3D
 @export var ep1_briefcase_message: String = "Atahan'ın hisse devir belgeleri. Bu gece imzalanacak."
 @export var ep2_briefcase_message: String = "Nothing here"
 @export var ep3_briefcase_message: String = "V.I.V.I.D. yan etkiler formu..."
+## Çantayla etkileşince çalan ses, bölüme göre (ör. Ep 1 kâğıt hışırtısı, Ep 3 hızlı karıştırma + iç çekme).
+## Çantanın empty_sound'u olarak kurulur; boşsa çantanın kendi empty_sound'u kalır.
+@export var ep1_briefcase_sound: AudioStreamPlayer
+@export var ep2_briefcase_sound: AudioStreamPlayer
+@export var ep3_briefcase_sound: AudioStreamPlayer
 
 @export_group("Pano")
 ## Atahan'ın fotoğrafındaki kırmızı X (Ep 2 ve 3'te görünür).
@@ -45,6 +50,10 @@ func setup_room(episode_id: int) -> void:
 
 	if briefcase != null:
 		briefcase.empty_message = _pick(episode_id, ep1_briefcase_message, ep2_briefcase_message, ep3_briefcase_message)
+		var sounds: Array[AudioStreamPlayer] = [ep1_briefcase_sound, ep2_briefcase_sound, ep3_briefcase_sound]
+		var sound: AudioStreamPlayer = sounds[clampi(episode_id, 1, 3) - 1]
+		if sound != null:
+			briefcase.empty_sound = sound
 
 	_set_visible(atahan_red_x, episode_id >= 2)
 	_set_visible(halil_red_x, episode_id >= 3)
