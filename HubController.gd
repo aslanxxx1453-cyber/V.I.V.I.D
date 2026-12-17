@@ -26,6 +26,12 @@ extends Node3D
 @export var ep3_briefcase_sound: AudioStreamPlayer
 
 @export_group("Pano")
+## Panonun etkileşimi (InspectObject). E ile açılan görsel bölüme göre değişir.
+@export var board: InspectObject
+## E ile açılan pano görseli, bölüme göre. Boş olan bölümde panonun kendi inspect_texture'ı kalır.
+@export var ep1_board_texture: Texture2D
+@export var ep2_board_texture: Texture2D
+@export var ep3_board_texture: Texture2D
 ## Atahan'ın fotoğrafındaki kırmızı X (Ep 2 ve 3'te görünür).
 @export var atahan_red_x: Node3D
 ## Halil'in fotoğrafındaki kırmızı X (Ep 3'te görünür).
@@ -54,6 +60,12 @@ func setup_room(episode_id: int) -> void:
 		var sound: AudioStreamPlayer = sounds[clampi(episode_id, 1, 3) - 1]
 		if sound != null:
 			briefcase.empty_sound = sound
+
+	if board != null:
+		var textures: Array[Texture2D] = [ep1_board_texture, ep2_board_texture, ep3_board_texture]
+		var texture: Texture2D = textures[clampi(episode_id, 1, 3) - 1]
+		if texture != null:
+			board.inspect_texture = texture
 
 	_set_visible(atahan_red_x, episode_id >= 2)
 	_set_visible(halil_red_x, episode_id >= 3)

@@ -96,7 +96,7 @@ Milestone 0 hedefi: Ep 1 gerçek dünyası (path → etkileşim → bayrak kontr
 - `PlayerInteraction.gd`: alandaki en yakın nesneyi seçer, `interact` ile etkileşir.
 - `TargetNPC.gd`: bayrak yoksa "(You can't do that.)" (varsayılan locked_message), varsa uyutur → `LevelManager.load_dream_scene()`.
 - Atahan'ın evi (`Atahan_s HouseFinal.tscn`): Dolap → `has_towel`, EczaDolabı → `has_ether`, Atahan (koltuk) → `has_soaked_towel` ister → `MetroDream.tscn`.
-- Hub (Dilara'nın odası, 27 Kas): ana sahne. `HubController.gd` (kök node) bölüme göre kapı hedefi / çanta mesajı / kırmızı X'leri kurar. Masadaki V.I.V.I.D. → `has_vivid_device`; `SceneDoor.gd` kapısı bu bayrak olmadan açılmaz ("Bir şey unuttum."), açılınca `LevelManager.change_reality_scene()` ile Atahan'ın evine geçer. Pano `InspectObject.gd`: görseli ekranın ortasında panel olarak açar (kamera hareket etmez). Ana sahne artık `MainMenu.tscn`; oda `LevelManager.start_game()` ile açılır.
+- Hub (Dilara'nın odası, 27 Kas): ana sahne. `HubController.gd` (kök node) bölüme göre kapı hedefi / çanta mesajı ve sesi / pano görseli (`ep1-3_board_texture`) / kırmızı X'leri kurar. Masadaki V.I.V.I.D. → `has_vivid_device`; `SceneDoor.gd` kapısı bu bayrak olmadan açılmaz ("Bir şey unuttum."), açılınca `LevelManager.change_reality_scene()` ile Atahan'ın evine geçer. Pano `InspectObject.gd`: görseli ekranın ortasında panel olarak açar (kamera hareket etmez). Ana sahne artık `MainMenu.tscn`; oda `LevelManager.start_game()` ile açılır.
 
 **Bitenler (W11 — Rüya 1):**
 - Input Map: `dodge_left` (A, ←), `dodge_right` (D, →), `counter_punch` (Space, sol tık).
