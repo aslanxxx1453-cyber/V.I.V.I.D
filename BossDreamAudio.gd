@@ -55,10 +55,13 @@ extends Node
 @export var fireball_impacted: AudioStreamPlayer
 ## Masa yanarken çalar, sönünce durur (döngülü ses önerilir).
 @export var floor_burn_loop: AudioStreamPlayer
-## Gözde bayıldı.
 ## Gözde yeni aşamaya geçti (2 ve 3).
 @export var stage_changed: AudioStreamPlayer
+## Gözde bayıldı.
 @export var boss_collapsed: AudioStreamPlayer
+## İmzalı belge süzülmeye başladı / masaya değdi.
+@export var document_released: AudioStreamPlayer
+@export var document_landed: AudioStreamPlayer
 ## Dilara öldü.
 @export var player_died: AudioStreamPlayer
 
@@ -78,6 +81,8 @@ func _ready() -> void:
 		controller.phase_transition_started.connect(_on_phase_transition_started)
 		controller.phase_changed.connect(_on_phase_changed)
 		controller.dream_won.connect(_on_dream_won)
+		controller.document_released.connect(_play.bind(document_released))
+		controller.document_landed.connect(_play.bind(document_landed))
 		controller.player_died.connect(_play.bind(player_died))
 	if boss_phase != null:
 		boss_phase.attack_telegraphed.connect(_on_attack_telegraphed)

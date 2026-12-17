@@ -42,7 +42,7 @@ func interact(player: PlayerInteraction) -> void:
 	if is_inspecting:
 		end_inspect()
 		return
-	if not PlayerInventory.check_requirement(required_flag):
+	if not has_requirements():
 		show_message(locked_message if not locked_message.is_empty() else empty_message)
 		interacted.emit(object_id)
 		return

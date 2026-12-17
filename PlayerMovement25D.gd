@@ -30,6 +30,11 @@ extends CharacterBody3D
 @export var dream_costume_frames: Array[SpriteFrames] = []
 ## false iken oyuncu girdisi yok sayılır (cutscene, diyalog vb.).
 @export var can_move: bool = true
+## Yürürken çalan ayak sesi (karakterin altına eklenen AudioStreamPlayer / AudioStreamPlayer3D).
+## Yürüdükçe çalar (bitince baştan), durunca susar. Dosyanın Import'unda Loop açık olabilir, şart değil.
+@export var walk_sound: Node
+## Yürüme sesi için en düşük hız (m/s); duvara yürürken ses çalmasın.
+@export var walk_sound_min_speed: float = 0.3
 
 ## Şu an takip edilen yol (gidiş veya dönüş).
 var _active_follow: PathFollow3D
@@ -60,6 +65,7 @@ func _physics_process(delta: float) -> void:
 	_update_animation(input_x)
 
 	move_and_slide()
+	_update_walk_sound(input_x)
 
 	# Bir engele takıldıysa yol üzerindeki ilerlemeyi karakterin gerçek konumuna eşitle.
 	_snap_progress_to_body()
@@ -116,6 +122,18 @@ func _update_animation(input_x: float) -> void:
 
 
 ## Hareket yönüne göre gidiş/dönüş yolunu seçer. Durunca son yol korunur.
+func _update_walk_sound(input_x: float) -> void:
+	if walk_sound == null:
+		return
+	var horizontal_speed: float = Vector2(velocity.x, velocity.z).length()
+	var walking: bool = input_x != 0.0 and horizontal_speed >= walk_sound_min_speed
+	var playing: bool = walk_sound.get(&"playing")
+	if walking and not playing:
+		walk_sound.call(&"play")
+	elif not walking and playing:
+		walk_sound.call(&"stop")
+
+
 func _select_active_path(input_x: float) -> void:
 	var wanted: PathFollow3D = _active_follow
 	if input_x > 0.0:

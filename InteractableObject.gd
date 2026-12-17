@@ -4,7 +4,7 @@ extends Area3D
 ## Gerekli sahne yapısı:
 ##   InteractableObject (Area3D, bu script) ← ÖLÇEKSİZ (scale 1,1,1) bir node altında olmalı
 ##     └─ CollisionShape3D  (Dilara'nın bu alana girince etkileşebileceği bölge)
-## Akış: gereken bayrak yoksa locked_message → verilecek bayrak varsa ver + grant_message → yoksa empty_message.
+## Akış: gereken bayraklardan biri yoksa locked_message → verilecek bayrak varsa ver + grant_message → yoksa empty_message.
 ## Mesajlar ekranın altında altyazı olarak çıkar (LevelManager.show_message); "E" yazısı nesnenin üstünde kalır.
 
 signal interacted(object_id: String)
@@ -13,9 +13,12 @@ signal interacted(object_id: String)
 @export var object_id: String = ""
 ## Etkileşim için gereken bayrak. Boş = şart yok.
 @export var required_flag: String = ""
+## Ek şartlar: required_flag ile birlikte bunların HEPSİ true olmalı.
+## Örn. Gözde: required_flag = are_docs_copied, required_flags = [are_pills_swapped]
+@export var required_flags: Array[String] = []
 ## Etkileşince verilecek bayrak. Boş = bayrak vermez. Bir kez verilir, sonra nesne "boş" olur.
 @export var grants_flag: String = ""
-## Açıksa bayrak verilirken gereken bayrak harcanır (false olur). Örn. içki müşteriye dökülünce has_drink biter.
+## Açıksa bayrak verilirken gereken bayraklar harcanır (false olur). Örn. içki müşteriye dökülünce has_drink biter.
 @export var consumes_required_flag: bool = false
 
 @export_group("Mesajlar")
@@ -29,7 +32,8 @@ signal interacted(object_id: String)
 ## Örn. eter + havlu → ıslak havlu: "Eteri havluya döktün. Islak bir bez elde ettin."
 ## İkinci alınan eşya birleşmeyi tetikler; bu yüzden birleşen eşyaların hepsine aynı metni yaz.
 @export_multiline var combined_message: String = ""
-## Mesajın ekranda kalma süresi (saniye).
+## Mesajın ekranda kalma süresi (saniye). Mesaj ekrandayken aynı nesneye tekrar E basılırsa yok sayılır;
+## böylece art arda E'ye basan oyuncu "eşyayı aldın" mesajını görmeden "boş" mesajıyla karşılaşmaz.
 @export var message_duration: float = 2.0
 
 @export_group("Vurgu")
@@ -45,6 +49,8 @@ signal interacted(object_id: String)
 var is_used: bool = false
 
 var _is_highlighted: bool = false
+## Bu zamana kadar (ms) aynı nesneye tekrar etkileşim yok sayılır (mesaj ekranda).
+var _busy_until_msec: int = 0
 var _original_modulates: Array[Color] = []
 var _prompt_label: Label3D
 
@@ -58,20 +64,40 @@ func _ready() -> void:
 
 ## PlayerInteraction, E'ye basılınca çağırır. TargetNPC bunu override eder.
 func interact(_player: PlayerInteraction) -> void:
-	if not PlayerInventory.check_requirement(required_flag):
+	if Time.get_ticks_msec() < _busy_until_msec:
+		return # Önceki mesaj hâlâ ekranda.
+	if not has_requirements():
 		show_message(locked_message if not locked_message.is_empty() else empty_message)
 	elif not grants_flag.is_empty() and not is_used:
 		is_used = true
-		if consumes_required_flag and not required_flag.is_empty():
-			PlayerInventory.set_flag(required_flag, false)
+		if consumes_required_flag:
+			_consume_requirements()
 		PlayerInventory.set_flag(grants_flag, true)
 		show_message(grant_message)
 		# Bayrak verildiği an tekrar false olduysa eşya bir birleşmede tüketildi (ör. ıslak havlu oldu).
 		if not combined_message.is_empty() and not PlayerInventory.get_flag(grants_flag):
-			show_message(combined_message, true)
+			show_message(combined_message, true) # Sıradaki mesaj bitene kadar da beklenir.
 	else:
 		show_message(empty_message)
 	interacted.emit(object_id)
+
+
+## required_flag ve required_flags'in hepsi sağlanıyor mu? (Boş olanlar şart sayılmaz.)
+func has_requirements() -> bool:
+	if not PlayerInventory.check_requirement(required_flag):
+		return false
+	for flag_name: String in required_flags:
+		if not PlayerInventory.check_requirement(flag_name):
+			return false
+	return true
+
+
+func _consume_requirements() -> void:
+	if not required_flag.is_empty():
+		PlayerInventory.set_flag(required_flag, false)
+	for flag_name: String in required_flags:
+		if not flag_name.is_empty():
+			PlayerInventory.set_flag(flag_name, false)
 
 
 func show_highlight() -> void:
@@ -91,9 +117,19 @@ func hide_highlight() -> void:
 
 
 ## Ekranın altında altyazı olarak mesaj gösterir. queued = true: o anki mesaj bitince gösterilir.
+## Mesaj ekrandayken bu nesneye tekrar etkileşim yok sayılır.
 ## (Geçici görünüm: UI ekibi SubtitleBox.tscn ile kendi tasarımını yapabilir.)
 func show_message(text: String, queued: bool = false) -> void:
+	if text.is_empty():
+		return
 	LevelManager.show_message(text, message_duration, queued)
+	if not queued:
+		_busy_until_msec = 0
+	_block_repeat(message_duration)
+
+
+func _block_repeat(seconds: float) -> void:
+	_busy_until_msec = maxi(_busy_until_msec, Time.get_ticks_msec()) + int(seconds * 1000.0)
 
 
 func _make_label(text: String, font_size: int) -> Label3D:

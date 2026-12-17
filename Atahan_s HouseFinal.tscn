@@ -67,7 +67,7 @@
 [ext_resource type="Script" uid="uid://bq0sw8om0f372" path="res://SceneIntro.gd" id="65_sexv1"]
 [ext_resource type="AudioStream" uid="uid://w6c7b608css1" path="res://Assets/Sounds/Kapı Açma Sesi.mp3" id="66_stayl"]
 [ext_resource type="AudioStream" uid="uid://c6213nol0iory" path="res://Assets/Sounds/Tv Cızırtısı.mp3" id="67_kvtfm"]
-[ext_resource type="Script" uid="uid://diasnmr4ktsek" path="res://TvDreamEntry.gd" id="68_tvjnv"]
+[ext_resource type="Script" uid="uid://bb2dkmq18smyu" path="res://DreamEntryTransition.gd" id="68_tvjnv"]
 [ext_resource type="AudioStream" uid="uid://cubtyy5f1bdia" path="res://Assets/Sounds/TV Kötü sinyal sesleri.mp3" id="69_hmp4q"]
 [ext_resource type="AudioStream" uid="uid://by1mvqwv2bgc8" path="res://Assets/Sounds/TV Kapantma Sesi.mp3" id="70_eh8q4"]
 [ext_resource type="Script" uid="uid://c1hivt0fuu477" path="res://PixelArtSprites3D.gd" id="71_sexv1"]
@@ -1106,7 +1106,7 @@ entry_transition = NodePath("../../DreamEntry")
 object_id = "atahan"
 required_flag = "has_soaked_towel"
 grant_message = "Atahan bayıldı"
-empty_message = "You can't do that"
+empty_message = "(You can't do that.)"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/AtahanTarget" unique_id=818764707]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05493164, 0, 0.85910034)
@@ -1128,12 +1128,13 @@ volume_db = -24.151
 [node name="TvZoomPoint" type="Marker3D" parent="." unique_id=1925530676]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.677335, 2.7779467, -4.980457)
 
-[node name="DreamEntry" type="Node" parent="." unique_id=884015060 node_paths=PackedStringArray("camera", "zoom_target", "static_sound", "channel_switch_sound", "distorted_sounds")]
+[node name="DreamEntry" type="Node" parent="." unique_id=884015060 node_paths=PackedStringArray("camera", "zoom_target", "start_sound", "end_sound", "distorted_sounds")]
 script = ExtResource("68_tvjnv")
 camera = NodePath("../Camera3D")
 zoom_target = NodePath("../TvZoomPoint")
-static_sound = NodePath("TVBad")
-channel_switch_sound = NodePath("TVClose")
+flash_color = Color(1, 1, 1, 1)
+start_sound = NodePath("TVBad")
+end_sound = NodePath("TVClose")
 distorted_sounds = [NodePath("../Intro/TV")]
 
 [node name="TVBad" type="AudioStreamPlayer" parent="DreamEntry" unique_id=518917025]

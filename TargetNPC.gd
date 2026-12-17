@@ -15,7 +15,7 @@ signal target_neutralized(target_name: String)
 @export var is_conscious: bool = true
 ## Uyuttuktan sonra rüyaya geçmeden önce bekleme süresi (saniye).
 @export var transition_delay: float = 0.5
-## Bölüme özel rüyaya giriş efekti (Ep 1: TvDreamEntry). Boşsa düz siyah geçiş.
+## Rüyaya giriş efekti (DreamEntryTransition, ayarları bölüme göre). Boşsa düz siyah geçiş.
 @export var entry_transition: DreamEntryTransition
 
 
@@ -27,7 +27,7 @@ func _init() -> void:
 func interact(_player: PlayerInteraction) -> void:
 	if not is_conscious:
 		return
-	if not PlayerInventory.check_requirement(required_flag):
+	if not has_requirements():
 		show_message(locked_message if not locked_message.is_empty() else empty_message)
 		interacted.emit(object_id)
 		return

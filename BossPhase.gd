@@ -49,6 +49,9 @@ signal floor_ignited
 signal floor_extinguished
 ## Gözde yeni aşamaya geçti (2 veya 3; ses / görüntü için).
 signal stage_changed(stage: int)
+## Gözde bayılıp ekranın altına düşmeye başladı / düşüşü bitti (ses için / rüyadan çıkış için).
+signal collapse_started
+signal collapse_finished
 
 @export var player: DreamPlatformerPlayer
 @export var camera: Camera2D
@@ -116,6 +119,23 @@ signal stage_changed(stage: int)
 @export var slam_shake_duration: float = 0.25
 @export var fireball_shake_strength: float = 3.0
 @export var fireball_shake_duration: float = 0.2
+
+@export_group("Çöküş")
+## Stamina bitince düşecek node'lar. Boşsa gövde + iki pençe düşer (birbirinin çocuğu olanlar bir kez taşınır).
+@export var collapse_nodes: Array[Node2D] = []
+## Düşmeden önce titreme süresi (saniye).
+@export var collapse_tremble_time: float = 0.6
+## Titreme genişliği (piksel).
+@export var collapse_tremble_strength: float = 6.0
+## Düşüş mesafesi (piksel, aşağı). Ekranın altından tamamen çıkacak kadar büyük olmalı.
+@export var collapse_fall_distance: float = 1200.0
+## Düşüş süresi (saniye; giderek hızlanır).
+@export var collapse_fall_time: float = 1.2
+## Düşerken dönme (derece; 0 = düz düşer).
+@export var collapse_rotation_degrees: float = 8.0
+## Düşüş başında ekran sarsıntısı.
+@export var collapse_shake_strength: float = 8.0
+@export var collapse_shake_duration: float = 0.5
 
 @export_group("Gövde Animasyonları")
 ## boss_body AnimatedSprite2D ise oynatılacak animasyon adları. Boş veya bulunamayan ad atlanır.
@@ -196,10 +216,60 @@ func update_stamina(value: float, max_value: float) -> void:
 
 
 ## Gözde bayılınca (kazanma).
+## Gözde bayılır: titrer, sonra gövde ve pençeler ekranın altından düşüp kaybolur → collapse_finished.
 func play_collapse() -> void:
 	if burning_floor != null:
 		burning_floor.extinguish()
 	_play_body(anim_collapse)
+	collapse_started.emit()
+	var nodes: Array[Node2D] = _collapse_targets()
+	var tween: Tween = create_tween()
+	tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	if nodes.is_empty():
+		tween.tween_interval(maxf(collapse_tremble_time + collapse_fall_time, 0.01))
+	# Titreme: her adımda tüm node'lar aynı rastgele ofsete gider (adımlar sırayla, node'lar paralel).
+	var steps: int = maxi(int(collapse_tremble_time / 0.05), 0)
+	for i: int in steps + 1:
+		var offset: Vector2 = Vector2.ZERO
+		if i < steps:
+			offset = Vector2(_rng.randf_range(-1.0, 1.0), _rng.randf_range(-1.0, 1.0)) * collapse_tremble_strength
+		for n: int in nodes.size():
+			var step: Tween = tween.parallel() if n > 0 else tween.chain()
+			step.tween_property(nodes[n], "position", nodes[n].position + offset, 0.05)
+	tween.chain().tween_callback(_shake.bind(collapse_shake_strength, collapse_shake_duration))
+	# Düşüş: aşağı, giderek hızlanarak.
+	var fall_time: float = maxf(collapse_fall_time, 0.01)
+	for n: int in nodes.size():
+		var node: Node2D = nodes[n]
+		var first: Tween = tween.parallel() if n > 0 else tween.chain()
+		first.tween_property(node, "position:y", node.position.y + collapse_fall_distance, fall_time) \
+				.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		tween.parallel().tween_property(node, "rotation", node.rotation + deg_to_rad(collapse_rotation_degrees), fall_time)
+	tween.chain().tween_callback(collapse_finished.emit)
+
+
+func _collapse_targets() -> Array[Node2D]:
+	var candidates: Array[Node2D] = []
+	if not collapse_nodes.is_empty():
+		candidates = collapse_nodes.duplicate()
+	else:
+		var body_2d: Node2D = boss_body as Node2D
+		for node: Node2D in [body_2d, left_claw, right_claw]:
+			if node != null:
+				candidates.append(node)
+	# Başka bir adayın çocuğu olan node, ebeveyniyle zaten taşınır; iki kez kaydırılmasın.
+	var result: Array[Node2D] = []
+	for node: Node2D in candidates:
+		if node == null:
+			continue
+		var nested: bool = false
+		for other: Node2D in candidates:
+			if other != null and other != node and other.is_ancestor_of(node):
+				nested = true
+				break
+		if not nested:
+			result.append(node)
+	return result
 
 
 func _physics_process(delta: float) -> void:

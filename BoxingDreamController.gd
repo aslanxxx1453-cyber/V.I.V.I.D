@@ -8,7 +8,7 @@ extends Node2D
 ##   Darbe anında Dilara doğru yöne kaçmışsa ıska → Popsie counter_window süresince AÇIK kalır.
 ##   Açıkken counter_punch → hasar (en fazla max_jabs_per_window). Açık değilken jab → blok + Dilara sersemler.
 ##   Kaçmadıysa / yanlış yöne kaçtıysa → Dilara hasar alır.
-##   Dilara HP 0 → LevelManager.show_lose_screen(). Popsie HP 0 → LevelManager.complete_episode().
+##   Dilara HP 0 → LevelManager.show_lose_screen(). Popsie HP 0 → dream_exit (DreamExitTransition: siyah ekran + sesler + taksi videosu).
 ##
 ## Saldırı yönü, saldırının geldiği taraftır: sol kroşe soldan gelir → SAĞA kaç. Düz yumruk → iki yön de olur.
 ## Gerekli Input Map aksiyonları: dodge_left, dodge_right, counter_punch.
@@ -82,7 +82,7 @@ enum BossState { WAITING, IDLE, WINDUP, OPEN, RECOVER, KO }
 ## Bu rüyanın kaybetme ekranı görseli. Boşsa düz karartma.
 @export var lose_image: Texture2D
 ## Kazanınca oynayan bölüm sonu videosu (taksi; .ogv). Boşsa normal kararmayla odaya dönülür.
-@export var exit_cutscene: VideoStream
+@export var dream_exit: DreamExitTransition
 
 var player_hp: int
 var boss_hp: int
@@ -281,7 +281,7 @@ func _on_boss_defeated() -> void:
 
 
 func _on_win_delay_finished() -> void:
-	LevelManager.complete_episode(exit_cutscene)
+	DreamExitTransition.finish(dream_exit)
 
 
 ## Sol kroşe soldan gelir → sağa kaçılır; sağ kroşe → sola; düz → herhangi bir yön.

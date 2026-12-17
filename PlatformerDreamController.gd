@@ -7,7 +7,7 @@ extends Node2D
 ## - Şekerler: candy_required kadar toplanınca sayaç dolar.
 ## - Köpük: aşağıdan hızlanarak yükselir. İçinde breath_time'dan uzun kalınırsa ölüm (ekran kararır).
 ## - Halil'e (goal) ulaşınca: sayaç doluysa köpük ekranı kaplar → ani siyah ekran (kalp atışı + kırılan cam
-##   sesi, GDD §4.2) → complete_episode(); değilse ölüm.
+##   sesi, GDD §4.2) → dream_exit (DreamExitTransition); değilse ölüm.
 ## Ölümde: LevelManager.show_lose_screen() → rüya baştan.
 ##
 ## Beklenen node yapısı (bu script rüya sahnesinin kökünde):
@@ -75,8 +75,8 @@ signal wakeup_cut
 @export var lose_delay: float = 1.0
 ## Kazanınca köpüğün ekranı kaplama süresi (saniye).
 @export var engulf_duration: float = 1.0
-## Köpük ekranı kapladıktan sonra siyah ekranda bekleme (kalp atışı + cam sesi bu sırada çalar, saniye).
-@export var wakeup_black_hold: float = 1.5
+## Rüyadan çıkış (ani siyah ekran, kalp atışı + cam, cutscene). Boşsa düz geçiş.
+@export var dream_exit: DreamExitTransition
 ## Bu rüyanın kaybetme ekranı görseli. Boşsa düz karartma.
 @export var lose_image: Texture2D
 
@@ -184,15 +184,9 @@ func _on_lose_delay_finished() -> void:
 
 
 func _on_engulf_finished() -> void:
-	# Ani kesme: ekran bir anda kararır (yavaş kararma yok, GDD §4.2).
-	if drown_overlay != null:
-		drown_overlay.modulate.a = 1.0
+	# Ani kesme (yavaş kararma yok, GDD §4.2): dream_exit'in Flash Time'ı 0 olmalı.
 	wakeup_cut.emit()
-	get_tree().create_timer(maxf(wakeup_black_hold, 0.01)).timeout.connect(_on_wakeup_hold_finished)
-
-
-func _on_wakeup_hold_finished() -> void:
-	LevelManager.complete_episode()
+	DreamExitTransition.finish(dream_exit)
 
 
 ## Dilara köpüğün altındaysa nefes azalır, ekran kararır; nefes biterse ölüm.

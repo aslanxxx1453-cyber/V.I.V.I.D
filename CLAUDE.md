@@ -78,31 +78,32 @@
 |---|---|---|
 | W9–W10 | 9–22 Kas | Gerçek dünya mekanikleri (path, etkileşim, bayraklar) — ✅ bitti (26 Kas) |
 | W11 | 23–29 Kas | Rüya 1 (boks) — ✅ bitti (2 Ara) |
-| W12 | 30 Kas–6 Ara | Rüya 2 (platformer) — ✅ bitti (8 Ara); sırada Halil'in kulübü |
-| W13 | 7–13 Ara | Rüya 3 (boss) |
-| W14 | 14–20 Ara | Cutscene render + motor entegrasyonu |
-| W15 | 21–27 Ara | Ana menü, UI entegrasyonu, final build |
+| W12 | 30 Kas–6 Ara | Rüya 2 (platformer) — ✅ bitti (8 Ara) |
+| W13 | 7–13 Ara | Rüya 3 (boss) — ✅ kodu bitti (17 Ara) |
+| W14 | 14–20 Ara | Cutscene render + motor entegrasyonu — ✅ kod tarafı bitti (17 Ara): ortak giriş/çıkış geçişleri, hub uyanışı, kapı çıkışı; videolar Rüzgar'da |
+| W15 | 21–27 Ara | Ana menü, UI entegrasyonu, final build — ✅ menüler, kayıt, çeviri kodu bitti (17 Ara); görünüm Rüzgar'da |
 
 Milestone 0 hedefi: Ep 1 gerçek dünyası (path → etkileşim → bayrak kontrolü → rüyaya geçiş) uçtan uca çalışmalı. ✅ **Tamamlandı (26 Kas 2026).**
 
-## Durum (son güncelleme: 10 Ara 2026)
+## Durum (son güncelleme: 18 Ara 2026)
+> **(17 Ara) Kod donduruldu:** final GDD teslim edildi, yeni özellik kodu yazılmıyor. Kalan işler editörde (sahne kurulumu, ses/görsel bağlama, Gözde'nin ofisi mevcut script'lerle). Kod değişikliği sadece hata düzeltmesi için.
 **Bitenler (Milestone 0):**
 - Input Map: `move_left` (A, ←), `move_right` (D, →), `interact` (E). Autoload: `PlayerInventory` (üstte), `LevelManager`.
 - `PlayerInventory.gd`: 10 bayrak, `set_flag/get_flag/check_requirement`, eter + havlu → ıslak havlu otomatik birleşir. Debug build'de bayrak değişimlerini Output'a yazar.
 - `LevelManager.gd`: `load_dream_scene`, `play_transition` (kodla oluşturulan siyah fade), `show_lose_screen`, `restart_dream`, `return_to_reality`, `start_episode`.
 - `PlayerMovement25D.gd`: PathFollow3D üzerinde hareket + isteğe bağlı dönüş yolu (`return_path_follow`, sola giderken kullanılır). Dilara'nın odası ve Atahan'ın evinde bağlı.
-- `InteractableObject.gd`: "E" yazısıyla vurgu, bayrak verir/kontrol eder, `grant/locked/empty_message` (geçici Label3D mesaj). Her nesne bayrağını bir kez verir.
+- `InteractableObject.gd`: "E" yazısıyla vurgu, bayrak verir/kontrol eder, `grant/locked/empty_message` (geçici Label3D mesaj). Her nesne bayrağını bir kez verir. (17 Ara) `required_flags`: ek şartlar, hepsi true olmalı (ör. Gözde: `are_docs_copied` + `are_pills_swapped`); `consumes_required_flag` hepsini harcar. `TargetNPC`, `SceneDoor`, `InspectObject` da `has_requirements()` kullanır.
 - `PlayerInteraction.gd`: alandaki en yakın nesneyi seçer, `interact` ile etkileşir.
 - `TargetNPC.gd`: bayrak yoksa "Şu an yapamazsın.", varsa uyutur → `LevelManager.load_dream_scene()`.
-- Atahan'ın evi: Dolap → `has_towel`, EczaDolabı → `has_ether`, Atahan (koltuk) → `has_soaked_towel` ister → `MetroDream.tscn` (geçici placeholder).
-- Hub (Dilara'nın odası, 27 Kas): ana sahne. `HubController.gd` (kök node) bölüme göre kapı hedefi / çanta mesajı / kırmızı X'leri kurar. Masadaki V.I.V.I.D. → `has_vivid_device`; `SceneDoor.gd` kapısı bu bayrak olmadan açılmaz ("Bir şey unuttum."), açılınca `LevelManager.change_reality_scene()` ile Atahan'ın evine geçer. Pano `InspectObject.gd`: görseli ekranın ortasında panel olarak açar (kamera hareket etmez). Çanta ve V.I.V.I.D. şimdilik geçici kutu.
+- Atahan'ın evi (`Atahan_s HouseFinal.tscn`): Dolap → `has_towel`, EczaDolabı → `has_ether`, Atahan (koltuk) → `has_soaked_towel` ister → `MetroDream.tscn`.
+- Hub (Dilara'nın odası, 27 Kas): ana sahne. `HubController.gd` (kök node) bölüme göre kapı hedefi / çanta mesajı / kırmızı X'leri kurar. Masadaki V.I.V.I.D. → `has_vivid_device`; `SceneDoor.gd` kapısı bu bayrak olmadan açılmaz ("Bir şey unuttum."), açılınca `LevelManager.change_reality_scene()` ile Atahan'ın evine geçer. Pano `InspectObject.gd`: görseli ekranın ortasında panel olarak açar (kamera hareket etmez). Ana sahne artık `MainMenu.tscn`; oda `LevelManager.start_game()` ile açılır.
 
 **Bitenler (W11 — Rüya 1):**
 - Input Map: `dodge_left` (A, ←), `dodge_right` (D, →), `counter_punch` (Space, sol tık).
 - `LoseScreen.gd`: ortak kaybetme ekranı, LevelManager kodla oluşturur. `show_lose_screen()` oyunu duraklatır → "Tekrar Dene" → `restart_dream()`. LevelManager `res://LoseScreen.tscn`'yi yükler; lose sting o sahnedeki AudioStreamPlayer'da (`lose_sting`).
-- `LevelManager`: `change_dream_scene()` (rüya içinde sahne değiştirir, `current_dream_path`'i günceller; Ep 3 Faz 1 → Faz 2), `complete_episode()` (rüya kazanılınca → sonraki bölüm → Dilara'nın odası; cutscene TODO W14), `debug_register_dream()` (rüya sahnesi F6 ile açılınca), debug build'de rüyadayken F9 → lose screen.
+- `LevelManager`: `change_dream_scene()` (rüya içinde sahne değiştirir, `current_dream_path`'i günceller; Ep 3 Faz 1 → Faz 2), `complete_episode()` (rüya kazanılınca → sonraki bölüm → Dilara'nın odası; Ep 3 sonrası jenerik → ana menü), `debug_register_dream()` (rüya sahnesi F6 ile açılınca), debug build'de rüyadayken F9 → lose screen.
 - `BoxingDreamController.gd` (kurallar) + `BoxingDreamView.gd` (görüntü) + `BoxingDreamAudio.gd` (ses); ikisi de controller sinyallerini dinler. `MetroDream.tscn` sahnesi editörde kuruldu (placeholder ColorRect'ler). Rüzgar'ın sprite'ları `Popsie/Sprite` ve `Dilara/Sprite` AnimatedSprite2D'lerine; animasyon adları `BoxingDreamView.gd` başında.
-- `Halil's NightClub.tscn` ve `Gözde's Office.tscn` iskeletleri eklendi; hub kapısı Ep 2/3'te bunlara açılır.
+- Hub kapısı Ep 2'de `Halil_s NightClub.tscn`'ye, Ep 3'te ofis sahnesine açılır (`HubController` → `ep3_target_scene`, ofis kurulunca seçilecek).
 
 **Bitenler (W12 — Rüya 2):**
 - Input Map: `jump` (Space).
@@ -111,35 +112,39 @@ Milestone 0 hedefi: Ep 1 gerçek dünyası (path → etkileşim → bayrak kontr
 - Rüyalardan gelen "beklemeli" çağrılar `await` yerine Timer/Tween sinyaline bağlanır (sahne kapanınca yarım kalan coroutine hatası olmasın).
 - **(10 Ara) Rüzgar'ın 16×16 tileset'ine geçildi:** Dünya gerçek piksel (1 tile = 16 px), büyütmeyi `Player/Camera2D` zoom'u yapar (şu an 2.4); sprite Scale'leri 1. Basamaklar `Ground` TileMapLayer'ına boyanır, collision + tek yön TileSet'te. Fıçı yolu her `BarrelLane`'in doğrudan çocuğu olan Marker2D'lerden okunur (yüksekliğe göre sıralanır; `exit_point` hariç; atıcının `launch_point`'i atıcının içinde kalmalı). Eski StaticBody2D+"Landing" basamak yapısı hâlâ çalışır. Kol eklemek/silmek kod gerektirmez (`Lanes` altına BarrelLane). Köpük de TileMapLayer (Foam'un içinde, collision kapalı, saydamlık Modulate ile).
 - `Candy.gd` görünümü: `texture` → `random_textures` → Sprite2D sprite sheet'i (Hframes/Vframes, `sheet_frame` / `sheet_frame_count`). Sahnedeki şekerler `Candy.tscn` instance'ı.
-- (16 Ara) Sesler `PlatformerDreamAudio.gd`: köpük altında müzik/ambiyans kısılır, efektler çalmaz; kazanınca köpük ekranı kaplar → ani siyah ekran (`wakeup_cut`, `wakeup_black_hold`) + kalp atışı + kırılan cam → `complete_episode()`.
+- (16 Ara) Sesler `PlatformerDreamAudio.gd`: köpük altında müzik/ambiyans kısılır, efektler çalmaz; kazanınca köpük ekranı kaplar → `wakeup_cut` (kalp atışı + kırılan cam) → `dream_exit` (ani siyah ekran).
 - `DreamPlatformerPlayer.gd` zıplaması yükseklik + süreden hesaplanır (`jump_time_to_peak`, `jump_time_to_descent`, `max_fall_speed`); `variable_jump` kapalı (tasarım: sabit yükseklik).
 
 **Bitenler (Ep 1 geçişleri + lose screen, 9 Ara):**
-- `DreamEntryTransition.gd` (taban) → `TvDreamEntry.gd`: TV'ye zoom + statik + beyaz flaş ile rüyaya giriş; `TargetNPC.entry_transition` doluysa onu oynatır. `SceneIntro.gd`: sahne açılışında fade-in + giriş sesleri.
-- `LevelManager.complete_episode(cutscene)`: rüya kazanılınca video cutscene (`ui_cancel` ile geçilir) → hub. `BoxingDreamController.exit_cutscene` (taksi videosu .ogv, Rüzgar).
+- `DreamEntryTransition.gd`: TÜM bölümler için ortak rüyaya giriş (17 Ara, `TvDreamEntry.gd` buna birleşti). Adımlar Inspector'dan: kamera zoom (`zoom_target`), `start_sound`, bozulan sesler (`distorted_sounds`), ışık yanıp sönmesi (`flicker_overlay`), `end_sound`, `flash_color`, `black_hold` (ekran kapalıyken bekleme, ör. Ep 3 metalik yankı). Ep 1: TV zoom + statik + kanal sesi + beyaz. `TargetNPC.entry_transition` doluysa onu oynatır. `SceneIntro.gd`: sahne açılışında fade-in + giriş sesleri.
+- (17 Ara) `DreamExitTransition.gd`: TÜM rüyalar için ortak çıkış. Controller'ların `dream_exit` alanı (boks, platformer, boss); kazanınca `DreamExitTransition.finish(dream_exit)`: ekran `flash_color`'a döner (`flash_time`, 0 = ani kesme) → `sounds` çalar, `hold_time` bekler → `cutscene` videosu (varsa, `ui_cancel` ile geçilir) → sonraki bölüm, hub. `dream_exit` boşsa düz geçiş. `BoxingDreamController.exit_cutscene` ve `PlatformerDreamController.wakeup_black_hold` kaldırıldı.
 - Her rüya controller'ı `lose_image` export'u ile kendi lose screen görselini `LevelManager.lose_image`'e verir; sahne değişince sıfırlanır.
 
-**Devam eden (W13 — Rüya 3, 14 Ara):**
-- Faz 1 script'leri yazıldı: `BossDreamController.gd` (Faz 1→2 geçişi: sarsıntı → `TransitionCamera` göze zoom → kararma → Faz 2 sahnesi), `MailPhase.gd` (dağıtıcı, konveyör, zorluk artışı, sinir barı), `DepartmentMachine.gd`, `DepartmentButton.gd` (basılı tut + ısınma: `overheat_time`, `cooldown_time`), `Letter.gd` (kalıp sahne `Letter.tscn`), `ShakeCamera2D.gd`, `BossDreamAudio.gd`. `DreamPlatformerPlayer.can_jump` (Faz 1'de kapalı). Sahne (`GozdeDream.tscn`) Aslan'da.
-- (15 Ara) Faz 2 script'leri yazıldı: `BossPhase.gd` (saldırı seçimi, uyarılar, isabet kontrolü, adillik kuralları: masa yanarken aşağı vurma yok, ateş topu sadece iki platform sağlamken), `BossClaw.gd`, `BreakablePlatform.gd`, `BurningFloor.gd`, `BossFireball.gd`. Stamina ve kazanma/kaybetme `BossDreamController`'da.
+**Bitenler (W13 — Rüya 3):**
+- Faz 1 script'leri yazıldı: `BossDreamController.gd` (Faz 1→2 geçişi: sarsıntı → `TransitionCamera` göze zoom → kararma → Faz 2 sahnesi), `MailPhase.gd` (dağıtıcı, konveyör, zorluk artışı, sinir barı), `DepartmentMachine.gd`, `DepartmentButton.gd` (basılı tut + ısınma: `overheat_time`, `cooldown_time`), `Letter.gd` (kalıp sahne `Letter.tscn`), `ShakeCamera2D.gd`, `BossDreamAudio.gd`. `DreamPlatformerPlayer.can_jump` (Faz 1'de kapalı).
+- (15 Ara) Faz 2 script'leri yazıldı: `BossPhase.gd` (saldırı seçimi, uyarılar, isabet kontrolü, adillik kuralları yukarıda "Rüya 3 Faz 2 kuralları"nda, 3 aşama, `slam_at_player_chance`), `BossClaw.gd`, `BreakablePlatform.gd`, `BurningFloor.gd`, `BossFireball.gd`. Stamina ve kazanma/kaybetme `BossDreamController`'da. (17 Ara) Kazanınca (GDD'deki altın paralar yok): Gözde titrer, gövde + pençeler ekranın altına düşer (`BossPhase` "Çöküş" grubu) → `collapse_delay` → imzalı belge salınarak `document_landing`'e iner → değdiği an `dream_exit` (beyaz patlama → final cutscene).
 - (15 Ara) **Fazlar ayrı sahne:** Faz 1 `GozdeDream.tscn`, Faz 2 ayrı sahne (ör. `GozdeBossDream.tscn`); ikisinin kökünde de `BossDreamController` (Faz 1'de `phase_one` + `phase_two_scene`, Faz 2'de `phase_two` bağlı). Geçiş `LevelManager.change_dream_scene()` ile; `current_dream_path` Faz 2 olduğu için ölünce Faz 2 baştan açılır. `dream_checkpoint` kaldırıldı. Faz 2 sahnesi F6 ile doğrudan test edilir.
 
 **Bilinen / ertelenenler:**
 - Yol noktaları ve etkileşim alanlarının konum/boyutları Rüzgar ile düzeltilecek — bunlara takılma, sadece çalışıp çalışmadığını kontrol et.
-- Bölüme özel geçiş efektleri ve bölüm sonu cutscene'leri yok (W14). Lose screen görünümü geçici (UI ekibi W15).
+- Geçiş sistemleri hazır; bölüm sonu videoları (.ogv) gelince `DreamExit` node'larının **Cutscene** alanına konacak. Lose screen ve pause menüsü görünümü geçici (UI ekibi `LoseScreen.tscn` / `PauseMenu.tscn`).
 - Sahneler (oda, rüya) kodla değil editörde kurulur; script'ler sadece sahnedeki node'ları `@export` ile kullanır. Script açıklamalarında "beklenen node yapısı" yazılır, "X.tscn" varsayılmaz; bir yapıyı sahne dosyası yapmak sadece Aslan'a öneri olarak sunulur (istisna: oyun sırasında kopyalanan kalıplar, ör. `Barrel.tscn`).
 - Projede **physics interpolation açık**: koddan konumu birden değiştirilen node'larda `reset_physics_interpolation()` çağır, hareket ettiren tween'leri `TWEEN_PROCESS_PHYSICS` yap; yoksa node kayarak/ışınlanarak çizilir.
 - Ses dosyaları `Assets/Sounds/` altında (Ömer). **Ses ve animasyon seçimi koda yazılmaz:** script her olay için `@export` AudioStreamPlayer / animasyon adı alanı açar, hangi sesin/animasyonun gideceğini Aslan/Ömer editörde seçer (örnek: `BoxingDreamAudio.gd`, `BoxingDreamView.gd`). Bus'lar: Master, Music, SFX. Pixel art sprite'ları aynı Scale'de (boks: 3.6, viewport 1152×648; Rüya 2: Scale 1 + kamera zoom). Görseller rüyaya göre `Assets/Sprites/MetroDreamAssets/`, `Assets/Sprites/PlatformDreamAssets/`.
-- **Pencere modu Fullscreen + FPS tavanı (13 Ara):** Kenarlıksız Fullscreen'de çift ekran kartlı laptoplarda yüksek FPS'te (240) kareler düzensiz gelip görüntü titriyor. Exclusive Fullscreen titremeyi çözüyor ama açılışta donduruyor. Çözüm: `LevelManager.frame_rate_limit` (120) açılışta FPS'i ekranın yenileme hızının tam bölenine çeker (240→120, 144→72, 60→60). Project Settings'teki Max FPS bunun yerine geçmez, 0 kalsın. 3D pixel art sprite'ları `PixelArtSprites3D` + `PixelArt3D.gdshader` (sahne başına bir node; texture'larda Mipmaps açık), gerçek dünya kamerası `Camera.gd` (interpolasyonlu takip).
+- **Pencere modu Fullscreen + FPS tavanı (13 Ara):** Kenarlıksız Fullscreen'de çift ekran kartlı laptoplarda yüksek FPS'te (240) kareler düzensiz gelip görüntü titriyor. Exclusive Fullscreen titremeyi çözüyor ama açılışta donduruyor. Çözüm: `LevelManager.frame_rate_limit` (120) açılışta FPS'i ekranın yenileme hızının tam bölenine çeker (240→120, 144→72, 60→60). Project Settings'teki Max FPS bunun yerine geçmez, 0 kalsın. (17 Ara) Karar: FPS tavanı sabit kalır, Settings'e taşınmaz. 3D pixel art sprite'ları `PixelArtSprites3D` + `PixelArt3D.gdshader` (sahne başına bir node; texture'larda Mipmaps açık), gerçek dünya kamerası `Camera.gd` (interpolasyonlu takip).
 - Etkileşim mesajları ekranın altında altyazı: `LevelManager.show_message()` → `SubtitleBox.gd` (UI ekibi `SubtitleBox.tscn` yapabilir). "E" yazısı nesnenin üstünde Label3D. Birleşen eşyalar için `InteractableObject.combined_message`.
-- Metinler `tr()` ile sarılı, çeviri dosyası henüz yok.
+- (17 Ara) **Çeviri:** `Translations.csv` (keys, en, tr; anahtar = metnin kendisi, sahne/koddaki hali). Godot bunu `Translations.en/tr.translation` olarak içe aktarır; Project Settings → Localization'a eklenir. Dil `GameSave.language` (varsayılan tr). Yeni bir metin (mesaj, buton yazısı) eklenince CSV'ye satır eklenmeli; Control'lerin yazısına `tr()` değil düz anahtar verilir (dil değişince kendileri çevrilir), altyazılar `SubtitleBox`'ta çevrilir.
+- (17 Ara) **Hub uyanışı + kapı çıkışı:** `HubWakeUp.gd` (odada; bölüme göre alarm, siyah ekran beklemesi `black_hold`, açılma süresi `open_time`, açılış anı sesi `open_sound`; Ep 1 yavaş, Ep 2 alarm → kırılma → ani, Ep 3 anında). `SceneDoor`: `departure_sounds` (sırayla çalar), `departure_fade_time`, `departure_hold`. `LevelManager.request_fade_in(duration, black_hold)` + `fade_in_started` sinyali.
+- (17 Ara) **Menüler + kayıt:** `GameSave.gd` (static, autoload değil; `user://save.cfg`): kalınan bölüm, açık bölümler, oyun bitti mi, ses, dil. `MainMenu.gd` (ana menü, editörde kurulan `MainMenu.tscn`; Start/Resume, Chapters, Credits, Settings ses+dil, Help, Exit; oyun bitince `throne_background`). `PauseMenu.gd` (Esc; LevelManager kurar, `PauseMenu.tscn` varsa onu kullanır; Restart: rüyada rüya baştan, gerçek dünyada sahne baştan + bayraklar sıfır). `Credits.gd` (`Credits.tscn`, kayan jenerik). Ep 3 bitince: final cutscene → jenerik → ana menü. `LevelManager`: `start_game()`, `go_to_main_menu()`, `show_credits()`, `MENU_SCENE_GROUP` (bu sahnelerde pause yok).
 - (17 Ara) **Halil'in kulübü** (`Halil_s NightClub.tscn`, Rüzgar'ın sahnesi, yollar düzeltildi): Dilara VIP girişinin başında başlar. Güvenlik VIP'ye sokmaz → bardan (Halil'in yanından) içki `has_drink` → müşteriye dök (`consumes_required_flag`, müşteri "Güvenlik yok mu?!" diye bağırır) `is_guard_distracted` → `FlagSwitch.gd` güvenliği gizler, yolu kesen duvarı ve konuşma alanını kapatır → VIP'den sakinleştirici `has_vip_sedative` → Halil (`TargetNPC`) → `PlatformerDream.tscn`. Kulüp kıyafeti: Dilara'nın SpriteFrames'inde `idle`/`walk` kulüp görselleriyle. `ShadowAnimation.gd` gölgelerin seçili animasyonunu döngüyle oynatır, `Drinks.gd` masa içeceklerini rastgele seçer.
-- Eski `CharacterMovement.gd` / `CharacterPathMovement.gd` artık hiçbir sahnede kullanılmıyor (silinmedi).
+- Eski `CharacterMovement.gd` / `CharacterPathMovement.gd` sadece eski `Gözde's Office.tscn` iskeletinde kullanılıyor (silinmedi; ofis `PlayerMovement25D` ile kurulmalı).
+- (18 Ara) Gerçek dünya yürüme sesi: `PlayerMovement25D.walk_sound` (yürürken çalar, durunca susar).
 
-**Sıradaki adım:**
-1. Halil'in kulübü (gerçek dünya bulmacası: `has_drink` → `is_guard_distracted` → `has_vip_sedative`), Halil `TargetNPC` → `PlatformerDream.tscn`.
-2. W13 — Rüya 3 (boss): Faz 1 mektup konveyörü + departman butonları + sinir barı, Faz 2 boss platformer (ayrı sahne, ölünce Faz 2 sahnesi baştan).
-(14 Ara) Gerçek dünya kısımları (Halil'in kulübü, Gözde'nin ofisi) sona bırakıldı; önce Rüya 3.
+**Sıradaki adım (editör işleri, kod yok):**
+1. Gözde'nin ofisi: mevcut script'lerle (`InteractableObject` + `required_flags`, `TargetNPC`, `DreamEntryTransition` siyah + metalik yankı, `SceneIntro` asansör zili + ofis uğultusu). Ep 3 bayrakları: `has_meeting_docs` → `are_pills_swapped` → `are_docs_copied` → Gözde. Yeni mesajlar `Translations.csv`'ye eklenir.
+2. Hub: `HubController.ep3_target_scene` = ofis sahnesi, `WakeUp` sesleri, kapı `departure_sounds`.
+3. Her rüyada `DreamExit` ayarları + cutscene videoları; Ep 2 kulübünde `DreamEntry` (ışık yanıp sönmesi).
+4. Project Settings → Localization → Translations: `Translations.en/tr.translation`.
 
 ## Kod Kuralları
 - **Dosya/klasör adları:** Mevcut dosya ve klasörlerin adlarına dokunma (`Atahan_s House.tscn`, `Character PNG_s/` vb. olduğu gibi kalır). Yeni oluşturulan dosya/klasörler mevcut projedeki gibi `PascalCase` olur ama boşluk, alt çizgi ve özel karakter içermez (`PlayerInventory.gd`, `LevelManager.gd`, `MetroDream.tscn`).

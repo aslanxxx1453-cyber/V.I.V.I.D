@@ -20,6 +20,8 @@
 [ext_resource type="Texture2D" uid="uid://cq44kbqa04qkh" path="res://Assets/Sprites/PlatformDreamAssets/Chibi_Dilara_Jump.png" id="17_xgtsb"]
 [ext_resource type="Texture2D" uid="uid://cecgddfiolq83" path="res://Assets/Sprites/PlatformDreamAssets/Chibi_Dilara_İdle.png" id="18_qcs05"]
 [ext_resource type="Texture2D" uid="uid://d0035y70r0w0m" path="res://Assets/Sprites/PlatformDreamAssets/Chibi_Dilara_Walking.png" id="19_rfvmr"]
+[ext_resource type="Script" uid="uid://bq651lwsaffcj" path="res://DreamExitTransition.gd" id="21_gbeww"]
+[ext_resource type="Texture2D" uid="uid://tjxguq4iei4i" path="res://Assets/Object PNG_s/Atahan_s House/Playstation 5.png" id="22_d47y2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v7q4e"]
 texture = ExtResource("4_4ugrr")
@@ -171,10 +173,13 @@ animations = [{
 "speed": 6.0
 }]
 
-[node name="GozdeBossDream" type="Node2D" unique_id=143788075 node_paths=PackedStringArray("phase_two")]
+[node name="GozdeBossDream" type="Node2D" unique_id=143788075 node_paths=PackedStringArray("phase_two", "document", "document_landing", "dream_exit")]
 script = ExtResource("1_poahc")
 phase_two = NodePath("PhaseTwo")
-max_boss_stamina = 200.0
+max_boss_stamina = 1.0
+document = NodePath("Document")
+document_landing = NodePath("DocumentLanding")
+dream_exit = NodePath("DreamExit")
 
 [node name="PhaseTwo" type="Node2D" parent="." unique_id=1130535233 node_paths=PackedStringArray("player", "camera", "left_claw", "right_claw", "platforms_root", "fireball", "burning_floor", "mouth_point", "exclamation", "arena_left", "arena_right", "sweep_lanes", "boss_body", "stamina_bar", "hud")]
 script = ExtResource("2_mull1")
@@ -361,7 +366,7 @@ scale = Vector2(0.16396616, 0.16280936)
 texture = ExtResource("14_f83tk")
 
 [node name="Player" type="CharacterBody2D" parent="PhaseTwo" unique_id=432353439 node_paths=PackedStringArray("sprite")]
-position = Vector2(-1, 269.00003)
+position = Vector2(-31, -82)
 scale = Vector2(3.6, 3.6)
 script = ExtResource("15_1c38s")
 move_speed = 500.0
@@ -394,3 +399,16 @@ show_percentage = false
 script = ExtResource("5_21mqq")
 controller = NodePath("..")
 boss_phase = NodePath("../PhaseTwo")
+
+[node name="DreamExit" type="Node" parent="." unique_id=1744096066]
+script = ExtResource("21_gbeww")
+flash_color = Color(1, 1, 1, 1)
+flash_time = 0.6
+hold_time = 0.5
+
+[node name="Document" type="Sprite2D" parent="." unique_id=1220517171]
+position = Vector2(0, -395)
+texture = ExtResource("22_d47y2")
+
+[node name="DocumentLanding" type="Marker2D" parent="." unique_id=768096239]
+position = Vector2(0, 263)

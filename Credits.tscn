@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://dsnphiqc4dktd"]
+
+[ext_resource type="Script" uid="uid://3seq6forbjpw" path="res://Credits.gd" id="1_ynf4x"]
+
+[node name="Credits" type="Control" unique_id=1504093457 node_paths=PackedStringArray("content")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ynf4x")
+content = NodePath("Content")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=835101817]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Content" type="VBoxContainer" parent="." unique_id=735270612]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -309.0
+offset_right = 309.0
+offset_bottom = 198.0
+grow_horizontal = 2
+scale = Vector2(1.0026541, 0.992174)
+localize_numeral_system = false
+layout_direction = 1
+theme_override_constants/separation = 24
+
+[node name="Art" type="Label" parent="Content" unique_id=144032837]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Art Designer: Rüzgar Balcı"
+horizontal_alignment = 1
+
+[node name="Software" type="Label" parent="Content" unique_id=175356188]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Software Designer: Aslan Gül"
+horizontal_alignment = 1
+
+[node name="Game" type="Label" parent="Content" unique_id=1584510290]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Game Designer: Ömer Osman Bağcı"
+horizontal_alignment = 1

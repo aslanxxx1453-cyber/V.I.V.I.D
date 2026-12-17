@@ -67,6 +67,7 @@
 [ext_resource type="Script" uid="uid://co5bikopyv0re" path="res://FlagSwitch.gd" id="64_3ab8t"]
 [ext_resource type="Script" uid="uid://ccebt1on4gp7c" path="res://TargetNPC.gd" id="64_bewav"]
 [ext_resource type="Texture2D" uid="uid://b0vx3s8svmdt1" path="res://Assets/Object PNG_s/Halil_s Nightclub/Uyutma Tozu.png" id="65_4hauy"]
+[ext_resource type="Script" uid="uid://bb2dkmq18smyu" path="res://DreamEntryTransition.gd" id="68_x2n1o"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_keqyc"]
 height = 4.0
@@ -2024,7 +2025,7 @@ transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -18.145372, 2.430727, -0.8275
 alpha_cut = 1
 texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_skb7t")
-frame_progress = 0.118086405
+frame_progress = 0.45433334
 script = ExtResource("31_2h7bj")
 
 [node name="Lights" type="Sprite3D" parent="Ana Mekan" unique_id=1961434175]
@@ -3377,18 +3378,12 @@ hframes = 6
 script = ExtResource("56_w4r64")
 empty_chance = null
 
-[node name="Halil" type="Sprite3D" parent="." unique_id=2070692696]
-transform = Transform3D(-4, 0, -3.496911e-07, 0, 4, 0, 3.496911e-07, 0, -4, -14.936436, 2.2518268, 0.7568865)
-alpha_cut = 1
-texture_filter = 0
-texture = ExtResource("58_v353o")
-
 [node name="Path3D" type="Path3D" parent="." unique_id=957419496]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.720358, 0, 0)
 curve = SubResource("Curve3D_qabd1")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="Path3D" unique_id=497379457]
-transform = Transform3D(-0.19404623, 0, -0.98098, 0, 1, 0, 0.98098, 0, -0.19404623, -0.27443027, 0, 0.32340813)
+transform = Transform3D(-0.19404617, 0, -0.9809797, 0, 1, 0, 0.9809797, 0, -0.19404617, -0.27443027, 0, 0.32340813)
 
 [node name="PixelArtSprites" type="Node" parent="." unique_id=1215444302]
 script = ExtResource("60_w4nmx")
@@ -3403,7 +3398,7 @@ transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 18.221992, 2.425889, 1.293774
 alpha_cut = 1
 texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_gxqjq")
-frame_progress = 0.51930076
+frame_progress = 0.18305406
 script = ExtResource("31_2h7bj")
 
 [node name="Blocker" type="StaticBody3D" parent="InteractableObjects/Guard" unique_id=192315642]
@@ -3417,7 +3412,7 @@ shape = SubResource("BoxShape3D_5bnra")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.135965, 0.87013364, 1.7771559)
 script = ExtResource("63_orpo8")
 empty_message = "Guard: This is VIP, you can't go inside!!"
-highlight_sprites = [NodePath("")]
+highlight_sprites = [null]
 highlight_color = Color(2.7617056, 2.5902116, 8.638445e-06, 1)
 prompt_text = "Talk"
 prompt_offset = Vector3(-0.885, 2, 0)
@@ -3471,15 +3466,22 @@ texture = ExtResource("65_4hauy")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1168213, 0.7060547, -1.0481567)
 shape = SubResource("BoxShape3D_d3ryr")
 
-[node name="Halil" type="Area3D" parent="InteractableObjects" unique_id=1857851864]
+[node name="Halil" type="Area3D" parent="InteractableObjects" unique_id=1857851864 node_paths=PackedStringArray("entry_transition")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.569452, 1.6253748, 2.5204685)
 script = ExtResource("64_bewav")
 target_name = "Halil"
 dream_scene_path = "uid://dh8xx6w4jqgof"
+entry_transition = NodePath("../../DreamEntry")
 required_flag = "has_vip_sedative"
 grant_message = "(You poured the sedative into his drink.)"
 locked_message = "(Not now.)"
 empty_message = ""
+
+[node name="Halil" type="Sprite3D" parent="InteractableObjects/Halil" unique_id=2070692696]
+transform = Transform3D(-4, 0, -3.496911e-07, 0, 4, 0, 3.496911e-07, 0, -4, -0.3669834, 0.62645197, -1.763582)
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("58_v353o")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="InteractableObjects/Halil" unique_id=1223868740]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.081433296, 0, -1.83286)
@@ -3497,3 +3499,19 @@ script = ExtResource("64_3ab8t")
 flag = &"has_vip_sedative"
 hide_nodes = [NodePath("../InteractableObjects/BarDrink"), NodePath("../InteractableObjects/Patron"), NodePath("../InteractableObjects/Sedative")]
 disable_shapes = [NodePath("../InteractableObjects/BarDrink/CollisionShape3D"), NodePath("../InteractableObjects/Patron/CollisionShape3D")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1307862274]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=95704616]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.6075422, 0.00029215365, 0.613691, 1)
+
+[node name="DreamEntry" type="Node" parent="." unique_id=592964422 node_paths=PackedStringArray("flicker_overlay")]
+script = ExtResource("68_x2n1o")
+effect_duration = 1.5
+flash_color = Color(1, 1, 1, 1)
+flicker_overlay = NodePath("../CanvasLayer/ColorRect")

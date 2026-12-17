@@ -23,6 +23,9 @@ extends Node2D
 ## Beklenen node yapısı — Faz 2 sahnesi:
 ##   GozdeBossDream (Node2D, bu script)
 ##     ├─ PhaseTwo (BossPhase)            ← phase_two (içinde kendi Player + sabit kamerası)
+##     ├─ Document (Sprite2D vb.)         ← document: ekranın üstünde, süzülen imzalı belge
+##     ├─ DocumentLanding (Marker2D)      ← document_landing: belgenin masaya değeceği nokta
+##     ├─ DreamExit (DreamExitTransition) ← dream_exit: beyaz ışık patlaması → final cutscene
 ##     ├─ HUD (CanvasLayer)
 ##     │    └─ StaminaBar (ProgressBar)   (BossPhase'e bağlı)
 ##     └─ Audio (Node, BossDreamAudio)
@@ -35,6 +38,9 @@ signal phase_transition_started
 signal boss_stamina_changed(value: float, max_value: float)
 signal player_died
 signal dream_won
+## Gözde düştükten sonra imzalı belge inmeye başladı / masaya değdi (ses için).
+signal document_released
+signal document_landed
 
 ## Faz 1 sahnesinde bağlanır.
 @export var phase_one: MailPhase
@@ -64,15 +70,33 @@ signal dream_won
 
 @export_group("Faz 2 (Faz 2 sahnesi)")
 @export var max_boss_stamina: float = 100.0
-## Gözde bayıldıktan sonra rüyanın bitmesine kadar bekleme (saniye).
-@export var collapse_delay: float = 2.5
+## Gözde düşüp ekrandan çıktıktan sonra belgenin görünmesine (belge yoksa çıkışa) kadar bekleme (saniye).
+@export var collapse_delay: float = 0.5
+
+@export_group("İmzalı Belge (Faz 2 sahnesi)")
+## Gözde düştükten sonra yukarıdan süzülerek inen imzalı belge (gizli başlar; başlangıç = editördeki konumu,
+## ekranın üstü). Boşsa belge inmeden çıkılır.
+@export var document: Node2D
+## Belgenin değeceği nokta (Marker2D, masanın üstü). Değdiği an dream_exit başlar.
+@export var document_landing: Node2D
+## Belgenin inme süresi (saniye).
+@export var document_fall_time: float = 2.5
+## İnerken sağa sola salınma genişliği (piksel, 0 = düz iner).
+@export var document_sway: float = 24.0
+## İnme boyunca kaç kez sağa sola salınır.
+@export var document_sway_count: float = 2.0
+## Belge değdikten sonra çıkışa kadar bekleme (saniye, 0 = tam o an).
+@export var document_land_delay: float = 0.0
 ## Ölünce lose screen'e kadar bekleme (saniye).
 @export var lose_delay: float = 1.0
 ## Bu rüyanın kaybetme ekranı görseli. Boşsa düz karartma.
 @export var lose_image: Texture2D
+## Gözde bayılınca rüyadan çıkış (beyaz ışık patlaması → final cutscene). Boşsa düz geçiş.
+@export var dream_exit: DreamExitTransition
 
 ## 1 = mektup fazı, 2 = boss platformer.
 var current_phase: int = 1
+var _document_start: Vector2 = Vector2.ZERO
 var boss_stamina: float = 0.0
 var is_over: bool = false
 var _is_transitioning: bool = false
@@ -82,6 +106,9 @@ func _ready() -> void:
 	LevelManager.debug_register_dream(scene_file_path)
 	LevelManager.lose_image = lose_image
 	boss_stamina = max_boss_stamina
+	if document != null:
+		_document_start = document.global_position
+		document.visible = false
 	if fade_overlay != null:
 		fade_overlay.modulate.a = 0.0
 	if transition_camera != null:
@@ -217,13 +244,49 @@ func _win() -> void:
 	dream_won.emit()
 	if OS.is_debug_build():
 		print("[Gözde Rüyası] Gözde bayıldı → kazanıldı")
-	# TODO (W14): Gözde çöker, gözlerinden ve ağzından altın akar, imzalı belge iner,
-	# altına değince beyaz ışık patlaması → final cutscene (GDD §4.2).
-	get_tree().create_timer(maxf(collapse_delay, 0.01)).timeout.connect(_on_collapse_finished)
+	# Gözde titreyip ekranın altına düşer (BossPhase.play_collapse) → collapse_delay → dream_exit
+	# (beyaz ışık patlaması → final cutscene).
+	phase_two.collapse_finished.connect(_on_collapse_fallen, CONNECT_ONE_SHOT)
+
+
+func _on_collapse_fallen() -> void:
+	get_tree().create_timer(maxf(collapse_delay, 0.01)).timeout.connect(_release_document)
+
+
+## İmzalı belge yukarıdan salınarak iner; masaya değdiği an rüyadan çıkılır (GDD §4.2).
+func _release_document() -> void:
+	if document == null or document_landing == null:
+		_on_collapse_finished()
+		return
+	document.global_position = _document_start
+	document.reset_physics_interpolation()
+	document.visible = true
+	document_released.emit()
+	var tween: Tween = create_tween()
+	tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	tween.tween_method(_set_document_fall, 0.0, 1.0, maxf(document_fall_time, 0.01)) \
+			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tween.tween_callback(_on_document_landed)
+
+
+## Düz bir inişin üstüne giderek sönen sağa-sola salınma (kâğıt süzülmesi).
+func _set_document_fall(progress: float) -> void:
+	var point: Vector2 = _document_start.lerp(document_landing.global_position, progress)
+	var sway: float = sin(progress * TAU * document_sway_count) * document_sway * (1.0 - progress)
+	document.global_position = point + Vector2(sway, 0.0)
+	document.rotation = deg_to_rad(sway * 0.3)
+
+
+func _on_document_landed() -> void:
+	document_landed.emit()
+	if document_land_delay > 0.0:
+		get_tree().create_timer(document_land_delay).timeout.connect(_on_collapse_finished)
+	else:
+		_on_collapse_finished()
 
 
 func _on_collapse_finished() -> void:
-	LevelManager.complete_episode()
+	DreamExitTransition.finish(dream_exit)
 
 
 func _on_lose_delay_finished() -> void:

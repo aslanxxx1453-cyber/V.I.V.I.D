@@ -130,13 +130,13 @@ func _build_ui() -> void:
 	center.add_child(box)
 
 	_title = Label.new()
-	_title.text = tr("Rüya dağıldı...")
+	_title.text = "Rüya dağıldı..."
 	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_title.add_theme_font_size_override("font_size", 64)
 	box.add_child(_title)
 
 	_retry_button = Button.new()
-	_retry_button.text = tr("Tekrar Dene")
+	_retry_button.text = "Tekrar Dene"
 	_retry_button.add_theme_font_size_override("font_size", 32)
 	_retry_button.custom_minimum_size = Vector2(280.0, 64.0)
 	_retry_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER

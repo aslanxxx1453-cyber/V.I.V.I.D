@@ -155,10 +155,9 @@ animations = [{
 "speed": 6.0
 }]
 
-[node name="GozdeDream" type="Node2D" unique_id=708267139 node_paths=PackedStringArray("phase_one", "phase_two", "eye_point", "transition_camera", "fade_overlay")]
+[node name="GozdeDream" type="Node2D" unique_id=708267139 node_paths=PackedStringArray("phase_one", "eye_point", "transition_camera", "fade_overlay")]
 script = ExtResource("1_8m1a7")
 phase_one = NodePath("PhaseOne")
-phase_two = NodePath("")
 phase_two_scene = "uid://caqv0n2go76xn"
 eye_point = NodePath("EyePoint")
 transition_camera = NodePath("TransitionCamera")

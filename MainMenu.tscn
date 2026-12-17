@@ -1,0 +1,189 @@
+[gd_scene format=3 uid="uid://bhcrsivolf2a3"]
+
+[ext_resource type="Script" uid="uid://b76src2bx64xi" path="res://MainMenu.gd" id="1_i26rj"]
+[ext_resource type="Texture2D" uid="uid://847jgi2xjcv5" path="res://Assets/Object PNG_s/Halil_s Nightclub/Vip Table Top.png" id="2_eiy7p"]
+
+[node name="MainMenu" type="Control" unique_id=1642735259 node_paths=PackedStringArray("normal_background", "throne_background", "main_panel", "start_button", "chapters_button", "credits_button", "settings_button", "help_button", "exit_button", "chapters_panel", "chapter_buttons", "settings_panel", "sound_toggle", "turkish_button", "english_button", "help_panel", "back_buttons")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_i26rj")
+normal_background = NodePath("NormalBackground")
+throne_background = NodePath("ThroneBackground")
+main_panel = NodePath("Buttons")
+start_button = NodePath("Buttons/Start")
+chapters_button = NodePath("Buttons/Chapters")
+credits_button = NodePath("Buttons/Credits")
+settings_button = NodePath("Buttons/Settings")
+help_button = NodePath("Buttons/Help")
+exit_button = NodePath("Buttons/Exit")
+chapters_panel = NodePath("ChaptersPanel")
+chapter_buttons = [NodePath("ChaptersPanel/Chapter1"), NodePath("ChaptersPanel/Chapter2"), NodePath("ChaptersPanel/Chapter3")]
+settings_panel = NodePath("SettingsPanel")
+sound_toggle = NodePath("SettingsPanel/Sound")
+turkish_button = NodePath("SettingsPanel/Türkçe")
+english_button = NodePath("SettingsPanel/English")
+help_panel = NodePath("HelpPanel")
+back_buttons = [NodePath("ChaptersPanel/Back"), NodePath("SettingsPanel/Back"), NodePath("HelpPanel/Back")]
+
+[node name="NormalBackground" type="TextureRect" parent="." unique_id=2141425026]
+modulate = Color(1, 1, 1, 0.72156864)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_eiy7p")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ThroneBackground" type="TextureRect" parent="." unique_id=1673797150]
+visible = false
+modulate = Color(1, 1, 1, 0.72156864)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_eiy7p")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Buttons" type="VBoxContainer" parent="." unique_id=1423327855]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -34.0
+offset_right = 20.0
+offset_bottom = 34.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="Start" type="Button" parent="Buttons" unique_id=1168213978]
+layout_mode = 2
+
+[node name="Chapters" type="Button" parent="Buttons" unique_id=132145960]
+layout_mode = 2
+text = "Chapters"
+
+[node name="Credits" type="Button" parent="Buttons" unique_id=1755887204]
+layout_mode = 2
+text = "Credits"
+
+[node name="Settings" type="Button" parent="Buttons" unique_id=1730505233]
+layout_mode = 2
+text = "Settings"
+
+[node name="Help" type="Button" parent="Buttons" unique_id=608464633]
+layout_mode = 2
+text = "Help"
+
+[node name="Exit" type="Button" parent="Buttons" unique_id=1924457933]
+layout_mode = 2
+text = "Exit"
+
+[node name="ChaptersPanel" type="VBoxContainer" parent="." unique_id=1029735344]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -22.0
+offset_right = 20.0
+offset_bottom = 22.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="Chapter1" type="Button" parent="ChaptersPanel" unique_id=626069559]
+layout_mode = 2
+text = "Chapter 1"
+
+[node name="Chapter2" type="Button" parent="ChaptersPanel" unique_id=879796131]
+layout_mode = 2
+text = "Chapter 2"
+
+[node name="Chapter3" type="Button" parent="ChaptersPanel" unique_id=1608563052]
+layout_mode = 2
+text = "Chapter 3"
+
+[node name="Back" type="Button" parent="ChaptersPanel" unique_id=1244572945]
+layout_mode = 2
+text = "Back"
+
+[node name="SettingsPanel" type="VBoxContainer" parent="." unique_id=2001176788]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -22.0
+offset_top = -30.0
+offset_right = 22.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="Sound" type="CheckButton" parent="SettingsPanel" unique_id=1631477322]
+layout_mode = 2
+text = "Sound"
+
+[node name="Türkçe" type="Button" parent="SettingsPanel" unique_id=1925598059]
+layout_mode = 2
+text = "Türkçe"
+
+[node name="English" type="Button" parent="SettingsPanel" unique_id=1390646921]
+layout_mode = 2
+text = "English"
+
+[node name="Back" type="Button" parent="SettingsPanel" unique_id=877937204]
+layout_mode = 2
+text = "Back"
+
+[node name="HelpPanel" type="VBoxContainer" parent="." unique_id=977732055]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="HelpPanel" unique_id=1398070800]
+layout_mode = 2
+text = "A/D: Move
+E: Interact
+Space: Jump
+Esc: Pause"
+horizontal_alignment = 1
+
+[node name="Back" type="Button" parent="HelpPanel" unique_id=887047143]
+layout_mode = 2
+text = "Back"
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=706806666]
+autoplay = true

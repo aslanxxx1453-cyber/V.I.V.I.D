@@ -28,6 +28,9 @@
 [ext_resource type="Script" uid="uid://bju1gpvqfjicb" path="res://InteractableObject.gd" id="26_jmsjc"]
 [ext_resource type="Script" uid="uid://bd833i4lvulsi" path="res://InspectObject.gd" id="27_2pb2c"]
 [ext_resource type="Script" uid="uid://cx3axtkyj0urh" path="res://SceneDoor.gd" id="28_jmsjc"]
+[ext_resource type="Script" uid="uid://h0joce8rkiav" path="res://HubWakeUp.gd" id="29_jnka2"]
+[ext_resource type="AudioStream" uid="uid://iyf343fbuetk" path="res://Assets/Sounds/Dilaranın Alarm Sesi.mp3" id="30_1blpd"]
+[ext_resource type="AudioStream" uid="uid://w6c7b608css1" path="res://Assets/Sounds/Kapı Açma Sesi.mp3" id="31_1blpd"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_70a2y"]
 height = 4.0
@@ -145,13 +148,14 @@ briefcase = NodePath("Intearctables/Canta")
 ep1_target_scene = "uid://cs4t63l3xa0qf"
 ep2_target_scene = "uid://djo8y7l4dq4sb"
 
-[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1467245892 node_paths=PackedStringArray("path_follow_ref", "return_path_follow", "sprite_3d")]
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1467245892 node_paths=PackedStringArray("path_follow_ref", "return_path_follow", "sprite_3d", "walk_sound")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.26, 2.134, -2.75)
 script = ExtResource("1_yjrev")
 path_follow_ref = NodePath("../Path3D/PathFollow3D")
 return_path_follow = NodePath("../Path3D/PathFollow3D")
 path_switch_speed_multiplier = 0.2
 sprite_3d = NodePath("AnimatedSprite3D")
+walk_sound = NodePath("Walk")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=162268744]
 shape = SubResource("CapsuleShape3D_70a2y")
@@ -172,6 +176,10 @@ interact_area = NodePath("InteractArea")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D/PlayerInteraction/InteractArea" unique_id=1422389776]
 shape = SubResource("SphereShape3D_2i7o1")
+
+[node name="Walk" type="AudioStreamPlayer" parent="CharacterBody3D" unique_id=1761485459]
+pitch_scale = 0.5
+bus = &"Slow"
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1761821580 node_paths=PackedStringArray("player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2728853, 3.4550009, 5.8432717)
@@ -492,12 +500,30 @@ object_id = "dilara_pano"
 transform = Transform3D(3.6817513, 0, 0, 0, 2.2358425, 0, 0, 0, 3.0871427, 0, -0.8897395, 0.73159504)
 shape = SubResource("BoxShape3D_2pb2c")
 
-[node name="Kapi" type="Area3D" parent="Intearctables" unique_id=1420210887]
+[node name="Kapi" type="Area3D" parent="Intearctables" unique_id=1420210887 node_paths=PackedStringArray("departure_sounds")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.455628, 0, 0)
 script = ExtResource("28_jmsjc")
+departure_sounds = [NodePath("../../WakeUp/kapı")]
 object_id = "dilara_kapi"
 required_flag = "has_vivid_device"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Intearctables/Kapi" unique_id=404573716]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3697753, 2.654345, 0)
 shape = SubResource("BoxShape3D_5bnra")
+
+[node name="WakeUp" type="Node" parent="." unique_id=177588216 node_paths=PackedStringArray("ep1_alarm")]
+script = ExtResource("29_jnka2")
+ep1_alarm = NodePath("Alarm")
+
+[node name="Alarm" type="AudioStreamPlayer" parent="WakeUp" unique_id=1421332147]
+stream = ExtResource("30_1blpd")
+bus = &"SFX"
+
+[node name="kapı" type="AudioStreamPlayer" parent="WakeUp" unique_id=145494824]
+stream = ExtResource("31_1blpd")
+
+[node name="AudioStreamPlayer3" type="AudioStreamPlayer" parent="WakeUp" unique_id=2059674731]
+
+[node name="AudioStreamPlayer4" type="AudioStreamPlayer" parent="WakeUp" unique_id=6991070]
+
+[node name="AudioStreamPlayer5" type="AudioStreamPlayer" parent="WakeUp" unique_id=325604526]
