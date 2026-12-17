@@ -38,8 +38,11 @@ extends Node
 @export var jump: AudioStreamPlayer
 ## Havadan yere değdiği an (zıplama veya düşüş sonrası iniş).
 @export var land: AudioStreamPlayer
-## Yürürken çalan döngüsel ayak sesi (Import'ta Loop açık olmalı). Yerdeyken ve yürürken çalar, durunca/zıplayınca susar.
+## Ayak sesi (tek adım sesi). Dilara'nın koşu animasyonu (player.anim_run) walk_step_frames'teki karelere
+## geldikçe çalar: animasyon hızlanırsa adımlar da hızlanır.
 @export var walk: AudioStreamPlayer
+## Ayağın yere değdiği kareler (0'dan sayılır). SpriteFrames'te koşu animasyonuna bakıp seç.
+@export var walk_step_frames: Array[int] = [0, 4]
 
 @export_group("Şeker")
 ## Her şeker toplandığında.
@@ -106,17 +109,21 @@ func _ready() -> void:
 		player.landed.connect(_play.bind(land))
 	_play_loop(music)
 	_play_loop(ambience)
+	if player != null and player.sprite != null:
+		player.sprite.frame_changed.connect(_on_player_frame_changed)
 
 
-func _physics_process(_delta: float) -> void:
-	if walk == null or walk.stream == null or player == null:
+## Koşu animasyonu bir adım karesine gelince ayak sesi çalar.
+func _on_player_frame_changed() -> void:
+	if walk == null or player == null or player.sprite == null:
 		return
-	var walking: bool = not _is_over and not _is_submerged and not player.is_dead \
-			and player.is_on_floor() and absf(player.velocity.x) > 1.0
-	if walking and not walk.playing:
-		walk.play()
-	elif not walking and walk.playing:
-		walk.stop()
+	var sprite: AnimatedSprite2D = player.sprite
+	if sprite.animation != player.anim_run or not sprite.is_playing() or not sprite.frame in walk_step_frames:
+		return
+	if _is_over or _is_submerged or player.is_dead or not player.is_on_floor() or absf(player.velocity.x) <= 1.0:
+		return
+	if walk.stream != null:
+		walk.play() # Perde değişimi yok (pitch_variation ayak sesine uygulanmaz).
 
 
 func _on_candy_collected(_current: int, _required: int) -> void:

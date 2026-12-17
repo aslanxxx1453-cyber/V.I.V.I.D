@@ -30,9 +30,11 @@ extends CharacterBody3D
 @export var dream_costume_frames: Array[SpriteFrames] = []
 ## false iken oyuncu girdisi yok sayılır (cutscene, diyalog vb.).
 @export var can_move: bool = true
-## Yürürken çalan ayak sesi (karakterin altına eklenen AudioStreamPlayer / AudioStreamPlayer3D).
-## Yürüdükçe çalar (bitince baştan), durunca susar. Dosyanın Import'unda Loop açık olabilir, şart değil.
+## Ayak sesi (tek adım sesi; karakterin altına eklenen AudioStreamPlayer / AudioStreamPlayer3D).
+## "walk" animasyonu walk_step_frames'teki karelere geldikçe çalar: animasyon hızlanırsa adımlar da hızlanır.
 @export var walk_sound: Node
+## Ayağın yere değdiği kareler (0'dan sayılır). SpriteFrames'te walk animasyonuna bakıp seç.
+@export var walk_step_frames: Array[int] = [0, 4]
 ## Yürüme sesi için en düşük hız (m/s); duvara yürürken ses çalmasın.
 @export var walk_sound_min_speed: float = 0.3
 
@@ -43,6 +45,8 @@ var _active_follow: PathFollow3D
 func _ready() -> void:
 	if sprite_3d != null and normal_frames == null:
 		normal_frames = sprite_3d.sprite_frames
+	if sprite_3d != null:
+		sprite_3d.frame_changed.connect(_on_sprite_frame_changed)
 	if path_follow_ref == null:
 		push_error("PlayerMovement25D: path_follow_ref bağlı değil. Inspector'dan PathFollow3D'yi seç.")
 		return
@@ -65,7 +69,6 @@ func _physics_process(delta: float) -> void:
 	_update_animation(input_x)
 
 	move_and_slide()
-	_update_walk_sound(input_x)
 
 	# Bir engele takıldıysa yol üzerindeki ilerlemeyi karakterin gerçek konumuna eşitle.
 	_snap_progress_to_body()
@@ -122,16 +125,15 @@ func _update_animation(input_x: float) -> void:
 
 
 ## Hareket yönüne göre gidiş/dönüş yolunu seçer. Durunca son yol korunur.
-func _update_walk_sound(input_x: float) -> void:
-	if walk_sound == null:
+## Yürüme animasyonu bir adım karesine gelince ayak sesi çalar (duvara yürürken çalmaz).
+func _on_sprite_frame_changed() -> void:
+	if walk_sound == null or sprite_3d.animation != &"walk" or not sprite_3d.is_playing():
 		return
-	var horizontal_speed: float = Vector2(velocity.x, velocity.z).length()
-	var walking: bool = input_x != 0.0 and horizontal_speed >= walk_sound_min_speed
-	var playing: bool = walk_sound.get(&"playing")
-	if walking and not playing:
-		walk_sound.call(&"play")
-	elif not walking and playing:
-		walk_sound.call(&"stop")
+	if not sprite_3d.frame in walk_step_frames:
+		return
+	if Vector2(velocity.x, velocity.z).length() < walk_sound_min_speed:
+		return
+	walk_sound.call(&"play")
 
 
 func _select_active_path(input_x: float) -> void:

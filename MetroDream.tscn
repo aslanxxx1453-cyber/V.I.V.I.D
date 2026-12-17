@@ -323,7 +323,7 @@ bg_color = Color(0.7254902, 0, 0.29411766, 1)
 
 [node name="MetroDream" type="Node2D" unique_id=1465080573 node_paths=PackedStringArray("dream_exit")]
 script = ExtResource("1_0fpla")
-boss_max_hp = 300
+boss_max_hp = 1
 windup_time = 0.7
 windup_time_phase2 = 0.5
 windup_time_phase3 = 0.3

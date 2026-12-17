@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://c48wx7e204cmw" path="res://Assets/Sprites/PlatformDreamAssets/Second_Dream_Platform_Tileset.png" id="4_lbrtj"]
 [ext_resource type="Script" uid="uid://brfqijmly8q2l" path="res://DepartmentMachine.gd" id="4_wp6si"]
 [ext_resource type="Script" uid="uid://b6c0mlag12rpu" path="res://DepartmentButton.gd" id="5_j5esp"]
+[ext_resource type="Texture2D" uid="uid://qjpductkcgr4" path="res://Assets/Object PNG_s/Atahan_s House/Koltuk Üst.png" id="5_wp6si"]
 [ext_resource type="Script" uid="uid://bhswlghegt6wq" path="res://DreamPlatformerPlayer.gd" id="6_rldpo"]
 [ext_resource type="Texture2D" uid="uid://y7xibknuveq3" path="res://icon.svg" id="6_tashd"]
 [ext_resource type="Texture2D" uid="uid://jrksw0ogpk8u" path="res://Assets/Sprites/PlatformDreamAssets/Chibi_Dilara_Death.png" id="7_y6c38"]
@@ -174,14 +175,19 @@ letters_root = NodePath("Letters")
 dispenser_point = NodePath("Dispenser")
 belt_start = NodePath("BeltStart")
 belt_end = NodePath("BeltEnd")
-belt_sprite = NodePath("Belt")
+belt_sprite = NodePath("")
 nerve_per_shred = 50.0
 nerve_bar = NodePath("../HUD/NerveBar")
 hud = NodePath("../HUD/NerveBar")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="PhaseOne" unique_id=1342692970]
-tile_map_data = PackedByteArray("AAAAACkAAQAAAAAAAAABACkAAQAAAAAAAAACACkAAQAAAAAAAAADACkAAQAAAAAAAAAEACkAAQAAAAAAAAAFACkAAQAAAAAAAAAGACkAAQAAAAAAAAAHACkAAQAAAAAAAAAIACkAAQAAAAAAAAAJACkAAQAAAAAAAAAKACkAAQAAAAAAAAALACkAAQAAAAAAAAAMACkAAQAAAAAAAAANACkAAQAAAAAAAAAOACkAAQAAAAAAAAAPACkAAQAAAAAAAAAQACkAAQAAAAAAAAARACkAAQAAAAAAAAASACkAAQAAAAAAAAATACkAAQAAAAAAAAAUACkAAQAAAAAAAAAVACkAAQAAAAAAAAAWACkAAQAAAAAAAAAXACkAAQAAAAAAAAAYACkAAQAAAAAAAAAZACkAAQAAAAAAAAAaACkAAQAAAAAAAAAbACkAAQAAAAAAAAAcACkAAQAAAAAAAAAdACkAAQAAAAAAAAAeACkAAQAAAAAAAADc/xEAAQAAAAAAAADd/xEAAQAAAAAAAADe/xEAAQAAAAAAAADf/xEAAQAAAAAAAADg/xEAAQAAAAAAAADh/xEAAQAAAAAAAADi/xEAAQAAAAAAAADj/xEAAQAAAAAAAADk/xEAAQAAAAAAAADl/xEAAQAAAAAAAADm/xEAAQAAAAAAAADn/xEAAQAAAAAAAADo/xEAAQAAAAAAAADp/xEAAQAAAAAAAADq/xEAAQAAAAAAAADr/xEAAQAAAAAAAADs/xEAAQAAAAAAAADt/xEAAQAAAAAAAADu/xEAAQAAAAAAAADv/xEAAQAAAAAAAADw/xEAAQAAAAAAAADx/xEAAQAAAAAAAADy/xEAAQAAAAAAAADz/xEAAQAAAAAAAAD0/xEAAQAAAAAAAAD1/xEAAQAAAAAAAAD2/xEAAQAAAAAAAAD3/xEAAQAAAAAAAAD4/xEAAQAAAAAAAAD5/xEAAQAAAAAAAAD6/xEAAQAAAAAAAAD7/xEAAQAAAAAAAAD8/xEAAQAAAAAAAAD9/xEAAQAAAAAAAAD+/xEAAQAAAAAAAAD//xEAAQAAAAAAAAAAABEAAQAAAAAAAAABABEAAQAAAAAAAAACABEAAQAAAAAAAAADABEAAQAAAAAAAAAEABEAAQAAAAAAAAAFABEAAQAAAAAAAAAGABEAAQAAAAAAAAAHABEAAQAAAAAAAAAIABEAAQAAAAAAAAAJABEAAQAAAAAAAAAKABEAAQAAAAAAAAALABEAAQAAAAAAAAAMABEAAQAAAAAAAAANABEAAQAAAAAAAAAOABEAAQAAAAAAAAAPABEAAQAAAAAAAAAQABEAAQAAAAAAAAARABEAAQAAAAAAAAASABEAAQAAAAAAAAATABEAAQAAAAAAAAAUABEAAQAAAAAAAAAVABEAAQAAAAAAAAAWABEAAQAAAAAAAAAXABEAAQAAAAAAAAAYABEAAQAAAAAAAAAZABEAAQAAAAAAAAAaABEAAQAAAAAAAAAbABEAAQAAAAAAAAAcABEAAQAAAAAAAAAdABEAAQAAAAAAAAAeABEAAQAAAAAAAAAfABEAAQAAAAAAAAAgABEAAQAAAAAAAAAhABEAAQAAAAAAAAAiABEAAQAAAAAAAAAjABEAAQAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAAAACkAAQAAAAAAAAABACkAAQAAAAAAAAACACkAAQAAAAAAAAADACkAAQAAAAAAAAAEACkAAQAAAAAAAAAFACkAAQAAAAAAAAAGACkAAQAAAAAAAAAHACkAAQAAAAAAAAAIACkAAQAAAAAAAAAJACkAAQAAAAAAAAAKACkAAQAAAAAAAAALACkAAQAAAAAAAAAMACkAAQAAAAAAAAANACkAAQAAAAAAAAAOACkAAQAAAAAAAAAPACkAAQAAAAAAAAAQACkAAQAAAAAAAAARACkAAQAAAAAAAAASACkAAQAAAAAAAAATACkAAQAAAAAAAAAUACkAAQAAAAAAAAAVACkAAQAAAAAAAAAWACkAAQAAAAAAAAAXACkAAQAAAAAAAAAYACkAAQAAAAAAAAAZACkAAQAAAAAAAAAaACkAAQAAAAAAAAAbACkAAQAAAAAAAAAcACkAAQAAAAAAAAAdACkAAQAAAAAAAAAeACkAAQAAAAAAAAA=")
 tile_set = SubResource("TileSet_skb7t")
+
+[node name="Belt" type="Sprite2D" parent="PhaseOne" unique_id=1122797688]
+position = Vector2(253, 634)
+scale = Vector2(1.8750001, 1)
+texture = ExtResource("5_wp6si")
 
 [node name="Machines" type="Node2D" parent="PhaseOne" unique_id=1022791139]
 position = Vector2(78, 580)
@@ -246,7 +252,7 @@ texture = ExtResource("6_tashd")
 position = Vector2(78, 635)
 
 [node name="IletisimButton" type="Area2D" parent="PhaseOne/Buttons" unique_id=250244392 node_paths=PackedStringArray("machine", "prompt", "heat_bar")]
-position = Vector2(145, 0)
+position = Vector2(113, 0)
 script = ExtResource("5_j5esp")
 machine = NodePath("../../Machines/Iletisim")
 prompt = NodePath("Label")
@@ -296,7 +302,7 @@ offset_right = 15.0
 offset_bottom = 14.0
 
 [node name="BilimButton" type="Area2D" parent="PhaseOne/Buttons" unique_id=1908292730 node_paths=PackedStringArray("machine", "prompt", "heat_bar")]
-position = Vector2(288, 0)
+position = Vector2(320, 0)
 script = ExtResource("5_j5esp")
 machine = NodePath("../../Machines/Bilim")
 prompt = NodePath("Label")
@@ -328,8 +334,6 @@ position = Vector2(73, 628)
 
 [node name="BeltEnd" type="Marker2D" parent="PhaseOne" unique_id=831343936]
 position = Vector2(436, 628)
-
-[node name="Belt" type="AnimatedSprite2D" parent="PhaseOne" unique_id=904972719]
 
 [node name="Letters" type="Node2D" parent="PhaseOne" unique_id=915804930]
 

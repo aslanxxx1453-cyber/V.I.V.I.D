@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cp7bov03xqa0n"
+path="res://.godot/imported/3_2D_Platformer_Yurume Tekli Kısa.mp3-328d5682fafc9b658166c0194e810978.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sounds/3_2D_Platformer_Yurume Tekli Kısa.mp3"
+dest_files=["res://.godot/imported/3_2D_Platformer_Yurume Tekli Kısa.mp3-328d5682fafc9b658166c0194e810978.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

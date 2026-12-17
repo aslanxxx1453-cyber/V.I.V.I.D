@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://dgdabjqwnvva0"]
+[gd_scene format=4 uid="uid://dgdabjqwnvva0"]
 
 [ext_resource type="Script" uid="uid://borxrfs0p6p3r" path="res://HubController.gd" id="1_3ndjk"]
 [ext_resource type="Script" uid="uid://ba1hmj8bgtgh6" path="res://PlayerMovement25D.gd" id="1_yjrev"]
@@ -110,6 +110,9 @@ animations = [{
 [sub_resource type="SphereShape3D" id="SphereShape3D_2i7o1"]
 radius = 1.0
 
+[sub_resource type="AudioStreamMP3" id="AudioStreamMP3_1blpd"]
+data = PackedByteArray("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")
+
 [sub_resource type="Curve3D" id="Curve3D_ee5j3"]
 _data = {
 "points": PackedVector3Array(0, 0, 0, 0, 0, 0, -5.0473714, 0.05000019, -2.886105, 0, 0, 0, 0, 0, 0, 0.9085612, 0.050000668, -1.8799002, 0, 0, 0, 0, 0, 0, 7.022643, 0.050000668, 0.5946913),
@@ -156,6 +159,7 @@ return_path_follow = NodePath("../Path3D/PathFollow3D")
 path_switch_speed_multiplier = 0.2
 sprite_3d = NodePath("AnimatedSprite3D")
 walk_sound = NodePath("Walk")
+walk_step_frames = Array[int]([1, 5])
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=162268744]
 shape = SubResource("CapsuleShape3D_70a2y")
@@ -166,7 +170,7 @@ transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
 alpha_cut = 1
 texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_h7yai")
-animation = &"idle"
+animation = &"walk"
 
 [node name="PlayerInteraction" type="Node3D" parent="CharacterBody3D" unique_id=1226068518 node_paths=PackedStringArray("interact_area")]
 script = ExtResource("5_2pb2c")
@@ -178,6 +182,7 @@ interact_area = NodePath("InteractArea")
 shape = SubResource("SphereShape3D_2i7o1")
 
 [node name="Walk" type="AudioStreamPlayer" parent="CharacterBody3D" unique_id=1761485459]
+stream = SubResource("AudioStreamMP3_1blpd")
 pitch_scale = 0.5
 bus = &"Slow"
 

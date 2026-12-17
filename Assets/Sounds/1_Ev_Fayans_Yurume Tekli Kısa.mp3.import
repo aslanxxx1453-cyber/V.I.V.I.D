@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cac8undhf2ycy"
+path="res://.godot/imported/1_Ev_Fayans_Yurume Tekli Kısa.mp3-76588e21d9cbed2e1a0433512550c418.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sounds/1_Ev_Fayans_Yurume Tekli Kısa.mp3"
+dest_files=["res://.godot/imported/1_Ev_Fayans_Yurume Tekli Kısa.mp3-76588e21d9cbed2e1a0433512550c418.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

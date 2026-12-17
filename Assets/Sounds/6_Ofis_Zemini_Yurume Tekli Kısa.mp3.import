@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dnkr61a83frq7"
+path="res://.godot/imported/6_Ofis_Zemini_Yurume Tekli Kısa.mp3-ea6568c17171a0bf4c310e18450a41ef.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sounds/6_Ofis_Zemini_Yurume Tekli Kısa.mp3"
+dest_files=["res://.godot/imported/6_Ofis_Zemini_Yurume Tekli Kısa.mp3-ea6568c17171a0bf4c310e18450a41ef.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
