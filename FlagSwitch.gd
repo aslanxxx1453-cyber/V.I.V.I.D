@@ -1,6 +1,8 @@
 class_name FlagSwitch
 extends Node
-## Bir bayrak true olunca sahnedeki node'ları gizler ve çarpışmalarını kapatır (isteğe bağlı gecikmeyle).
+## Bir bayrak true olunca sahnedeki node'ları gizler / gösterir ve çarpışmaları kapatır / açar (isteğe bağlı gecikmeyle).
+## show_nodes ve enable_shapes sahne açılışında gizli / kapalı başlar, bayrakla görünür / açılır
+## (ör. Ep 3: "Gözde uyuyor" görseli, kilitlenen kapı).
 ## Örnek (Ep 2): is_guard_distracted → VIP kapısındaki güvenlik kaybolur, yolu kesen duvar ve
 ## güvenliğin "giremezsin" etkileşimi kapanır.
 ## Sahne açılırken bayrak zaten true ise (ör. rüyadan dönüş) hemen uygulanır.
@@ -19,6 +21,10 @@ extends Node
 @export var hide_nodes: Array[Node3D] = []
 ## Kapatılacak çarpışma şekilleri (duvar, etkileşim alanı vb.).
 @export var disable_shapes: Array[CollisionShape3D] = []
+## Bayrakla görünür olacak node'lar (açılışta gizlenir).
+@export var show_nodes: Array[Node3D] = []
+## Bayrakla açılacak çarpışma şekilleri (açılışta kapatılır; ör. yeni etkileşim alanı).
+@export var enable_shapes: Array[CollisionShape3D] = []
 ## Bayrak değiştikten kaç saniye sonra uygulanır (Dilara oraya varana kadar). 0 = hemen.
 @export var delay: float = 0.0
 
@@ -29,6 +35,12 @@ func _ready() -> void:
 	if flag.is_empty():
 		push_error("FlagSwitch (%s): flag boş. Inspector'dan bayrak adını yaz." % name)
 		return
+	for node: Node3D in show_nodes:
+		if node != null:
+			node.visible = false
+	for shape: CollisionShape3D in enable_shapes:
+		if shape != null:
+			shape.set_deferred("disabled", true)
 	if PlayerInventory.get_flag(flag):
 		_apply()
 		return
@@ -55,5 +67,11 @@ func _apply() -> void:
 	for shape: CollisionShape3D in disable_shapes:
 		if shape != null:
 			shape.set_deferred("disabled", true)
+	for node: Node3D in show_nodes:
+		if node != null:
+			node.visible = true
+	for shape: CollisionShape3D in enable_shapes:
+		if shape != null:
+			shape.set_deferred("disabled", false)
 	if OS.is_debug_build():
 		print("[FlagSwitch] %s → %s uygulandı" % [flag, name])
