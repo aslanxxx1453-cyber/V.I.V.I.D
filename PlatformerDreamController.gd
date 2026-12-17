@@ -6,7 +6,8 @@ extends Node2D
 ##   Fıçının rengini (Yeşil=1, Sarı=2, Kırmızı=3 basamak) ve hızını bu script seçer. Fıçıya değmek = ölüm.
 ## - Şekerler: candy_required kadar toplanınca sayaç dolar.
 ## - Köpük: aşağıdan hızlanarak yükselir. İçinde breath_time'dan uzun kalınırsa ölüm (ekran kararır).
-## - Halil'e (goal) ulaşınca: sayaç doluysa köpük ekranı kaplar → complete_episode(); değilse ölüm.
+## - Halil'e (goal) ulaşınca: sayaç doluysa köpük ekranı kaplar → ani siyah ekran (kalp atışı + kırılan cam
+##   sesi, GDD §4.2) → complete_episode(); değilse ölüm.
 ## Ölümde: LevelManager.show_lose_screen() → rüya baştan.
 ##
 ## Beklenen node yapısı (bu script rüya sahnesinin kökünde):
@@ -25,8 +26,13 @@ signal dream_won
 ## Ses/görüntü için olaylar (oyun kuralı içermez).
 signal candy_collected(current: int, required: int)
 signal candy_meter_filled
-signal barrel_thrown(tier: int)
-signal barrel_bounced(tier: int)
+signal barrel_thrown(tier: int, at: Vector2)
+signal barrel_bounced(tier: int, at: Vector2)
+## Dilara köpüğün altına girdi / üstüne çıktı.
+signal foam_entered
+signal foam_exited
+## Kazanma: köpük ekranı kapladı, ekran aniden karardı (uyanış sesleri için).
+signal wakeup_cut
 
 @export var player: DreamPlatformerPlayer
 @export var foam: RisingFoam
@@ -69,6 +75,8 @@ signal barrel_bounced(tier: int)
 @export var lose_delay: float = 1.0
 ## Kazanınca köpüğün ekranı kaplama süresi (saniye).
 @export var engulf_duration: float = 1.0
+## Köpük ekranı kapladıktan sonra siyah ekranda bekleme (kalp atışı + cam sesi bu sırada çalar, saniye).
+@export var wakeup_black_hold: float = 1.5
 ## Bu rüyanın kaybetme ekranı görseli. Boşsa düz karartma.
 @export var lose_image: Texture2D
 
@@ -80,6 +88,7 @@ var is_over: bool = false
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var _lanes: Array[BarrelLane] = []
 var _submerged_time: float = 0.0
+var _is_submerged: bool = false
 
 
 func _ready() -> void:
@@ -133,8 +142,7 @@ func check_top_reached() -> void:
 		_on_player_died("meter")
 
 
-## Kazanma: köpük ekranı kaplar → ani uyanış → sonraki bölüm.
-## TODO (W14): Siyah ekran + boğulan kalp atışı + kırılan cam sesi (GDD §4.2).
+## Kazanma: köpük ekranı kaplar → ani siyah ekran (wakeup_cut) → sonraki bölüm.
 func trigger_abrupt_wakeup() -> void:
 	if is_over:
 		return
@@ -176,12 +184,27 @@ func _on_lose_delay_finished() -> void:
 
 
 func _on_engulf_finished() -> void:
+	# Ani kesme: ekran bir anda kararır (yavaş kararma yok, GDD §4.2).
+	if drown_overlay != null:
+		drown_overlay.modulate.a = 1.0
+	wakeup_cut.emit()
+	get_tree().create_timer(maxf(wakeup_black_hold, 0.01)).timeout.connect(_on_wakeup_hold_finished)
+
+
+func _on_wakeup_hold_finished() -> void:
 	LevelManager.complete_episode()
 
 
 ## Dilara köpüğün altındaysa nefes azalır, ekran kararır; nefes biterse ölüm.
 func _update_breath(delta: float) -> void:
-	if player.global_position.y > foam.get_surface_y():
+	var submerged: bool = player.global_position.y > foam.get_surface_y()
+	if submerged != _is_submerged:
+		_is_submerged = submerged
+		if submerged:
+			foam_entered.emit()
+		else:
+			foam_exited.emit()
+	if submerged:
 		_submerged_time += delta
 	else:
 		_submerged_time = maxf(_submerged_time - delta * breath_recover_rate, 0.0)

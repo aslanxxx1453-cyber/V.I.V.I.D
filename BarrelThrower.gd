@@ -17,7 +17,7 @@ extends Node2D
 ## Öneri: Rüzgar'ın sprite'ı gelince bu yapıyı bir sahne dosyası yapıp dört kolda tekrar kullanabilirsin.
 
 ## Fıçı atıldı.
-signal barrel_thrown(tier: int)
+signal barrel_thrown(tier: int, at: Vector2)
 
 @export var sprite: AnimatedSprite2D
 ## Fıçının çıktığı nokta. Boşsa atıcının kendi konumu kullanılır.
@@ -84,7 +84,7 @@ func register_barrel(barrel: Barrel) -> void:
 	# Sınır dolduysa bekleme yok: bir fıçı yok olduğu an yenisi atılır.
 	_cooldown = 0.0 if get_barrel_count() >= max_barrels else _random_range(throw_interval_min, throw_interval_max)
 	_play(&"throw")
-	barrel_thrown.emit(barrel.rhythm_jump_tier)
+	barrel_thrown.emit(barrel.rhythm_jump_tier, barrel.global_position)
 
 
 ## Bu atıcının tüm fıçılarını durdurur.

@@ -20,7 +20,7 @@ extends Area2D
 ## Dilara'ya değdi.
 signal hit_player
 ## Bir basamağa indi (ses için).
-signal bounced(tier: int)
+signal bounced(tier: int, at: Vector2)
 
 enum State { WAITING, POPPING, HOPPING, LEAVING, FADING, FROZEN }
 
@@ -146,7 +146,7 @@ func _on_hop_finished() -> void:
 		_enter_state(State.FADING)
 		return
 	_index = _hop_target_index
-	bounced.emit(rhythm_jump_tier)
+	bounced.emit(rhythm_jump_tier, global_position)
 	execute_rhythm_jump(rhythm_jump_tier)
 
 

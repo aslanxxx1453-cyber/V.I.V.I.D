@@ -15,6 +15,8 @@ signal interacted(object_id: String)
 @export var required_flag: String = ""
 ## Etkileşince verilecek bayrak. Boş = bayrak vermez. Bir kez verilir, sonra nesne "boş" olur.
 @export var grants_flag: String = ""
+## Açıksa bayrak verilirken gereken bayrak harcanır (false olur). Örn. içki müşteriye dökülünce has_drink biter.
+@export var consumes_required_flag: bool = false
 
 @export_group("Mesajlar")
 ## Bayrak verilince gösterilir. Örn: "Bir havlu aldın."
@@ -60,6 +62,8 @@ func interact(_player: PlayerInteraction) -> void:
 		show_message(locked_message if not locked_message.is_empty() else empty_message)
 	elif not grants_flag.is_empty() and not is_used:
 		is_used = true
+		if consumes_required_flag and not required_flag.is_empty():
+			PlayerInventory.set_flag(required_flag, false)
 		PlayerInventory.set_flag(grants_flag, true)
 		show_message(grant_message)
 		# Bayrak verildiği an tekrar false olduysa eşya bir birleşmede tüketildi (ör. ıslak havlu oldu).

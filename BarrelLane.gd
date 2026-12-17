@@ -16,7 +16,7 @@ extends Node2D
 ## Bu kolun bir fıçısı Dilara'ya değdi.
 signal barrel_hit_player
 ## Bu kolun bir fıçısı basamağa indi (ses için).
-signal barrel_bounced(tier: int)
+signal barrel_bounced(tier: int, at: Vector2)
 
 ## Kolun dibinde, kenarın dışındaki nokta. Fıçı buraya seker, sonra düşüp kaybolur.
 @export var exit_point: Marker2D

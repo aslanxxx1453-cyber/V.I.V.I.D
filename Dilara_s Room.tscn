@@ -144,7 +144,6 @@ door = NodePath("Intearctables/Kapi")
 briefcase = NodePath("Intearctables/Canta")
 ep1_target_scene = "uid://cs4t63l3xa0qf"
 ep2_target_scene = "uid://djo8y7l4dq4sb"
-ep3_target_scene = "uid://dpiaqqvxxobr8"
 
 [node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1467245892 node_paths=PackedStringArray("path_follow_ref", "return_path_follow", "sprite_3d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.26, 2.134, -2.75)

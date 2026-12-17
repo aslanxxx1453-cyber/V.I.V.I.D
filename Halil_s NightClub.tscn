@@ -1,0 +1,3499 @@
+[gd_scene format=3 uid="uid://djo8y7l4dq4sb"]
+
+[ext_resource type="Script" uid="uid://ba1hmj8bgtgh6" path="res://PlayerMovement25D.gd" id="1_qabd1"]
+[ext_resource type="Texture2D" uid="uid://d2jivrjlcvpin" path="res://Assets/Character PNG_s/Dilara NightClub.png" id="3_hynvq"]
+[ext_resource type="Script" uid="uid://bem85cpx2cfs8" path="res://Camera.gd" id="4_7artc"]
+[ext_resource type="Script" uid="uid://blfcrj5kghwau" path="res://PlayerInteraction.gd" id="4_aro7c"]
+[ext_resource type="Texture2D" uid="uid://bq15mvm3ayow3" path="res://Assets/Character PNG_s/Dilara Walking Cycle NightClubClothes.png" id="4_w4r64"]
+[ext_resource type="Texture2D" uid="uid://b1rwyflhmhpnb" path="res://Assets/Object PNG_s/Halil_s Nightclub/Couch Backside.png" id="5_1x8dp"]
+[ext_resource type="Texture2D" uid="uid://j0h7a1fj1avg" path="res://Assets/Object PNG_s/Halil_s Nightclub/Main Place Roof.png" id="5_clpsx"]
+[ext_resource type="Texture2D" uid="uid://cvwv6ssnssb60" path="res://Assets/Object PNG_s/Halil_s Nightclub/Vip Room Back Wall.png" id="5_e5q3r"]
+[ext_resource type="Texture2D" uid="uid://847jgi2xjcv5" path="res://Assets/Object PNG_s/Halil_s Nightclub/Vip Table Top.png" id="5_jp42u"]
+[ext_resource type="Texture2D" uid="uid://yjwvlaodt786" path="res://Assets/Object PNG_s/Halil_s Nightclub/Main Place Back Wall.png" id="5_nmt1r"]
+[ext_resource type="Texture2D" uid="uid://d4gfs618i7u3a" path="res://Assets/Object PNG_s/Halil_s Nightclub/Vip Room Left Wall.png" id="5_t3583"]
+[ext_resource type="Texture2D" uid="uid://d02rn8x0aarm1" path="res://Assets/Object PNG_s/Halil_s Nightclub/Vip Room Tavan.png" id="6_bnhs1"]
+[ext_resource type="Texture2D" uid="uid://db1pj47mtoocj" path="res://Assets/Object PNG_s/Halil_s Nightclub/Couch Top.png" id="6_e5q3r"]
+[ext_resource type="Texture2D" uid="uid://bxhsrr8y6nahh" path="res://Assets/Object PNG_s/Halil_s Nightclub/Vip Room Right Wall.png" id="6_ert1x"]
+[ext_resource type="Texture2D" uid="uid://dh6o48juvbncx" path="res://Assets/Object PNG_s/Halil_s Nightclub/Vip Room Floor.png" id="6_gvv1w"]
+[ext_resource type="Texture2D" uid="uid://cctt5p4rqdq8w" path="res://Assets/Object PNG_s/Halil_s Nightclub/Vip Table Front.png" id="6_kuiva"]
+[ext_resource type="Texture2D" uid="uid://oj58bhfvljdr" path="res://Assets/Object PNG_s/Halil_s Nightclub/Main Place Ground.png" id="6_mkxmc"]
+[ext_resource type="Texture2D" uid="uid://bbl2atcbj2xg8" path="res://Assets/Object PNG_s/Halil_s Nightclub/Gecıs Duvar Yan.png" id="6_ug5bt"]
+[ext_resource type="Texture2D" uid="uid://ds3il3mduik5h" path="res://Assets/Object PNG_s/Halil_s Nightclub/Vip Table Side.png" id="7_7jk3a"]
+[ext_resource type="Texture2D" uid="uid://cojdt5pttgtpn" path="res://Assets/Object PNG_s/Halil_s Nightclub/Couch Side.png" id="7_ert1x"]
+[ext_resource type="Texture2D" uid="uid://1ayoutdoos5f" path="res://Assets/Object PNG_s/Halil_s Nightclub/Kapı Alt.png" id="7_nmt1r"]
+[ext_resource type="Texture2D" uid="uid://c54uyuuvdwhbw" path="res://Assets/Object PNG_s/Halil_s Nightclub/Couch Arm Holder Top.png" id="8_uwbhi"]
+[ext_resource type="Texture2D" uid="uid://cmcq7a1mmopar" path="res://Assets/Object PNG_s/Halil_s Nightclub/Kapı Yan.png" id="8_vgnkg"]
+[ext_resource type="Texture2D" uid="uid://cke8dk38gjga" path="res://Assets/Object PNG_s/Halil_s Nightclub/Couch Arm Holder Side.png" id="9_c64rh"]
+[ext_resource type="Texture2D" uid="uid://ed3quuitsm73" path="res://Assets/Object PNG_s/Halil_s Nightclub/Couch Front.png" id="9_qmixw"]
+[ext_resource type="Texture2D" uid="uid://b1xy13o24mabh" path="res://Assets/Object PNG_s/Halil_s Nightclub/Bar Top Panel 1.png" id="11_8ao6f"]
+[ext_resource type="Texture2D" uid="uid://bjhtarv72jlni" path="res://Assets/Object PNG_s/Halil_s Nightclub/Dj Desk Sides.png" id="11_jwrs2"]
+[ext_resource type="Texture2D" uid="uid://1cd24yf6x5t7" path="res://Assets/Object PNG_s/Halil_s Nightclub/Couch Sitting Side Top.png" id="11_t3583"]
+[ext_resource type="Texture2D" uid="uid://cno1s32emxoll" path="res://Assets/Object PNG_s/Halil_s Nightclub/Dj Desk Front.png" id="12_1k0yt"]
+[ext_resource type="Texture2D" uid="uid://dg847dk7b8vro" path="res://Assets/Object PNG_s/Halil_s Nightclub/Bar Front Panel.png" id="12_6l4tw"]
+[ext_resource type="Texture2D" uid="uid://bseannqqd1cyo" path="res://Assets/Object PNG_s/Halil_s Nightclub/Stage Front Side.png" id="13_clpsx"]
+[ext_resource type="Texture2D" uid="uid://djwwf4hcnwv1r" path="res://Assets/Object PNG_s/Halil_s Nightclub/Bar Side Panel.png" id="13_p40hg"]
+[ext_resource type="Texture2D" uid="uid://dydcnp367rk2s" path="res://Assets/Object PNG_s/Halil_s Nightclub/Couch Sitting Front.png" id="14_gvv1w"]
+[ext_resource type="Texture2D" uid="uid://okwbgtttobr2" path="res://Assets/Object PNG_s/Halil_s Nightclub/Bar Top Panel 2.png" id="14_ib43x"]
+[ext_resource type="Texture2D" uid="uid://bttum3s7sialy" path="res://Assets/Object PNG_s/Halil_s Nightclub/Stage Top Side.png" id="14_mkxmc"]
+[ext_resource type="Texture2D" uid="uid://cge5sqedh4aro" path="res://Assets/Object PNG_s/Halil_s Nightclub/Stage Side.png" id="15_7bl5g"]
+[ext_resource type="Texture2D" uid="uid://b1sewtbysuo5w" path="res://Assets/Object PNG_s/Halil_s Nightclub/Mini Table.png" id="20_wsfwu"]
+[ext_resource type="Texture2D" uid="uid://2q1p6qv1q63n" path="res://Assets/Object PNG_s/Halil_s Nightclub/Mini Table Sides.png" id="21_nw1au"]
+[ext_resource type="Texture2D" uid="uid://cb53lblb2pypp" path="res://Assets/Object PNG_s/Halil_s Nightclub/Bar Shelf Front.png" id="22_7bl5g"]
+[ext_resource type="Texture2D" uid="uid://ucskp45mlcaf" path="res://Assets/Object PNG_s/Halil_s Nightclub/Mini Table Legs.png" id="22_nw1au"]
+[ext_resource type="Texture2D" uid="uid://c24mnrw8x2upx" path="res://Assets/Object PNG_s/Halil_s Nightclub/Bar Shelf Side.png" id="23_nnjh1"]
+[ext_resource type="Texture2D" uid="uid://bk1dk0tm4u51o" path="res://Assets/Object PNG_s/Halil_s Nightclub/Mini Seat.png" id="24_nnjh1"]
+[ext_resource type="Texture2D" uid="uid://dck5tvakt20t6" path="res://Assets/Object PNG_s/Halil_s Nightclub/Mini Seat Side.png" id="25_le6ja"]
+[ext_resource type="Texture2D" uid="uid://bvkn2rdatdpmt" path="res://Assets/Object PNG_s/Halil_s Nightclub/Mini Seat Legs.png" id="26_hka4o"]
+[ext_resource type="Texture2D" uid="uid://djb1h12kpui4i" path="res://Assets/Object PNG_s/Halil_s Nightclub/Shadows 1.png" id="30_gkp86"]
+[ext_resource type="Script" uid="uid://bei8jq1x4s67s" path="res://ShadowAnimation.gd" id="31_2h7bj"]
+[ext_resource type="Texture2D" uid="uid://c3471dc0drg8e" path="res://Assets/Object PNG_s/Halil_s Nightclub/Dj Shadow.png" id="31_5uti7"]
+[ext_resource type="Texture2D" uid="uid://bslbtgri5b4pp" path="res://Assets/Object PNG_s/Halil_s Nightclub/Shadow 2.png" id="31_gp8r6"]
+[ext_resource type="Texture2D" uid="uid://bpg340kefk72l" path="res://Assets/Object PNG_s/Halil_s Nightclub/Shadow 3.png" id="32_qmab7"]
+[ext_resource type="Texture2D" uid="uid://d4afa5pcm4wg4" path="res://Assets/Object PNG_s/Halil_s Nightclub/Shadow 4.png" id="33_klkfm"]
+[ext_resource type="Texture2D" uid="uid://b50rubk357nw2" path="res://Assets/Object PNG_s/Halil_s Nightclub/Shadows Side Way1.png" id="42_r18ae"]
+[ext_resource type="Texture2D" uid="uid://c70ecix52ui36" path="res://Assets/Character PNG_s/Bar Keep.png" id="42_vsh8x"]
+[ext_resource type="Texture2D" uid="uid://cu6mbyr8ll1pj" path="res://Assets/Object PNG_s/Halil_s Nightclub/Shadows Side With Hands2.png" id="43_ikkkg"]
+[ext_resource type="Texture2D" uid="uid://cyanyagd50pbw" path="res://Assets/Object PNG_s/Halil_s Nightclub/Shadows Side With Hands1.png" id="44_gpm5j"]
+[ext_resource type="Texture2D" uid="uid://c6m43ue7siq2a" path="res://Assets/Object PNG_s/Halil_s Nightclub/Shadows Side Way2.png" id="45_neipc"]
+[ext_resource type="Texture2D" uid="uid://keqxlcpjejyo" path="res://Assets/Object PNG_s/Halil_s Nightclub/Shadows Sitting.png" id="46_gpm5j"]
+[ext_resource type="Texture2D" uid="uid://ciaix64gkv1fw" path="res://Assets/Object PNG_s/Halil_s Nightclub/Nightclub Lights.png" id="47_neipc"]
+[ext_resource type="Texture2D" uid="uid://cpybqv1psyd8y" path="res://Assets/Object PNG_s/Halil_s Nightclub/Drinks.png" id="56_2njqo"]
+[ext_resource type="Script" uid="uid://hk3xsbj1tb3v" path="res://Drinks.gd" id="56_w4r64"]
+[ext_resource type="Texture2D" uid="uid://bgjchisdvxmom" path="res://Assets/Character PNG_s/Halil Sitting.png" id="58_v353o"]
+[ext_resource type="Script" uid="uid://c1hivt0fuu477" path="res://PixelArtSprites3D.gd" id="60_w4nmx"]
+[ext_resource type="Shader" uid="uid://clsb1at5bex63" path="res://PixelArt3D.gdshader" id="61_orpo8"]
+[ext_resource type="Script" uid="uid://bju1gpvqfjicb" path="res://InteractableObject.gd" id="63_orpo8"]
+[ext_resource type="Texture2D" uid="uid://ckbj6qagnyktk" path="res://Assets/Character PNG_s/Security.png" id="63_vsh8x"]
+[ext_resource type="Script" uid="uid://co5bikopyv0re" path="res://FlagSwitch.gd" id="64_3ab8t"]
+[ext_resource type="Script" uid="uid://ccebt1on4gp7c" path="res://TargetNPC.gd" id="64_bewav"]
+[ext_resource type="Texture2D" uid="uid://b0vx3s8svmdt1" path="res://Assets/Object PNG_s/Halil_s Nightclub/Uyutma Tozu.png" id="65_4hauy"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_keqyc"]
+height = 4.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p4fb5"]
+atlas = ExtResource("3_hynvq")
+region = Rect2(0, 0, 31, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ifp85"]
+atlas = ExtResource("4_w4r64")
+region = Rect2(0, 0, 50, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qoluu"]
+atlas = ExtResource("4_w4r64")
+region = Rect2(50, 0, 50, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ryuog"]
+atlas = ExtResource("4_w4r64")
+region = Rect2(100, 0, 50, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oh8jx"]
+atlas = ExtResource("4_w4r64")
+region = Rect2(150, 0, 50, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w14cx"]
+atlas = ExtResource("4_w4r64")
+region = Rect2(200, 0, 50, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fv8hv"]
+atlas = ExtResource("4_w4r64")
+region = Rect2(250, 0, 50, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fi0eb"]
+atlas = ExtResource("4_w4r64")
+region = Rect2(300, 0, 50, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bpmto"]
+atlas = ExtResource("4_w4r64")
+region = Rect2(350, 0, 50, 101)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ckh1k"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p4fb5")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ifp85")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qoluu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ryuog")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oh8jx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w14cx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fv8hv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fi0eb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bpmto")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_skb7t"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yopgy"]
+albedo_color = Color(0, 1, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bc2c3"]
+albedo_color = Color(0, 1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1ycxb"]
+albedo_color = Color(1, 0, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4bby3"]
+albedo_color = Color(1, 1, 0, 1)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bc2c3"]
+radius = 0.36767578
+height = 1.920166
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4bby3"]
+size = Vector3(1.4536743, 2.0610352, 1.4540405)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gkp86"]
+atlas = ExtResource("30_gkp86")
+region = Rect2(0, 0, 100, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2h7bj"]
+atlas = ExtResource("30_gkp86")
+region = Rect2(100, 0, 100, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r4fx6"]
+atlas = ExtResource("30_gkp86")
+region = Rect2(200, 0, 100, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gp8r6"]
+atlas = ExtResource("30_gkp86")
+region = Rect2(300, 0, 100, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j2orp"]
+atlas = ExtResource("31_5uti7")
+region = Rect2(0, 0, 50, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ikkkg"]
+atlas = ExtResource("31_5uti7")
+region = Rect2(50, 0, 50, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gpm5j"]
+atlas = ExtResource("31_5uti7")
+region = Rect2(100, 0, 50, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_neipc"]
+atlas = ExtResource("31_5uti7")
+region = Rect2(150, 0, 50, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eq8nj"]
+atlas = ExtResource("31_gp8r6")
+region = Rect2(0, 0, 100, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_21qu4"]
+atlas = ExtResource("31_gp8r6")
+region = Rect2(100, 0, 100, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_klkfm"]
+atlas = ExtResource("31_gp8r6")
+region = Rect2(200, 0, 100, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5uti7"]
+atlas = ExtResource("31_gp8r6")
+region = Rect2(300, 0, 100, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wf5qj"]
+atlas = ExtResource("32_qmab7")
+region = Rect2(0, 0, 100, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6pslx"]
+atlas = ExtResource("32_qmab7")
+region = Rect2(100, 0, 100, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hynvq"]
+atlas = ExtResource("32_qmab7")
+region = Rect2(200, 0, 100, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w4r64"]
+atlas = ExtResource("32_qmab7")
+region = Rect2(300, 0, 100, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2njqo"]
+atlas = ExtResource("33_klkfm")
+region = Rect2(0, 0, 100, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v353o"]
+atlas = ExtResource("33_klkfm")
+region = Rect2(100, 0, 100, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r18ae"]
+atlas = ExtResource("33_klkfm")
+region = Rect2(200, 0, 100, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rgdfi"]
+atlas = ExtResource("33_klkfm")
+region = Rect2(300, 0, 100, 150)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bc2c3"]
+animations = [{
+"frames": [{
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_gkp86")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_2h7bj")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_r4fx6")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_gp8r6")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j2orp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ikkkg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gpm5j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_neipc")
+}],
+"loop": 1,
+"name": &"default0",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eq8nj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_21qu4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_klkfm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5uti7")
+}],
+"loop": 1,
+"name": &"default2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wf5qj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6pslx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hynvq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w4r64")
+}],
+"loop": 1,
+"name": &"default3",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2njqo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v353o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r18ae")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rgdfi")
+}],
+"loop": 1,
+"name": &"default4",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4hauy"]
+atlas = ExtResource("42_vsh8x")
+region = Rect2(44, 0, 42, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x2n1o"]
+atlas = ExtResource("42_vsh8x")
+region = Rect2(0, 0, 42, 112)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_skb7t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4hauy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x2n1o")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nlq25"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bc2c3"]
+size = Vector3(5.9224854, 2.5114746, 2.2827148)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h7yai"]
+albedo_color = Color(0, 1, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h7yai"]
+size = Vector3(2.8242188, 1, 4.9849243)
+
+[sub_resource type="Curve3D" id="Curve3D_qabd1"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -0.27443027, 0, 0.32340813, 0, 0, 0, 0, 0, 0, 4.134639, 0, 1.1955602, 0, 0, 0, 0, 0, 0, 9.919023, 0, 1.9571786, 0, 0, 0, 0, 0, 0, 14.543488, 0, 0.8041227, 0, 0, 0, 0, 0, 0, 17.565876, 0, 1.6044986, 0, 0, 0, 0, 0, 0, 20.971977, 0, 3.4321804, 0, 0, 0, 0, 0, 0, 27.262096, 0, 2.7497702, 0, 0, 0, 0, 0, 0, 33.034775, 0, 0.9505439, 0, 0, 0, 0, 0, 0, 39.26429, 0, 3.001501, 0, 0, 0, 0, 0, 0, 43.214176, 0, 3.539065),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 10
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6rq4e"]
+atlas = ExtResource("63_vsh8x")
+region = Rect2(0, 0, 36, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g0m8f"]
+atlas = ExtResource("63_vsh8x")
+region = Rect2(36, 0, 36, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nla2s"]
+atlas = ExtResource("63_vsh8x")
+region = Rect2(72, 0, 36, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0mplh"]
+atlas = ExtResource("63_vsh8x")
+region = Rect2(108, 0, 36, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_16fam"]
+atlas = ExtResource("63_vsh8x")
+region = Rect2(144, 0, 36, 112)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gxqjq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6rq4e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g0m8f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nla2s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0mplh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_16fam")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5bnra"]
+size = Vector3(1.3676758, 1, 4.7523804)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jqqwx"]
+size = Vector3(1.3603516, 3.249878, 4.0961304)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bru5l"]
+size = Vector3(1.3554688, 1, 2.4528809)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_orpo8"]
+size = Vector3(2.8363647, 2.1948242, 2.7939148)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d3ryr"]
+size = Vector3(3.2336426, 2.4121094, 3.4005127)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_44ukr"]
+size = Vector3(1.1338501, 1, 3.2385254)
+
+[node name="Halil\'s NightClub" type="Node3D" unique_id=331569784]
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=983910651 node_paths=PackedStringArray("path_follow_ref", "sprite_3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.712591, 2.1342258, 2.680218)
+script = ExtResource("1_qabd1")
+path_follow_ref = NodePath("../Path3D/PathFollow3D")
+sprite_3d = NodePath("AnimatedSprite3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=539158347]
+shape = SubResource("CapsuleShape3D_keqyc")
+debug_color = Color(0.4543401, 0.52611536, 0.7480006, 0.41960785)
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="CharacterBody3D" unique_id=1225517177]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_ckh1k")
+animation = &"idle"
+
+[node name="PlayerInteraction" type="Node3D" parent="CharacterBody3D" unique_id=858800490 node_paths=PackedStringArray("interact_area")]
+script = ExtResource("4_aro7c")
+interact_area = NodePath("InteractArea")
+metadata/_custom_type_script = "uid://blfcrj5kghwau"
+
+[node name="InteractArea" type="Area3D" parent="CharacterBody3D/PlayerInteraction" unique_id=409409194]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D/PlayerInteraction/InteractArea" unique_id=494182796]
+shape = SubResource("BoxShape3D_skb7t")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=845640093]
+transform = Transform3D(0.98444116, -0.170244, 0.04350413, 0.15806527, 0.9661357, 0.20395394, -0.07675283, -0.19390415, 0.9780134, 1.295157, 13.602575, 6.7688036)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=453479738 node_paths=PackedStringArray("player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.63978, 3.455, 9.08787)
+top_level = true
+script = ExtResource("4_7artc")
+player = NodePath("../CharacterBody3D")
+min_x = -17.651
+max_x = 38.447
+
+[node name="Ana Mekan" type="Node3D" parent="." unique_id=2030345729]
+
+[node name="Ana Mekan Tavan" type="Node3D" parent="Ana Mekan" unique_id=1005234723]
+
+[node name="Tavan Objectholder" type="CSGBox3D" parent="Ana Mekan/Ana Mekan Tavan" unique_id=1286110394]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
+visible = false
+use_collision = true
+size = Vector3(40, 0, 15)
+
+[node name="Tavan" type="Sprite3D" parent="Ana Mekan/Ana Mekan Tavan" unique_id=2095935757]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 10, 0)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("5_clpsx")
+
+[node name="Ana Mekan Zemin" type="Node3D" parent="Ana Mekan" unique_id=2120370361]
+
+[node name="Zemin Objectholder" type="CSGBox3D" parent="Ana Mekan/Ana Mekan Zemin" unique_id=492855700]
+visible = false
+use_collision = true
+size = Vector3(40, 0, 15)
+
+[node name="Zemin" type="Sprite3D" parent="Ana Mekan/Ana Mekan Zemin" unique_id=807891722]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("6_mkxmc")
+
+[node name="Ana Mekan Arka Duvar" type="Node3D" parent="Ana Mekan" unique_id=1119212683]
+
+[node name="Arka Duvar Objectholder" type="CSGBox3D" parent="Ana Mekan/Ana Mekan Arka Duvar" unique_id=1240303662]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -7.5)
+visible = false
+use_collision = true
+size = Vector3(40, 10, 0)
+
+[node name="Arka Duvar" type="Sprite3D" parent="Ana Mekan/Ana Mekan Arka Duvar" unique_id=141250269]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -7.5)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("5_nmt1r")
+
+[node name="Ana Mekan Sol Duvar" type="Node3D" parent="Ana Mekan" unique_id=1160325909]
+
+[node name="Sol Duvar Objectholder" type="CSGBox3D" parent="Ana Mekan/Ana Mekan Sol Duvar" unique_id=612866814]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 5, 0)
+visible = false
+use_collision = true
+size = Vector3(0, 10, 15)
+
+[node name="Sol Duvar" type="Sprite3D" parent="Ana Mekan/Ana Mekan Sol Duvar" unique_id=765078942]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -20, 5, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("6_ert1x")
+
+[node name="Ana Mekan Sağ Duvar" type="Node3D" parent="Ana Mekan" unique_id=811748213]
+
+[node name="Sağ Duvar Objectholder" type="CSGBox3D" parent="Ana Mekan/Ana Mekan Sağ Duvar" unique_id=1086633259]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 5, -3.75)
+visible = false
+use_collision = true
+size = Vector3(1, 10, 7.5)
+
+[node name="Sağ Duvar Objectholder2" type="CSGBox3D" parent="Ana Mekan/Ana Mekan Sağ Duvar" unique_id=246215956]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 5, 5.063)
+visible = false
+use_collision = true
+size = Vector3(1, 10, 4.875)
+
+[node name="Sağ Duvar Objectholder3" type="CSGBox3D" parent="Ana Mekan/Ana Mekan Sağ Duvar" unique_id=1418751846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 0, 1.313)
+visible = false
+use_collision = true
+size = Vector3(1, 0, 2.625)
+
+[node name="Sağ Duvar Objectholder4" type="CSGBox3D" parent="Ana Mekan/Ana Mekan Sağ Duvar" unique_id=250108020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 7.688, 1.313)
+visible = false
+use_collision = true
+size = Vector3(1, 4.625, 2.625)
+
+[node name="Sol Duvar" type="Sprite3D" parent="Ana Mekan/Ana Mekan Sağ Duvar" unique_id=823684428]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 21, 5, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("5_t3583")
+
+[node name="Sağ Duvar" type="Sprite3D" parent="Ana Mekan/Ana Mekan Sağ Duvar" unique_id=75443255]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 20, 5, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("5_t3583")
+
+[node name="Duvar Yan" type="Sprite3D" parent="Ana Mekan/Ana Mekan Sağ Duvar" unique_id=1300594748]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 20.5, 5, 7.5)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("6_ug5bt")
+
+[node name="Kapı Alt" type="Sprite3D" parent="Ana Mekan/Ana Mekan Sağ Duvar" unique_id=1296532146]
+transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106855e-15, 20.5, 0, 1.313)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("7_nmt1r")
+
+[node name="Kapı Üst" type="Sprite3D" parent="Ana Mekan/Ana Mekan Sağ Duvar" unique_id=338050252]
+transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106855e-15, 20.5, 5.375, 1.313)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("7_nmt1r")
+
+[node name="Kapı Yan2" type="Sprite3D" parent="Ana Mekan/Ana Mekan Sağ Duvar" unique_id=1220920031]
+transform = Transform3D(-4.371139e-08, -1, -8.351872e-23, 1, -4.371139e-08, 0, 0, 1.6703743e-22, 1, 20.5, 2.688, 2.626)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("8_vgnkg")
+
+[node name="Kapı Yan" type="Sprite3D" parent="Ana Mekan/Ana Mekan Sağ Duvar" unique_id=691244220]
+transform = Transform3D(-4.371139e-08, -1, -8.351872e-23, 1, -4.371139e-08, 0, 0, 1.6703743e-22, 1, 20.5, 2.688, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("8_vgnkg")
+
+[node name="Sahne" type="Node3D" parent="Ana Mekan" unique_id=389004797]
+
+[node name="Dj Desk Left Side" type="Sprite3D" parent="Ana Mekan/Sahne" unique_id=360922640]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.5, 2.817, -5)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("11_jwrs2")
+
+[node name="Dj Desk Right Side" type="Sprite3D" parent="Ana Mekan/Sahne" unique_id=992110732]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.5, 2.817, -5)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("11_jwrs2")
+
+[node name="Dj Desk Front" type="Sprite3D" parent="Ana Mekan/Sahne" unique_id=1751009469]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.817, -3.5)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("12_1k0yt")
+
+[node name="Stage Ön" type="Sprite3D" parent="Ana Mekan/Sahne" unique_id=1207398505]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, -1.5)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("13_clpsx")
+
+[node name="Stage Üst" type="Sprite3D" parent="Ana Mekan/Sahne" unique_id=1075365806]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1.5, -4.5)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("14_mkxmc")
+
+[node name="Stage Sağ Yan" type="Sprite3D" parent="Ana Mekan/Sahne" unique_id=1231635468]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.5, 0.75, -4.5)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("15_7bl5g")
+
+[node name="Stage Sol Yan" type="Sprite3D" parent="Ana Mekan/Sahne" unique_id=796521297]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.5, 0.75, -4.5)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("15_7bl5g")
+
+[node name="Sahne Objectholder" type="CSGBox3D" parent="Ana Mekan/Sahne" unique_id=1258510179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, -4.5)
+visible = false
+use_collision = true
+size = Vector3(15, 1.5, 6)
+material = SubResource("StandardMaterial3D_yopgy")
+
+[node name="Dj Masası Ön" type="CSGBox3D" parent="Ana Mekan/Sahne" unique_id=1018873938]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.817, -4)
+visible = false
+use_collision = true
+size = Vector3(5, 2.5, 1)
+material = SubResource("StandardMaterial3D_bc2c3")
+
+[node name="Dj Masası Sağ Yan" type="CSGBox3D" parent="Ana Mekan/Sahne" unique_id=895109549]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2.817, -5.5)
+visible = false
+use_collision = true
+size = Vector3(1, 2.5, 2)
+material = SubResource("StandardMaterial3D_bc2c3")
+
+[node name="Dj Masası Sol Yan" type="CSGBox3D" parent="Ana Mekan/Sahne" unique_id=1921462996]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.817, -5.5)
+visible = false
+use_collision = true
+size = Vector3(1, 2.5, 2)
+material = SubResource("StandardMaterial3D_bc2c3")
+
+[node name="Bar" type="Node3D" parent="Ana Mekan" unique_id=1371568922]
+
+[node name="Bar Ön" type="CSGBox3D" parent="Ana Mekan/Bar" unique_id=259475258]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 1.25, 3)
+visible = false
+use_collision = true
+size = Vector3(4, 2.5, 1.5)
+material = SubResource("StandardMaterial3D_1ycxb")
+
+[node name="Bar Yan" type="CSGBox3D" parent="Ana Mekan/Bar" unique_id=1040391333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.75, 1.25, -2.625)
+visible = false
+use_collision = true
+size = Vector3(1.5, 2.5, 9.75)
+material = SubResource("StandardMaterial3D_1ycxb")
+
+[node name="Bar Üst1" type="Sprite3D" parent="Ana Mekan/Bar" unique_id=1954946373]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -18, 2.5, 3)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("11_8ao6f")
+
+[node name="Bar Ön2" type="Sprite3D" parent="Ana Mekan/Bar" unique_id=1005939982]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 1.25, 3.75)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("12_6l4tw")
+
+[node name="Bar Yan2" type="Sprite3D" parent="Ana Mekan/Bar" unique_id=2029058620]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -16, 1.25, -1.874813)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("13_p40hg")
+
+[node name="Bar Üst2" type="Sprite3D" parent="Ana Mekan/Bar" unique_id=432630216]
+transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106855e-15, -16.75, 2.5, -2.625)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("14_ib43x")
+
+[node name="Vitrin Yan" type="Sprite3D" parent="Ana Mekan/Bar" unique_id=1076641102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.5, 3.6195724, 1.4328368)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("23_nnjh1")
+
+[node name="Vitrin Ön" type="Sprite3D" parent="Ana Mekan/Bar" unique_id=1594729885]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19, 3.6195724, -2.5585706)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("22_7bl5g")
+
+[node name="Vitrin" type="CSGBox3D" parent="Ana Mekan/Bar" unique_id=1367872490]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.5, 3.6195724, -2.5585706)
+visible = false
+size = Vector3(1, 4, 8)
+material = SubResource("StandardMaterial3D_4bby3")
+
+[node name="Mini Seat" type="Node3D" parent="Ana Mekan" unique_id=554934617]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.732, 1.5, 2.736858)
+
+[node name="Mini Seat Top" type="Sprite3D" parent="Ana Mekan/Mini Seat" unique_id=1498848825]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("24_nnjh1")
+
+[node name="Mini Seat Side" type="Sprite3D" parent="Ana Mekan/Mini Seat" unique_id=1345334947]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.031, 0.312)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25_le6ja")
+
+[node name="Mini Seat Side2" type="Sprite3D" parent="Ana Mekan/Mini Seat" unique_id=1269653483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.031, -0.312)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25_le6ja")
+
+[node name="Mini Seat Side3" type="Sprite3D" parent="Ana Mekan/Mini Seat" unique_id=630906060]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.312, -0.031, 0)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25_le6ja")
+
+[node name="Mini Seat Side4" type="Sprite3D" parent="Ana Mekan/Mini Seat" unique_id=1840078125]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.312, -0.031, 0)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25_le6ja")
+
+[node name="Mini Seat Legs" type="Sprite3D" parent="Ana Mekan/Mini Seat" unique_id=100995306]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.00012779236, -0.75, 0)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("26_hka4o")
+
+[node name="Mini Seat Legs2" type="Sprite3D" parent="Ana Mekan/Mini Seat" unique_id=1317875486]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00012779236, -0.75, 0)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("26_hka4o")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Ana Mekan/Mini Seat" unique_id=1764670326]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ana Mekan/Mini Seat/StaticBody3D" unique_id=1849411547]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6031494, 0)
+shape = SubResource("CapsuleShape3D_bc2c3")
+
+[node name="Mini Seat7" type="Node3D" parent="Ana Mekan" unique_id=728130067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.884884, 1.5, 4.684712)
+
+[node name="Mini Seat Top" type="Sprite3D" parent="Ana Mekan/Mini Seat7" unique_id=1496451780]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("24_nnjh1")
+
+[node name="Mini Seat Side" type="Sprite3D" parent="Ana Mekan/Mini Seat7" unique_id=1046835485]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.031, 0.312)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25_le6ja")
+
+[node name="Mini Seat Side2" type="Sprite3D" parent="Ana Mekan/Mini Seat7" unique_id=1012502266]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.031, -0.312)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25_le6ja")
+
+[node name="Mini Seat Side3" type="Sprite3D" parent="Ana Mekan/Mini Seat7" unique_id=278553198]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.312, -0.031, 0)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25_le6ja")
+
+[node name="Mini Seat Side4" type="Sprite3D" parent="Ana Mekan/Mini Seat7" unique_id=1976059340]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.312, -0.031, 0)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25_le6ja")
+
+[node name="Mini Seat Legs" type="Sprite3D" parent="Ana Mekan/Mini Seat7" unique_id=1765820909]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.00012779236, -0.75, 0)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("26_hka4o")
+
+[node name="Mini Seat Legs2" type="Sprite3D" parent="Ana Mekan/Mini Seat7" unique_id=663161889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00012779236, -0.75, 0)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("26_hka4o")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Ana Mekan/Mini Seat7" unique_id=1568874335]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ana Mekan/Mini Seat7/StaticBody3D" unique_id=1982355584]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6031494, 0)
+shape = SubResource("CapsuleShape3D_bc2c3")
+
+[node name="Mini Seat8" type="Node3D" parent="Ana Mekan" unique_id=1326032795]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.915962, 1.5, 4.684712)
+
+[node name="Mini Seat Top" type="Sprite3D" parent="Ana Mekan/Mini Seat8" unique_id=1834963176]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("24_nnjh1")
+
+[node name="Mini Seat Side" type="Sprite3D" parent="Ana Mekan/Mini Seat8" unique_id=726543845]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.031, 0.312)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25_le6ja")
+
+[node name="Mini Seat Side2" type="Sprite3D" parent="Ana Mekan/Mini Seat8" unique_id=1799644191]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.031, -0.312)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25_le6ja")
+
+[node name="Mini Seat Side3" type="Sprite3D" parent="Ana Mekan/Mini Seat8" unique_id=1819321740]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.312, -0.031, 0)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25_le6ja")
+
+[node name="Mini Seat Side4" type="Sprite3D" parent="Ana Mekan/Mini Seat8" unique_id=1317612005]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.312, -0.031, 0)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25_le6ja")
+
+[node name="Mini Seat Legs" type="Sprite3D" parent="Ana Mekan/Mini Seat8" unique_id=762982377]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.00012779236, -0.75, 0)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("26_hka4o")
+
+[node name="Mini Seat Legs2" type="Sprite3D" parent="Ana Mekan/Mini Seat8" unique_id=448295205]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00012779236, -0.75, 0)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("26_hka4o")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Ana Mekan/Mini Seat8" unique_id=1078616365]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ana Mekan/Mini Seat8/StaticBody3D" unique_id=1175162372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6031494, 0)
+shape = SubResource("CapsuleShape3D_bc2c3")
+
+[node name="Mini Seat2" type="Node3D" parent="Ana Mekan" unique_id=1953811882]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.732, 1.5, 0.7738428)
+
+[node name="Mini Seat Top" type="Sprite3D" parent="Ana Mekan/Mini Seat2" unique_id=2116707517]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("24_nnjh1")
+
+[node name="Mini Seat Side" type="Sprite3D" parent="Ana Mekan/Mini Seat2" unique_id=731025155]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.031, 0.312)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25_le6ja")
+
+[node name="Mini Seat Side2" type="Sprite3D" parent="Ana Mekan/Mini Seat2" unique_id=530785748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.031, -0.312)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25_le6ja")
+
+[node name="Mini Seat Side3" type="Sprite3D" parent="Ana Mekan/Mini Seat2" unique_id=232034077]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.312, -0.031, 0)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25_le6ja")
+
+[node name="Mini Seat Side4" type="Sprite3D" parent="Ana Mekan/Mini Seat2" unique_id=1619308836]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.312, -0.031, 0)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25_le6ja")
+
+[node name="Mini Seat Legs" type="Sprite3D" parent="Ana Mekan/Mini Seat2" unique_id=2073006702]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.00012779236, -0.75, 0)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("26_hka4o")
+
+[node name="Mini Seat Legs2" type="Sprite3D" parent="Ana Mekan/Mini Seat2" unique_id=504885667]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00012779236, -0.75, 0)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("26_hka4o")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Ana Mekan/Mini Seat2" unique_id=1380757155]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ana Mekan/Mini Seat2/StaticBody3D" unique_id=985470856]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6031494, 0)
+shape = SubResource("CapsuleShape3D_bc2c3")
+
+[node name="Mini Seat3" type="Node3D" parent="Ana Mekan" unique_id=2000989159]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.732, 1.5, -1.2362804)
+
+[node name="Mini Seat Top" type="Sprite3D" parent="Ana Mekan/Mini Seat3" unique_id=1206070726]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("24_nnjh1")
+
+[node name="Mini Seat Side" type="Sprite3D" parent="Ana Mekan/Mini Seat3" unique_id=286009306]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.031, 0.312)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25_le6ja")
+
+[node name="Mini Seat Side2" type="Sprite3D" parent="Ana Mekan/Mini Seat3" unique_id=87631104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.031, -0.312)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25_le6ja")
+
+[node name="Mini Seat Side3" type="Sprite3D" parent="Ana Mekan/Mini Seat3" unique_id=563961232]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.312, -0.031, 0)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25_le6ja")
+
+[node name="Mini Seat Side4" type="Sprite3D" parent="Ana Mekan/Mini Seat3" unique_id=1415594828]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.312, -0.031, 0)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25_le6ja")
+
+[node name="Mini Seat Legs" type="Sprite3D" parent="Ana Mekan/Mini Seat3" unique_id=1447487273]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.00012779236, -0.75, 0)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("26_hka4o")
+
+[node name="Mini Seat Legs2" type="Sprite3D" parent="Ana Mekan/Mini Seat3" unique_id=1057288338]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00012779236, -0.75, 0)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("26_hka4o")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Ana Mekan/Mini Seat3" unique_id=654931378]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ana Mekan/Mini Seat3/StaticBody3D" unique_id=25585742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6031494, 0)
+shape = SubResource("CapsuleShape3D_bc2c3")
+
+[node name="Mini Seat4" type="Node3D" parent="Ana Mekan" unique_id=1378698453]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.732, 1.5, -3.3135571)
+
+[node name="Mini Seat Top" type="Sprite3D" parent="Ana Mekan/Mini Seat4" unique_id=988583080]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("24_nnjh1")
+
+[node name="Mini Seat Side" type="Sprite3D" parent="Ana Mekan/Mini Seat4" unique_id=102783999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.031, 0.312)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25_le6ja")
+
+[node name="Mini Seat Side2" type="Sprite3D" parent="Ana Mekan/Mini Seat4" unique_id=72732566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.031, -0.312)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25_le6ja")
+
+[node name="Mini Seat Side3" type="Sprite3D" parent="Ana Mekan/Mini Seat4" unique_id=601457396]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.312, -0.031, 0)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25_le6ja")
+
+[node name="Mini Seat Side4" type="Sprite3D" parent="Ana Mekan/Mini Seat4" unique_id=430365769]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.312, -0.031, 0)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25_le6ja")
+
+[node name="Mini Seat Legs" type="Sprite3D" parent="Ana Mekan/Mini Seat4" unique_id=983312219]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.00012779236, -0.75, 0)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("26_hka4o")
+
+[node name="Mini Seat Legs2" type="Sprite3D" parent="Ana Mekan/Mini Seat4" unique_id=2138673024]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00012779236, -0.75, 0)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("26_hka4o")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Ana Mekan/Mini Seat4" unique_id=431649187]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ana Mekan/Mini Seat4/StaticBody3D" unique_id=536238678]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6031494, 0)
+shape = SubResource("CapsuleShape3D_bc2c3")
+
+[node name="Mini Seat5" type="Node3D" parent="Ana Mekan" unique_id=1444483874]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.732, 1.5, -5.0639243)
+
+[node name="Mini Seat Top" type="Sprite3D" parent="Ana Mekan/Mini Seat5" unique_id=1095464758]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("24_nnjh1")
+
+[node name="Mini Seat Side" type="Sprite3D" parent="Ana Mekan/Mini Seat5" unique_id=840245568]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.031, 0.312)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25_le6ja")
+
+[node name="Mini Seat Side2" type="Sprite3D" parent="Ana Mekan/Mini Seat5" unique_id=1115304370]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.031, -0.312)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25_le6ja")
+
+[node name="Mini Seat Side3" type="Sprite3D" parent="Ana Mekan/Mini Seat5" unique_id=659305485]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.312, -0.031, 0)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25_le6ja")
+
+[node name="Mini Seat Side4" type="Sprite3D" parent="Ana Mekan/Mini Seat5" unique_id=131289540]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.312, -0.031, 0)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25_le6ja")
+
+[node name="Mini Seat Legs" type="Sprite3D" parent="Ana Mekan/Mini Seat5" unique_id=776739680]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.00012779236, -0.75, 0)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("26_hka4o")
+
+[node name="Mini Seat Legs2" type="Sprite3D" parent="Ana Mekan/Mini Seat5" unique_id=1882642377]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00012779236, -0.75, 0)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("26_hka4o")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Ana Mekan/Mini Seat5" unique_id=1351904604]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ana Mekan/Mini Seat5/StaticBody3D" unique_id=1203878241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6031494, 0)
+shape = SubResource("CapsuleShape3D_bc2c3")
+
+[node name="Mini Seat6" type="Node3D" parent="Ana Mekan" unique_id=2074074631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.732, 1.5, -6.781203)
+
+[node name="Mini Seat Top" type="Sprite3D" parent="Ana Mekan/Mini Seat6" unique_id=127435939]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("24_nnjh1")
+
+[node name="Mini Seat Side" type="Sprite3D" parent="Ana Mekan/Mini Seat6" unique_id=1246235771]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.031, 0.312)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25_le6ja")
+
+[node name="Mini Seat Side2" type="Sprite3D" parent="Ana Mekan/Mini Seat6" unique_id=1807654696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.031, -0.312)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25_le6ja")
+
+[node name="Mini Seat Side3" type="Sprite3D" parent="Ana Mekan/Mini Seat6" unique_id=1636647435]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.312, -0.031, 0)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25_le6ja")
+
+[node name="Mini Seat Side4" type="Sprite3D" parent="Ana Mekan/Mini Seat6" unique_id=448620408]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.312, -0.031, 0)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25_le6ja")
+
+[node name="Mini Seat Legs" type="Sprite3D" parent="Ana Mekan/Mini Seat6" unique_id=1746214457]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.00012779236, -0.75, 0)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("26_hka4o")
+
+[node name="Mini Seat Legs2" type="Sprite3D" parent="Ana Mekan/Mini Seat6" unique_id=578132410]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00012779236, -0.75, 0)
+pixel_size = 0.0312
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("26_hka4o")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Ana Mekan/Mini Seat6" unique_id=1849345681]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ana Mekan/Mini Seat6/StaticBody3D" unique_id=916157925]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6031494, 0)
+shape = SubResource("CapsuleShape3D_bc2c3")
+
+[node name="Vip Mini Table2" type="Node3D" parent="Ana Mekan" unique_id=514149606]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.1729913, 0, 2.6436)
+
+[node name="Table Top" type="Sprite3D" parent="Ana Mekan/Vip Mini Table2" unique_id=1729522887]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 2, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("20_wsfwu")
+
+[node name="Table Side 1" type="Sprite3D" parent="Ana Mekan/Vip Mini Table2" unique_id=915916838]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1.969, 0.75)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="Table Leg 1" type="Sprite3D" parent="Ana Mekan/Vip Mini Table2" unique_id=660837699]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("22_nw1au")
+
+[node name="Table Leg 2" type="Sprite3D" parent="Ana Mekan/Vip Mini Table2" unique_id=737294096]
+transform = Transform3D(1.9106853e-15, -4.3711385e-08, 0.9999999, 0, 0.9999999, 4.3711385e-08, -0.99999994, 0, 1.9106853e-15, 0, 1.0000001, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("22_nw1au")
+
+[node name="Table Side 2" type="Sprite3D" parent="Ana Mekan/Vip Mini Table2" unique_id=1264663776]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1.969, -0.75)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="Table Side 3" type="Sprite3D" parent="Ana Mekan/Vip Mini Table2" unique_id=173802922]
+transform = Transform3D(-4.371139e-08, 0, 0.99999994, 0, 0.99999994, 0, -1, 0, -4.3711385e-08, 0.75, 1.969, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="Table Side 4" type="Sprite3D" parent="Ana Mekan/Vip Mini Table2" unique_id=1631994065]
+transform = Transform3D(-4.371139e-08, 0, 0.99999994, 0, 0.99999994, 0, -1, 0, -4.3711385e-08, -0.75, 1.969, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Ana Mekan/Vip Mini Table2" unique_id=165827701]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ana Mekan/Vip Mini Table2/StaticBody3D" unique_id=340263956]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011871338, 1.0323486, 0.07852173)
+shape = SubResource("BoxShape3D_4bby3")
+
+[node name="Vip Mini Table3" type="Node3D" parent="Ana Mekan" unique_id=1493428225]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.918277, 0, 5.473691)
+
+[node name="Table Top" type="Sprite3D" parent="Ana Mekan/Vip Mini Table3" unique_id=2040830536]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 2, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("20_wsfwu")
+
+[node name="Table Side 1" type="Sprite3D" parent="Ana Mekan/Vip Mini Table3" unique_id=1430518350]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1.969, 0.75)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="Table Leg 1" type="Sprite3D" parent="Ana Mekan/Vip Mini Table3" unique_id=1244086653]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("22_nw1au")
+
+[node name="Table Leg 2" type="Sprite3D" parent="Ana Mekan/Vip Mini Table3" unique_id=306754846]
+transform = Transform3D(1.9106853e-15, -4.3711385e-08, 0.9999999, 0, 0.9999999, 4.3711385e-08, -0.99999994, 0, 1.9106853e-15, 0, 1.0000001, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("22_nw1au")
+
+[node name="Table Side 2" type="Sprite3D" parent="Ana Mekan/Vip Mini Table3" unique_id=558731563]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1.969, -0.75)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="Table Side 3" type="Sprite3D" parent="Ana Mekan/Vip Mini Table3" unique_id=1417055133]
+transform = Transform3D(-4.371139e-08, 0, 0.99999994, 0, 0.99999994, 0, -1, 0, -4.3711385e-08, 0.75, 1.969, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="Table Side 4" type="Sprite3D" parent="Ana Mekan/Vip Mini Table3" unique_id=478890351]
+transform = Transform3D(-4.371139e-08, 0, 0.99999994, 0, 0.99999994, 0, -1, 0, -4.3711385e-08, -0.75, 1.969, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Ana Mekan/Vip Mini Table3" unique_id=466696126]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ana Mekan/Vip Mini Table3/StaticBody3D" unique_id=252152809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011871338, 1.0323486, 0.07852173)
+shape = SubResource("BoxShape3D_4bby3")
+
+[node name="Vip Mini Table4" type="Node3D" parent="Ana Mekan" unique_id=726388855]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1004312, 0, 2.5136528)
+
+[node name="Table Top" type="Sprite3D" parent="Ana Mekan/Vip Mini Table4" unique_id=1120646880]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 2, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("20_wsfwu")
+
+[node name="Table Side 1" type="Sprite3D" parent="Ana Mekan/Vip Mini Table4" unique_id=1199518091]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1.969, 0.75)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="Table Leg 1" type="Sprite3D" parent="Ana Mekan/Vip Mini Table4" unique_id=103632348]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("22_nw1au")
+
+[node name="Table Leg 2" type="Sprite3D" parent="Ana Mekan/Vip Mini Table4" unique_id=1631198386]
+transform = Transform3D(1.9106853e-15, -4.3711385e-08, 0.9999999, 0, 0.9999999, 4.3711385e-08, -0.99999994, 0, 1.9106853e-15, 0, 1.0000001, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("22_nw1au")
+
+[node name="Table Side 2" type="Sprite3D" parent="Ana Mekan/Vip Mini Table4" unique_id=971938738]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1.969, -0.75)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="Table Side 3" type="Sprite3D" parent="Ana Mekan/Vip Mini Table4" unique_id=904199544]
+transform = Transform3D(-4.371139e-08, 0, 0.99999994, 0, 0.99999994, 0, -1, 0, -4.3711385e-08, 0.75, 1.969, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="Table Side 4" type="Sprite3D" parent="Ana Mekan/Vip Mini Table4" unique_id=999010571]
+transform = Transform3D(-4.371139e-08, 0, 0.99999994, 0, 0.99999994, 0, -1, 0, -4.3711385e-08, -0.75, 1.969, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Ana Mekan/Vip Mini Table4" unique_id=484711513]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ana Mekan/Vip Mini Table4/StaticBody3D" unique_id=1226121219]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011871338, 1.0323486, 0.07852173)
+shape = SubResource("BoxShape3D_4bby3")
+
+[node name="Vip Mini Table5" type="Node3D" parent="Ana Mekan" unique_id=247363841]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2853727, 0, 5.290103)
+
+[node name="Table Top" type="Sprite3D" parent="Ana Mekan/Vip Mini Table5" unique_id=805207200]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 2, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("20_wsfwu")
+
+[node name="Table Side 1" type="Sprite3D" parent="Ana Mekan/Vip Mini Table5" unique_id=1105181304]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1.969, 0.75)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="Table Leg 1" type="Sprite3D" parent="Ana Mekan/Vip Mini Table5" unique_id=621938840]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("22_nw1au")
+
+[node name="Table Leg 2" type="Sprite3D" parent="Ana Mekan/Vip Mini Table5" unique_id=1724070578]
+transform = Transform3D(1.9106853e-15, -4.3711385e-08, 0.9999999, 0, 0.9999999, 4.3711385e-08, -0.99999994, 0, 1.9106853e-15, 0, 1.0000001, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("22_nw1au")
+
+[node name="Table Side 2" type="Sprite3D" parent="Ana Mekan/Vip Mini Table5" unique_id=1994396218]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1.969, -0.75)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="Table Side 3" type="Sprite3D" parent="Ana Mekan/Vip Mini Table5" unique_id=375233424]
+transform = Transform3D(-4.371139e-08, 0, 0.99999994, 0, 0.99999994, 0, -1, 0, -4.3711385e-08, 0.75, 1.969, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="Table Side 4" type="Sprite3D" parent="Ana Mekan/Vip Mini Table5" unique_id=428175235]
+transform = Transform3D(-4.371139e-08, 0, 0.99999994, 0, 0.99999994, 0, -1, 0, -4.3711385e-08, -0.75, 1.969, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Ana Mekan/Vip Mini Table5" unique_id=1998762429]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ana Mekan/Vip Mini Table5/StaticBody3D" unique_id=955445967]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011871338, 1.0323486, 0.07852173)
+shape = SubResource("BoxShape3D_4bby3")
+
+[node name="Vip Mini Table6" type="Node3D" parent="Ana Mekan" unique_id=730216008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.01286, 0, 1.8700151)
+
+[node name="Table Top" type="Sprite3D" parent="Ana Mekan/Vip Mini Table6" unique_id=44389093]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 2, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("20_wsfwu")
+
+[node name="Table Side 1" type="Sprite3D" parent="Ana Mekan/Vip Mini Table6" unique_id=415732140]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1.969, 0.75)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="Table Leg 1" type="Sprite3D" parent="Ana Mekan/Vip Mini Table6" unique_id=1973762010]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("22_nw1au")
+
+[node name="Table Leg 2" type="Sprite3D" parent="Ana Mekan/Vip Mini Table6" unique_id=1299188636]
+transform = Transform3D(1.9106853e-15, -4.3711385e-08, 0.9999999, 0, 0.9999999, 4.3711385e-08, -0.99999994, 0, 1.9106853e-15, 0, 1.0000001, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("22_nw1au")
+
+[node name="Table Side 2" type="Sprite3D" parent="Ana Mekan/Vip Mini Table6" unique_id=1516584248]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1.969, -0.75)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="Table Side 3" type="Sprite3D" parent="Ana Mekan/Vip Mini Table6" unique_id=294651495]
+transform = Transform3D(-4.371139e-08, 0, 0.99999994, 0, 0.99999994, 0, -1, 0, -4.3711385e-08, 0.75, 1.969, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="Table Side 4" type="Sprite3D" parent="Ana Mekan/Vip Mini Table6" unique_id=581629834]
+transform = Transform3D(-4.371139e-08, 0, 0.99999994, 0, 0.99999994, 0, -1, 0, -4.3711385e-08, -0.75, 1.969, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Ana Mekan/Vip Mini Table6" unique_id=1154490043]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ana Mekan/Vip Mini Table6/StaticBody3D" unique_id=2069654331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011871338, 1.0323486, 0.07852173)
+shape = SubResource("BoxShape3D_4bby3")
+
+[node name="Vip Mini Table7" type="Node3D" parent="Ana Mekan" unique_id=1211081372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.498467, 0, 5.224309)
+
+[node name="Table Top" type="Sprite3D" parent="Ana Mekan/Vip Mini Table7" unique_id=544015114]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 2, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("20_wsfwu")
+
+[node name="Table Side 1" type="Sprite3D" parent="Ana Mekan/Vip Mini Table7" unique_id=1006219604]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1.969, 0.75)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="Table Leg 1" type="Sprite3D" parent="Ana Mekan/Vip Mini Table7" unique_id=525522052]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("22_nw1au")
+
+[node name="Table Leg 2" type="Sprite3D" parent="Ana Mekan/Vip Mini Table7" unique_id=1993209197]
+transform = Transform3D(1.9106853e-15, -4.3711385e-08, 0.9999999, 0, 0.9999999, 4.3711385e-08, -0.99999994, 0, 1.9106853e-15, 0, 1.0000001, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("22_nw1au")
+
+[node name="Table Side 2" type="Sprite3D" parent="Ana Mekan/Vip Mini Table7" unique_id=135374897]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1.969, -0.75)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="Table Side 3" type="Sprite3D" parent="Ana Mekan/Vip Mini Table7" unique_id=291203639]
+transform = Transform3D(-4.371139e-08, 0, 0.99999994, 0, 0.99999994, 0, -1, 0, -4.3711385e-08, 0.75, 1.969, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="Table Side 4" type="Sprite3D" parent="Ana Mekan/Vip Mini Table7" unique_id=1480372271]
+transform = Transform3D(-4.371139e-08, 0, 0.99999994, 0, 0.99999994, 0, -1, 0, -4.3711385e-08, -0.75, 1.969, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Ana Mekan/Vip Mini Table7" unique_id=156817580]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ana Mekan/Vip Mini Table7/StaticBody3D" unique_id=684437659]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011871338, 1.0323486, 0.07852173)
+shape = SubResource("BoxShape3D_4bby3")
+
+[node name="Vip Mini Table8" type="Node3D" parent="Ana Mekan" unique_id=1702859001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.641252, 0, -2.319439)
+
+[node name="Table Top" type="Sprite3D" parent="Ana Mekan/Vip Mini Table8" unique_id=276133557]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 2, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("20_wsfwu")
+
+[node name="Table Side 1" type="Sprite3D" parent="Ana Mekan/Vip Mini Table8" unique_id=1491826005]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1.969, 0.75)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="Table Leg 1" type="Sprite3D" parent="Ana Mekan/Vip Mini Table8" unique_id=2065755942]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("22_nw1au")
+
+[node name="Table Leg 2" type="Sprite3D" parent="Ana Mekan/Vip Mini Table8" unique_id=1617919141]
+transform = Transform3D(1.9106853e-15, -4.3711385e-08, 0.9999999, 0, 0.9999999, 4.3711385e-08, -0.99999994, 0, 1.9106853e-15, 0, 1.0000001, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("22_nw1au")
+
+[node name="Table Side 2" type="Sprite3D" parent="Ana Mekan/Vip Mini Table8" unique_id=1452318327]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1.969, -0.75)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="Table Side 3" type="Sprite3D" parent="Ana Mekan/Vip Mini Table8" unique_id=1929096250]
+transform = Transform3D(-4.371139e-08, 0, 0.99999994, 0, 0.99999994, 0, -1, 0, -4.3711385e-08, 0.75, 1.969, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="Table Side 4" type="Sprite3D" parent="Ana Mekan/Vip Mini Table8" unique_id=177767644]
+transform = Transform3D(-4.371139e-08, 0, 0.99999994, 0, 0.99999994, 0, -1, 0, -4.3711385e-08, -0.75, 1.969, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Ana Mekan/Vip Mini Table8" unique_id=1381097492]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ana Mekan/Vip Mini Table8/StaticBody3D" unique_id=1191075858]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011871338, 1.0323486, 0.07852173)
+shape = SubResource("BoxShape3D_4bby3")
+
+[node name="Vip Mini Table9" type="Node3D" parent="Ana Mekan" unique_id=17836200]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.387811, 0, -5.002201)
+
+[node name="Table Top" type="Sprite3D" parent="Ana Mekan/Vip Mini Table9" unique_id=603306978]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 2, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("20_wsfwu")
+
+[node name="Table Side 1" type="Sprite3D" parent="Ana Mekan/Vip Mini Table9" unique_id=192474378]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1.969, 0.75)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="Table Leg 1" type="Sprite3D" parent="Ana Mekan/Vip Mini Table9" unique_id=1350089675]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("22_nw1au")
+
+[node name="Table Leg 2" type="Sprite3D" parent="Ana Mekan/Vip Mini Table9" unique_id=1816660807]
+transform = Transform3D(1.9106853e-15, -4.3711385e-08, 0.9999999, 0, 0.9999999, 4.3711385e-08, -0.99999994, 0, 1.9106853e-15, 0, 1.0000001, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("22_nw1au")
+
+[node name="Table Side 2" type="Sprite3D" parent="Ana Mekan/Vip Mini Table9" unique_id=1410368898]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1.969, -0.75)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="Table Side 3" type="Sprite3D" parent="Ana Mekan/Vip Mini Table9" unique_id=1348792123]
+transform = Transform3D(-4.371139e-08, 0, 0.99999994, 0, 0.99999994, 0, -1, 0, -4.3711385e-08, 0.75, 1.969, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="Table Side 4" type="Sprite3D" parent="Ana Mekan/Vip Mini Table9" unique_id=1397173446]
+transform = Transform3D(-4.371139e-08, 0, 0.99999994, 0, 0.99999994, 0, -1, 0, -4.3711385e-08, -0.75, 1.969, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Ana Mekan/Vip Mini Table9" unique_id=439744340]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ana Mekan/Vip Mini Table9/StaticBody3D" unique_id=929686822]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011871338, 1.0323486, 0.07852173)
+shape = SubResource("BoxShape3D_4bby3")
+
+[node name="Vip Mini Table10" type="Node3D" parent="Ana Mekan" unique_id=1782314879]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.387811, 0, 0.812377)
+
+[node name="Table Top" type="Sprite3D" parent="Ana Mekan/Vip Mini Table10" unique_id=1798201053]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 2, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("20_wsfwu")
+
+[node name="Table Side 1" type="Sprite3D" parent="Ana Mekan/Vip Mini Table10" unique_id=994892397]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1.969, 0.75)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="Table Leg 1" type="Sprite3D" parent="Ana Mekan/Vip Mini Table10" unique_id=555644509]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("22_nw1au")
+
+[node name="Table Leg 2" type="Sprite3D" parent="Ana Mekan/Vip Mini Table10" unique_id=2019448106]
+transform = Transform3D(1.9106853e-15, -4.3711385e-08, 0.9999999, 0, 0.9999999, 4.3711385e-08, -0.99999994, 0, 1.9106853e-15, 0, 1.0000001, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("22_nw1au")
+
+[node name="Table Side 2" type="Sprite3D" parent="Ana Mekan/Vip Mini Table10" unique_id=405071712]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1.969, -0.75)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="Table Side 3" type="Sprite3D" parent="Ana Mekan/Vip Mini Table10" unique_id=1597291296]
+transform = Transform3D(-4.371139e-08, 0, 0.99999994, 0, 0.99999994, 0, -1, 0, -4.3711385e-08, 0.75, 1.969, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="Table Side 4" type="Sprite3D" parent="Ana Mekan/Vip Mini Table10" unique_id=518519163]
+transform = Transform3D(-4.371139e-08, 0, 0.99999994, 0, 0.99999994, 0, -1, 0, -4.3711385e-08, -0.75, 1.969, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Ana Mekan/Vip Mini Table10" unique_id=1201714127]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ana Mekan/Vip Mini Table10/StaticBody3D" unique_id=1116304616]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011871338, 1.0323486, 0.07852173)
+shape = SubResource("BoxShape3D_4bby3")
+
+[node name="Vip Mini Table12" type="Node3D" parent="Ana Mekan" unique_id=464908055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.386437, 0, -4.676587)
+
+[node name="Table Top" type="Sprite3D" parent="Ana Mekan/Vip Mini Table12" unique_id=910621021]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 2, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("20_wsfwu")
+
+[node name="Table Side 1" type="Sprite3D" parent="Ana Mekan/Vip Mini Table12" unique_id=1200849392]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1.969, 0.75)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="Table Leg 1" type="Sprite3D" parent="Ana Mekan/Vip Mini Table12" unique_id=2052953639]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("22_nw1au")
+
+[node name="Table Leg 2" type="Sprite3D" parent="Ana Mekan/Vip Mini Table12" unique_id=1618979218]
+transform = Transform3D(1.9106853e-15, -4.3711385e-08, 0.9999999, 0, 0.9999999, 4.3711385e-08, -0.99999994, 0, 1.9106853e-15, 0, 1.0000001, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("22_nw1au")
+
+[node name="Table Side 2" type="Sprite3D" parent="Ana Mekan/Vip Mini Table12" unique_id=239618715]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1.969, -0.75)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="Table Side 3" type="Sprite3D" parent="Ana Mekan/Vip Mini Table12" unique_id=1042884128]
+transform = Transform3D(-4.371139e-08, 0, 0.99999994, 0, 0.99999994, 0, -1, 0, -4.3711385e-08, 0.75, 1.969, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="Table Side 4" type="Sprite3D" parent="Ana Mekan/Vip Mini Table12" unique_id=1137466540]
+transform = Transform3D(-4.371139e-08, 0, 0.99999994, 0, 0.99999994, 0, -1, 0, -4.3711385e-08, -0.75, 1.969, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Ana Mekan/Vip Mini Table12" unique_id=2092387267]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ana Mekan/Vip Mini Table12/StaticBody3D" unique_id=1814516026]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011871338, 1.0323486, 0.07852173)
+shape = SubResource("BoxShape3D_4bby3")
+
+[node name="Human Shadows" type="Node3D" parent="Ana Mekan" unique_id=1190929138]
+
+[node name="Shadow 1" type="AnimatedSprite3D" parent="Ana Mekan/Human Shadows" unique_id=797114090]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -2.8392012, 3.0626292, -0.80383104)
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_bc2c3")
+script = ExtResource("31_2h7bj")
+
+[node name="Shadow 0" type="AnimatedSprite3D" parent="Ana Mekan/Human Shadows" unique_id=656250053]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -0.2166121, 4.555234, -4.6778936)
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_bc2c3")
+animation = &"default0"
+script = ExtResource("31_2h7bj")
+
+[node name="Shadow 14" type="AnimatedSprite3D" parent="Ana Mekan/Human Shadows" unique_id=1950662739]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -11.043189, 3.0626292, -1.0623486)
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_bc2c3")
+script = ExtResource("31_2h7bj")
+
+[node name="Shadow 6" type="AnimatedSprite3D" parent="Ana Mekan/Human Shadows" unique_id=121455796]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -1.2166455, 3.0626292, 3.5448341)
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_bc2c3")
+script = ExtResource("31_2h7bj")
+
+[node name="Shadow 16" type="AnimatedSprite3D" parent="Ana Mekan/Human Shadows" unique_id=735807982]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 13.847881, 3.0626292, 1.8488035)
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_bc2c3")
+script = ExtResource("31_2h7bj")
+
+[node name="Shadow 22" type="AnimatedSprite3D" parent="Ana Mekan/Human Shadows" unique_id=1370493794]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 12.620032, 3.0626292, -3.2682214)
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_bc2c3")
+script = ExtResource("31_2h7bj")
+
+[node name="Shadow 20" type="AnimatedSprite3D" parent="Ana Mekan/Human Shadows" unique_id=804894739]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -3.3024402, 3.0626292, 0.5425167)
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_bc2c3")
+script = ExtResource("31_2h7bj")
+
+[node name="Shadow 12" type="AnimatedSprite3D" parent="Ana Mekan/Human Shadows" unique_id=1953230587]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -7.5899887, 3.0626292, 6.8459573)
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_bc2c3")
+script = ExtResource("31_2h7bj")
+
+[node name="Shadow 13" type="AnimatedSprite3D" parent="Ana Mekan/Human Shadows" unique_id=509007641]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -8.138199, 3.0626292, 0.85920334)
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_bc2c3")
+script = ExtResource("31_2h7bj")
+
+[node name="Shadow 18" type="AnimatedSprite3D" parent="Ana Mekan/Human Shadows" unique_id=344343142]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 5.6611814, 3.0626292, 0.29677534)
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_bc2c3")
+script = ExtResource("31_2h7bj")
+
+[node name="Shadow 5" type="AnimatedSprite3D" parent="Ana Mekan/Human Shadows" unique_id=1433715431]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 5.570718, 3.0626292, -1.2723849)
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_bc2c3")
+script = ExtResource("31_2h7bj")
+
+[node name="Shadow 2" type="AnimatedSprite3D" parent="Ana Mekan/Human Shadows" unique_id=401423792]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -5.920567, 3.0626292, -0.7852602)
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_bc2c3")
+animation = &"default2"
+script = ExtResource("31_2h7bj")
+
+[node name="Shadow 17" type="AnimatedSprite3D" parent="Ana Mekan/Human Shadows" unique_id=1776606435]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 9.980209, 3.0626292, 6.5200915)
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_bc2c3")
+animation = &"default2"
+script = ExtResource("31_2h7bj")
+
+[node name="Shadow 7" type="AnimatedSprite3D" parent="Ana Mekan/Human Shadows" unique_id=506025004]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -10.280016, 3.0626292, 6.398724)
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_bc2c3")
+animation = &"default2"
+script = ExtResource("31_2h7bj")
+
+[node name="Shadow 3" type="AnimatedSprite3D" parent="Ana Mekan/Human Shadows" unique_id=1046630167]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -0.14543748, 3.0626292, -1.0537052)
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_bc2c3")
+animation = &"default3"
+script = ExtResource("31_2h7bj")
+
+[node name="Shadow 9" type="AnimatedSprite3D" parent="Ana Mekan/Human Shadows" unique_id=1278561129]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 10.64984, 3.0626292, -1.3124862)
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_bc2c3")
+animation = &"default3"
+script = ExtResource("31_2h7bj")
+
+[node name="Shadow 19" type="AnimatedSprite3D" parent="Ana Mekan/Human Shadows" unique_id=2024115737]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 1.4372158, 3.0626292, 0.04155159)
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_bc2c3")
+animation = &"default3"
+script = ExtResource("31_2h7bj")
+
+[node name="Shadow 10" type="AnimatedSprite3D" parent="Ana Mekan/Human Shadows" unique_id=982339931]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 4.558957, 3.0626292, 6.1397743)
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_bc2c3")
+animation = &"default3"
+script = ExtResource("31_2h7bj")
+
+[node name="Shadow 4" type="AnimatedSprite3D" parent="Ana Mekan/Human Shadows" unique_id=1120087567]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 2.6069536, 3.0626292, -0.94247484)
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_bc2c3")
+animation = &"default4"
+script = ExtResource("31_2h7bj")
+
+[node name="Shadow 15" type="AnimatedSprite3D" parent="Ana Mekan/Human Shadows" unique_id=853318894]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -9.75907, 3.0626292, -3.1939404)
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_bc2c3")
+animation = &"default4"
+script = ExtResource("31_2h7bj")
+
+[node name="Shadow 8" type="AnimatedSprite3D" parent="Ana Mekan/Human Shadows" unique_id=705318868]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 7.9870963, 3.0626292, 0.9683409)
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_bc2c3")
+animation = &"default4"
+script = ExtResource("31_2h7bj")
+
+[node name="Shadow 21" type="AnimatedSprite3D" parent="Ana Mekan/Human Shadows" unique_id=548922922]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 6.799329, 3.0626292, 6.8683534)
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_bc2c3")
+animation = &"default4"
+script = ExtResource("31_2h7bj")
+
+[node name="Shadow 11" type="AnimatedSprite3D" parent="Ana Mekan/Human Shadows" unique_id=520990968]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -7.011032, 3.0626292, 3.6401024)
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_bc2c3")
+animation = &"default4"
+script = ExtResource("31_2h7bj")
+
+[node name="Shadows Side View" type="Sprite3D" parent="Ana Mekan/Human Shadows" unique_id=1186977567]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 22.2135, 2.2707057, 5.6599097)
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("42_r18ae")
+
+[node name="Shadows Side View2" type="Sprite3D" parent="Ana Mekan/Human Shadows" unique_id=68824830]
+transform = Transform3D(-4, 0, -3.496911e-07, 0, 4, 0, 3.496911e-07, 0, -4, 38.608624, 2.1610632, 6.266766)
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("43_ikkkg")
+
+[node name="Shadows Side View4" type="Sprite3D" parent="Ana Mekan/Human Shadows" unique_id=1650160138]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 33.39913, 2.1610632, 1.7964826)
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("43_ikkkg")
+
+[node name="Shadows Side View3" type="Sprite3D" parent="Ana Mekan/Human Shadows" unique_id=1324967417]
+transform = Transform3D(-4, 0, -3.496911e-07, 0, 4, 0, 3.496911e-07, 0, -4, 35.256096, 2.347732, 2.357872)
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("44_gpm5j")
+
+[node name="Shadows Side View5" type="Sprite3D" parent="Ana Mekan/Human Shadows" unique_id=1667232321]
+transform = Transform3D(-4, 0, -3.496911e-07, 0, 4, 0, 3.496911e-07, 0, -4, 27.299292, 2.347732, 1.8891916)
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("45_neipc")
+
+[node name="Shadows Side View6" type="Sprite3D" parent="Ana Mekan/Human Shadows" unique_id=58528870]
+transform = Transform3D(-4, 0, -3.496911e-07, 0, 4, 0, 3.496911e-07, 0, -4, 28.579432, 1.5323367, -2.7122946)
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("46_gpm5j")
+
+[node name="Shadows Side View7" type="Sprite3D" parent="Ana Mekan/Human Shadows" unique_id=1276022418]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 23.514452, 1.5323367, -3.6218023)
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("46_gpm5j")
+
+[node name="Barmen" type="AnimatedSprite3D" parent="Ana Mekan/Human Shadows" unique_id=518309611]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -18.145372, 2.430727, -0.82756805)
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_skb7t")
+frame_progress = 0.118086405
+script = ExtResource("31_2h7bj")
+
+[node name="Lights" type="Sprite3D" parent="Ana Mekan" unique_id=1961434175]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.588714, -5.080468)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("47_neipc")
+
+[node name="Vip Oda" type="Node3D" parent="." unique_id=1394795865]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31, 0, 0)
+
+[node name="Vip Tavan" type="Node3D" parent="Vip Oda" unique_id=439562553]
+
+[node name="Tavan" type="Sprite3D" parent="Vip Oda/Vip Tavan" unique_id=1836909288]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 10, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("6_bnhs1")
+
+[node name="Tavan Objectholder" type="CSGBox3D" parent="Vip Oda/Vip Tavan" unique_id=1319479068]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
+visible = false
+use_collision = true
+size = Vector3(20, 0, 15)
+
+[node name="Vip Zemin" type="Node3D" parent="Vip Oda" unique_id=1540727403]
+
+[node name="Zemin Objectholder" type="CSGBox3D" parent="Vip Oda/Vip Zemin" unique_id=1738172242]
+visible = false
+use_collision = true
+size = Vector3(20, 0, 15)
+
+[node name="Zemin" type="Sprite3D" parent="Vip Oda/Vip Zemin" unique_id=1695178027]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("6_gvv1w")
+
+[node name="Vip Arka Duvar" type="Node3D" parent="Vip Oda" unique_id=1031753937]
+
+[node name="Arka Duvar Objectholder" type="CSGBox3D" parent="Vip Oda/Vip Arka Duvar" unique_id=1986355123]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -7.5)
+visible = false
+use_collision = true
+size = Vector3(20, 10, 0)
+
+[node name="Arka Duvar" type="Sprite3D" parent="Vip Oda/Vip Arka Duvar" unique_id=1492595544]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -7.5)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("5_e5q3r")
+
+[node name="Vip Sağ Duvar" type="Node3D" parent="Vip Oda" unique_id=1510603487]
+
+[node name="Sağ Duvar Objectholder" type="CSGBox3D" parent="Vip Oda/Vip Sağ Duvar" unique_id=955030952]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 5, 0)
+visible = false
+use_collision = true
+size = Vector3(0, 10, 15)
+
+[node name="Sağ Duar" type="Sprite3D" parent="Vip Oda/Vip Sağ Duvar" unique_id=277498856]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10, 5, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("6_ert1x")
+
+[node name="Koltuk 1" type="Node3D" parent="Vip Oda" unique_id=2074808034]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 9, 1.25, -4)
+
+[node name="Kolluk Ön2" type="Sprite3D" parent="Vip Oda/Koltuk 1" unique_id=413108052]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -2.5, -0.5, -1.737999)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("8_uwbhi")
+
+[node name="Koltuk Arkası Objectholder" type="CSGBox3D" parent="Vip Oda/Koltuk 1" unique_id=2102910481]
+visible = false
+use_collision = true
+size = Vector3(6, 2.5, 0.5)
+material = SubResource("StandardMaterial3D_nlq25")
+
+[node name="Koltuk Sağ Yanı" type="CSGBox3D" parent="Vip Oda/Koltuk 1" unique_id=1918184189]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, -0.5, -0.9879999)
+visible = false
+use_collision = true
+size = Vector3(1, 1.5, 1.5)
+material = SubResource("StandardMaterial3D_nlq25")
+
+[node name="Koltuk Sol Yanı2" type="CSGBox3D" parent="Vip Oda/Koltuk 1" unique_id=1455400692]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, -0.5, -0.9879999)
+visible = false
+use_collision = true
+size = Vector3(1, 1.5, 1.5)
+material = SubResource("StandardMaterial3D_nlq25")
+
+[node name="Koltuk Arka" type="Sprite3D" parent="Vip Oda/Koltuk 1" unique_id=1314254949]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.25)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("5_1x8dp")
+
+[node name="Koltuk Ön" type="Sprite3D" parent="Vip Oda/Koltuk 1" unique_id=15888815]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.25)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("9_qmixw")
+
+[node name="Koltuk Üst" type="Sprite3D" parent="Vip Oda/Koltuk 1" unique_id=514628984]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1.25, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("6_e5q3r")
+
+[node name="Koltuk Oturma Kısmı Üst" type="Sprite3D" parent="Vip Oda/Koltuk 1" unique_id=1602093713]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.5, -1)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("11_t3583")
+
+[node name="Koltuk Sağ" type="Sprite3D" parent="Vip Oda/Koltuk 1" unique_id=1099916967]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3, 0, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("7_ert1x")
+
+[node name="Koltuk Sol" type="Sprite3D" parent="Vip Oda/Koltuk 1" unique_id=534855638]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3, 0, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("7_ert1x")
+
+[node name="Kolluk Üst" type="Sprite3D" parent="Vip Oda/Koltuk 1" unique_id=1635558253]
+transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106855e-15, 2.5, 0.25, -0.9879999)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("8_uwbhi")
+
+[node name="Kolluk Yan" type="Sprite3D" parent="Vip Oda/Koltuk 1" unique_id=1336606461]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3, -0.5, -0.9879999)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("9_c64rh")
+
+[node name="Kolluk Yan3" type="Sprite3D" parent="Vip Oda/Koltuk 1" unique_id=800718994]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.9999998, -0.5, -0.98799896)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("9_c64rh")
+
+[node name="Kolluk Yan4" type="Sprite3D" parent="Vip Oda/Koltuk 1" unique_id=1824961533]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, -0.5, -0.98799896)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("9_c64rh")
+
+[node name="Kolluk Üst2" type="Sprite3D" parent="Vip Oda/Koltuk 1" unique_id=313201927]
+transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106855e-15, -2.5, 0.25, -0.9879999)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("8_uwbhi")
+
+[node name="Kolluk Yan2" type="Sprite3D" parent="Vip Oda/Koltuk 1" unique_id=599277014]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3, -0.5, -0.9879999)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("9_c64rh")
+
+[node name="Koltuk Oturma Kısmı Ön" type="Sprite3D" parent="Vip Oda/Koltuk 1" unique_id=2062971841]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.875, -1.737999)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("14_gvv1w")
+
+[node name="Kolluk Ön" type="Sprite3D" parent="Vip Oda/Koltuk 1" unique_id=2044283743]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 2.4999998, -0.5, -1.737999)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("8_uwbhi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Vip Oda/Koltuk 1" unique_id=1908648666]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Vip Oda/Koltuk 1/StaticBody3D" unique_id=2061478880]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0028686523, 0.010131836, -0.6413574)
+shape = SubResource("BoxShape3D_bc2c3")
+
+[node name="Koltuk 2" type="Node3D" parent="Vip Oda" unique_id=343900826]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.09222031, 1.25, -4)
+
+[node name="Kolluk Ön2" type="Sprite3D" parent="Vip Oda/Koltuk 2" unique_id=1100693726]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -2.5, -0.5, -1.737999)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("8_uwbhi")
+
+[node name="Koltuk Arkası Objectholder" type="CSGBox3D" parent="Vip Oda/Koltuk 2" unique_id=1631266445]
+visible = false
+use_collision = true
+size = Vector3(6, 2.5, 0.5)
+material = SubResource("StandardMaterial3D_nlq25")
+
+[node name="Koltuk Sağ Yanı" type="CSGBox3D" parent="Vip Oda/Koltuk 2" unique_id=1660555296]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, -0.5, -0.9879999)
+visible = false
+use_collision = true
+size = Vector3(1, 1.5, 1.5)
+material = SubResource("StandardMaterial3D_nlq25")
+
+[node name="Koltuk Sol Yanı2" type="CSGBox3D" parent="Vip Oda/Koltuk 2" unique_id=1493444093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, -0.5, -0.9879999)
+visible = false
+use_collision = true
+size = Vector3(1, 1.5, 1.5)
+material = SubResource("StandardMaterial3D_nlq25")
+
+[node name="Koltuk Arka" type="Sprite3D" parent="Vip Oda/Koltuk 2" unique_id=1883810609]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.25)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("5_1x8dp")
+
+[node name="Koltuk Ön" type="Sprite3D" parent="Vip Oda/Koltuk 2" unique_id=983134302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.25)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("9_qmixw")
+
+[node name="Koltuk Üst" type="Sprite3D" parent="Vip Oda/Koltuk 2" unique_id=1041306909]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1.25, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("6_e5q3r")
+
+[node name="Koltuk Oturma Kısmı Üst" type="Sprite3D" parent="Vip Oda/Koltuk 2" unique_id=1607469588]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.5, -1)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("11_t3583")
+
+[node name="Koltuk Sağ" type="Sprite3D" parent="Vip Oda/Koltuk 2" unique_id=1463683242]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3, 0, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("7_ert1x")
+
+[node name="Koltuk Sol" type="Sprite3D" parent="Vip Oda/Koltuk 2" unique_id=1533434091]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3, 0, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("7_ert1x")
+
+[node name="Kolluk Üst" type="Sprite3D" parent="Vip Oda/Koltuk 2" unique_id=653301887]
+transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106855e-15, 2.5, 0.25, -0.9879999)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("8_uwbhi")
+
+[node name="Kolluk Yan" type="Sprite3D" parent="Vip Oda/Koltuk 2" unique_id=703009228]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3, -0.5, -0.9879999)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("9_c64rh")
+
+[node name="Kolluk Yan3" type="Sprite3D" parent="Vip Oda/Koltuk 2" unique_id=432718220]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.9999998, -0.5, -0.98799896)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("9_c64rh")
+
+[node name="Kolluk Yan4" type="Sprite3D" parent="Vip Oda/Koltuk 2" unique_id=1937360037]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, -0.5, -0.98799896)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("9_c64rh")
+
+[node name="Kolluk Üst2" type="Sprite3D" parent="Vip Oda/Koltuk 2" unique_id=573879840]
+transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106855e-15, -2.5, 0.25, -0.9879999)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("8_uwbhi")
+
+[node name="Kolluk Yan2" type="Sprite3D" parent="Vip Oda/Koltuk 2" unique_id=126667126]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3, -0.5, -0.9879999)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("9_c64rh")
+
+[node name="Koltuk Oturma Kısmı Ön" type="Sprite3D" parent="Vip Oda/Koltuk 2" unique_id=1708825083]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.875, -1.737999)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("14_gvv1w")
+
+[node name="Kolluk Ön" type="Sprite3D" parent="Vip Oda/Koltuk 2" unique_id=849228975]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 2.4999998, -0.5, -1.737999)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("8_uwbhi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Vip Oda/Koltuk 2" unique_id=231182102]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Vip Oda/Koltuk 2/StaticBody3D" unique_id=730915889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0028686523, 0.010131836, -0.6413574)
+shape = SubResource("BoxShape3D_bc2c3")
+
+[node name="Koltuk 3" type="Node3D" parent="Vip Oda" unique_id=1294852318]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.48591232, 1.25, -4)
+
+[node name="Kolluk Ön2" type="Sprite3D" parent="Vip Oda/Koltuk 3" unique_id=1727923415]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -2.5, -0.5, -1.737999)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("8_uwbhi")
+
+[node name="Koltuk Arkası Objectholder" type="CSGBox3D" parent="Vip Oda/Koltuk 3" unique_id=1444200993]
+visible = false
+use_collision = true
+size = Vector3(6, 2.5, 0.5)
+material = SubResource("StandardMaterial3D_nlq25")
+
+[node name="Koltuk Sağ Yanı" type="CSGBox3D" parent="Vip Oda/Koltuk 3" unique_id=76459826]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, -0.5, -0.9879999)
+visible = false
+use_collision = true
+size = Vector3(1, 1.5, 1.5)
+material = SubResource("StandardMaterial3D_nlq25")
+
+[node name="Koltuk Sol Yanı2" type="CSGBox3D" parent="Vip Oda/Koltuk 3" unique_id=256017071]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, -0.5, -0.9879999)
+visible = false
+use_collision = true
+size = Vector3(1, 1.5, 1.5)
+material = SubResource("StandardMaterial3D_nlq25")
+
+[node name="Koltuk Arka" type="Sprite3D" parent="Vip Oda/Koltuk 3" unique_id=516320122]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.25)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("5_1x8dp")
+
+[node name="Koltuk Ön" type="Sprite3D" parent="Vip Oda/Koltuk 3" unique_id=1484040818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.25)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("9_qmixw")
+
+[node name="Koltuk Üst" type="Sprite3D" parent="Vip Oda/Koltuk 3" unique_id=1992277706]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1.25, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("6_e5q3r")
+
+[node name="Koltuk Oturma Kısmı Üst" type="Sprite3D" parent="Vip Oda/Koltuk 3" unique_id=759866007]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.5, -1)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("11_t3583")
+
+[node name="Koltuk Sağ" type="Sprite3D" parent="Vip Oda/Koltuk 3" unique_id=1392247447]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3, 0, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("7_ert1x")
+
+[node name="Koltuk Sol" type="Sprite3D" parent="Vip Oda/Koltuk 3" unique_id=2034106508]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3, 0, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("7_ert1x")
+
+[node name="Kolluk Üst" type="Sprite3D" parent="Vip Oda/Koltuk 3" unique_id=1390534281]
+transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106855e-15, 2.5, 0.25, -0.9879999)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("8_uwbhi")
+
+[node name="Kolluk Yan" type="Sprite3D" parent="Vip Oda/Koltuk 3" unique_id=866975873]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3, -0.5, -0.9879999)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("9_c64rh")
+
+[node name="Kolluk Yan3" type="Sprite3D" parent="Vip Oda/Koltuk 3" unique_id=1368140825]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.9999998, -0.5, -0.98799896)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("9_c64rh")
+
+[node name="Kolluk Yan4" type="Sprite3D" parent="Vip Oda/Koltuk 3" unique_id=315000288]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, -0.5, -0.98799896)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("9_c64rh")
+
+[node name="Kolluk Üst2" type="Sprite3D" parent="Vip Oda/Koltuk 3" unique_id=2096335963]
+transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106855e-15, -2.5, 0.25, -0.9879999)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("8_uwbhi")
+
+[node name="Kolluk Yan2" type="Sprite3D" parent="Vip Oda/Koltuk 3" unique_id=1506191000]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3, -0.5, -0.9879999)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("9_c64rh")
+
+[node name="Koltuk Oturma Kısmı Ön" type="Sprite3D" parent="Vip Oda/Koltuk 3" unique_id=28293587]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.875, -1.737999)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("14_gvv1w")
+
+[node name="Kolluk Ön" type="Sprite3D" parent="Vip Oda/Koltuk 3" unique_id=1585944571]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 2.4999998, -0.5, -1.737999)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("8_uwbhi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Vip Oda/Koltuk 3" unique_id=1957703712]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Vip Oda/Koltuk 3/StaticBody3D" unique_id=1885610329]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0028686523, 0.010131836, -0.6413574)
+shape = SubResource("BoxShape3D_bc2c3")
+
+[node name="Koltuk 4" type="Node3D" parent="Vip Oda" unique_id=894441289]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -9.338512, 1.25, -4)
+
+[node name="Kolluk Ön2" type="Sprite3D" parent="Vip Oda/Koltuk 4" unique_id=691467460]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -2.5, -0.5, -1.737999)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("8_uwbhi")
+
+[node name="Koltuk Arkası Objectholder" type="CSGBox3D" parent="Vip Oda/Koltuk 4" unique_id=979813441]
+visible = false
+use_collision = true
+size = Vector3(6, 2.5, 0.5)
+material = SubResource("StandardMaterial3D_nlq25")
+
+[node name="Koltuk Sağ Yanı" type="CSGBox3D" parent="Vip Oda/Koltuk 4" unique_id=319242389]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, -0.5, -0.9879999)
+visible = false
+use_collision = true
+size = Vector3(1, 1.5, 1.5)
+material = SubResource("StandardMaterial3D_nlq25")
+
+[node name="Koltuk Sol Yanı2" type="CSGBox3D" parent="Vip Oda/Koltuk 4" unique_id=1938889607]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, -0.5, -0.9879999)
+visible = false
+use_collision = true
+size = Vector3(1, 1.5, 1.5)
+material = SubResource("StandardMaterial3D_nlq25")
+
+[node name="Koltuk Arka" type="Sprite3D" parent="Vip Oda/Koltuk 4" unique_id=1901206927]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.25)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("5_1x8dp")
+
+[node name="Koltuk Ön" type="Sprite3D" parent="Vip Oda/Koltuk 4" unique_id=497581488]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.25)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("9_qmixw")
+
+[node name="Koltuk Üst" type="Sprite3D" parent="Vip Oda/Koltuk 4" unique_id=985562024]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1.25, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("6_e5q3r")
+
+[node name="Koltuk Oturma Kısmı Üst" type="Sprite3D" parent="Vip Oda/Koltuk 4" unique_id=879643404]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.5, -1)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("11_t3583")
+
+[node name="Koltuk Sağ" type="Sprite3D" parent="Vip Oda/Koltuk 4" unique_id=1007861406]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3, 0, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("7_ert1x")
+
+[node name="Koltuk Sol" type="Sprite3D" parent="Vip Oda/Koltuk 4" unique_id=500851606]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3, 0, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("7_ert1x")
+
+[node name="Kolluk Üst" type="Sprite3D" parent="Vip Oda/Koltuk 4" unique_id=1304629829]
+transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106855e-15, 2.5, 0.25, -0.9879999)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("8_uwbhi")
+
+[node name="Kolluk Yan" type="Sprite3D" parent="Vip Oda/Koltuk 4" unique_id=655628302]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3, -0.5, -0.9879999)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("9_c64rh")
+
+[node name="Kolluk Yan3" type="Sprite3D" parent="Vip Oda/Koltuk 4" unique_id=582143185]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.9999998, -0.5, -0.98799896)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("9_c64rh")
+
+[node name="Kolluk Yan4" type="Sprite3D" parent="Vip Oda/Koltuk 4" unique_id=1159126504]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, -0.5, -0.98799896)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("9_c64rh")
+
+[node name="Kolluk Üst2" type="Sprite3D" parent="Vip Oda/Koltuk 4" unique_id=1713371949]
+transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106855e-15, -2.5, 0.25, -0.9879999)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("8_uwbhi")
+
+[node name="Kolluk Yan2" type="Sprite3D" parent="Vip Oda/Koltuk 4" unique_id=1462078205]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3, -0.5, -0.9879999)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("9_c64rh")
+
+[node name="Koltuk Oturma Kısmı Ön" type="Sprite3D" parent="Vip Oda/Koltuk 4" unique_id=1220990557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.875, -1.737999)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("14_gvv1w")
+
+[node name="Kolluk Ön" type="Sprite3D" parent="Vip Oda/Koltuk 4" unique_id=892450441]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 2.4999998, -0.5, -1.737999)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("8_uwbhi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Vip Oda/Koltuk 4" unique_id=735940814]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Vip Oda/Koltuk 4/StaticBody3D" unique_id=1927801196]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0028686523, 0.010131836, -0.6413574)
+shape = SubResource("BoxShape3D_bc2c3")
+
+[node name="Masa" type="Node3D" parent="Vip Oda" unique_id=1055152532]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.450001, 0.46905673, 2.8869998)
+
+[node name="Masa Objectholder" type="CSGBox3D" parent="Vip Oda/Masa" unique_id=604492959]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.172, 0.05, -7)
+visible = false
+size = Vector3(3, 1, 5)
+material = SubResource("StandardMaterial3D_h7yai")
+
+[node name="Top" type="Sprite3D" parent="Vip Oda/Masa" unique_id=378634614]
+transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106855e-15, 0.17200089, 0.5500001, -7)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("5_jp42u")
+
+[node name="Top2" type="Sprite3D" parent="Vip Oda/Masa" unique_id=376987279]
+transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106855e-15, 0.17200089, 0.5500001, -7)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("5_jp42u")
+
+[node name="Back" type="Sprite3D" parent="Vip Oda/Masa" unique_id=673186892]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.6720009, 0.050000012, -7)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("6_kuiva")
+
+[node name="Front" type="Sprite3D" parent="Vip Oda/Masa" unique_id=931887576]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.3279991, 0.050000012, -7)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("6_kuiva")
+
+[node name="Right Side" type="Sprite3D" parent="Vip Oda/Masa" unique_id=64731774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17200089, 0.050000012, -4.5)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("7_7jk3a")
+
+[node name="Left Side" type="Sprite3D" parent="Vip Oda/Masa" unique_id=279405091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17200089, 0.050000012, -9.5)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("7_7jk3a")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Vip Oda/Masa" unique_id=1689776681]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17200089, 0.050000012, -7)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Vip Oda/Masa/StaticBody3D" unique_id=551500288]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07421875, 0, 0.020355225)
+shape = SubResource("BoxShape3D_h7yai")
+
+[node name="Masa2" type="Node3D" parent="Vip Oda" unique_id=1689729228]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1614685, 0.46905673, 2.8869998)
+
+[node name="Masa Objectholder" type="CSGBox3D" parent="Vip Oda/Masa2" unique_id=1664059223]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.172, 0.05, -7)
+visible = false
+size = Vector3(3, 1, 5)
+material = SubResource("StandardMaterial3D_h7yai")
+
+[node name="Top" type="Sprite3D" parent="Vip Oda/Masa2" unique_id=2034036629]
+transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106855e-15, 0.17200089, 0.5500001, -7)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("5_jp42u")
+
+[node name="Back" type="Sprite3D" parent="Vip Oda/Masa2" unique_id=378290904]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.6720009, 0.050000012, -7)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("6_kuiva")
+
+[node name="Front" type="Sprite3D" parent="Vip Oda/Masa2" unique_id=1223681792]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.3279991, 0.050000012, -7)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("6_kuiva")
+
+[node name="Right Side" type="Sprite3D" parent="Vip Oda/Masa2" unique_id=323770041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17200089, 0.050000012, -4.5)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("7_7jk3a")
+
+[node name="Left Side" type="Sprite3D" parent="Vip Oda/Masa2" unique_id=803950748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17200089, 0.050000012, -9.5)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("7_7jk3a")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Vip Oda/Masa2" unique_id=938839536]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17200089, 0.050000012, -7)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Vip Oda/Masa2/StaticBody3D" unique_id=296409742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07421875, 0, 0.020355225)
+shape = SubResource("BoxShape3D_h7yai")
+
+[node name="Vip Mini Table" type="Node3D" parent="Vip Oda" unique_id=815451663]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7815437, 0, 6.0065885)
+
+[node name="Table Top" type="Sprite3D" parent="Vip Oda/Vip Mini Table" unique_id=1807592548]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 2, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("20_wsfwu")
+
+[node name="Table Side 1" type="Sprite3D" parent="Vip Oda/Vip Mini Table" unique_id=1595433975]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1.969, 0.75)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="Table Leg 1" type="Sprite3D" parent="Vip Oda/Vip Mini Table" unique_id=1913053281]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("22_nw1au")
+
+[node name="Table Leg 2" type="Sprite3D" parent="Vip Oda/Vip Mini Table" unique_id=1485608961]
+transform = Transform3D(1.9106853e-15, -4.3711385e-08, 0.9999999, 0, 0.9999999, 4.3711385e-08, -0.99999994, 0, 1.9106853e-15, 0, 1.0000001, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("22_nw1au")
+
+[node name="Table Side 2" type="Sprite3D" parent="Vip Oda/Vip Mini Table" unique_id=1068020691]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1.969, -0.75)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="Table Side 3" type="Sprite3D" parent="Vip Oda/Vip Mini Table" unique_id=1203297721]
+transform = Transform3D(-4.371139e-08, 0, 0.99999994, 0, 0.99999994, 0, -1, 0, -4.3711385e-08, 0.75, 1.969, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="Table Side 4" type="Sprite3D" parent="Vip Oda/Vip Mini Table" unique_id=297287608]
+transform = Transform3D(-4.371139e-08, 0, 0.99999994, 0, 0.99999994, 0, -1, 0, -4.3711385e-08, -0.75, 1.969, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Vip Oda/Vip Mini Table" unique_id=1825547639]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Vip Oda/Vip Mini Table/StaticBody3D" unique_id=1996191368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011871338, 1.0323486, 0.07852173)
+shape = SubResource("BoxShape3D_4bby3")
+
+[node name="Vip Mini Table2" type="Node3D" parent="Vip Oda" unique_id=1344851472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2335472, 0, 1.9146647)
+
+[node name="Table Top" type="Sprite3D" parent="Vip Oda/Vip Mini Table2" unique_id=1905433025]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 2, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("20_wsfwu")
+
+[node name="Table Side 1" type="Sprite3D" parent="Vip Oda/Vip Mini Table2" unique_id=271393136]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1.969, 0.75)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="Table Leg 1" type="Sprite3D" parent="Vip Oda/Vip Mini Table2" unique_id=1578494736]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("22_nw1au")
+
+[node name="Table Leg 2" type="Sprite3D" parent="Vip Oda/Vip Mini Table2" unique_id=1235744624]
+transform = Transform3D(1.9106853e-15, -4.3711385e-08, 0.9999999, 0, 0.9999999, 4.3711385e-08, -0.99999994, 0, 1.9106853e-15, 0, 1.0000001, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("22_nw1au")
+
+[node name="Table Side 2" type="Sprite3D" parent="Vip Oda/Vip Mini Table2" unique_id=179447159]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1.969, -0.75)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="Table Side 3" type="Sprite3D" parent="Vip Oda/Vip Mini Table2" unique_id=1219720492]
+transform = Transform3D(-4.371139e-08, 0, 0.99999994, 0, 0.99999994, 0, -1, 0, -4.3711385e-08, 0.75, 1.969, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="Table Side 4" type="Sprite3D" parent="Vip Oda/Vip Mini Table2" unique_id=1700833605]
+transform = Transform3D(-4.371139e-08, 0, 0.99999994, 0, 0.99999994, 0, -1, 0, -4.3711385e-08, -0.75, 1.969, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Vip Oda/Vip Mini Table2" unique_id=1882342933]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Vip Oda/Vip Mini Table2/StaticBody3D" unique_id=1425320847]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011871338, 1.0323486, 0.07852173)
+shape = SubResource("BoxShape3D_4bby3")
+
+[node name="Vip Mini Table3" type="Node3D" parent="Vip Oda" unique_id=394069729]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.46398163, 0, 5.795522)
+
+[node name="Table Top" type="Sprite3D" parent="Vip Oda/Vip Mini Table3" unique_id=124877610]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 2, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("20_wsfwu")
+
+[node name="Table Side 1" type="Sprite3D" parent="Vip Oda/Vip Mini Table3" unique_id=122377276]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1.969, 0.75)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="Table Leg 1" type="Sprite3D" parent="Vip Oda/Vip Mini Table3" unique_id=242799782]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("22_nw1au")
+
+[node name="Table Leg 2" type="Sprite3D" parent="Vip Oda/Vip Mini Table3" unique_id=599174150]
+transform = Transform3D(1.9106853e-15, -4.3711385e-08, 0.9999999, 0, 0.9999999, 4.3711385e-08, -0.99999994, 0, 1.9106853e-15, 0, 1.0000001, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("22_nw1au")
+
+[node name="Table Side 2" type="Sprite3D" parent="Vip Oda/Vip Mini Table3" unique_id=1088434162]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1.969, -0.75)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="Table Side 3" type="Sprite3D" parent="Vip Oda/Vip Mini Table3" unique_id=906765477]
+transform = Transform3D(-4.371139e-08, 0, 0.99999994, 0, 0.99999994, 0, -1, 0, -4.3711385e-08, 0.75, 1.969, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="Table Side 4" type="Sprite3D" parent="Vip Oda/Vip Mini Table3" unique_id=896910854]
+transform = Transform3D(-4.371139e-08, 0, 0.99999994, 0, 0.99999994, 0, -1, 0, -4.3711385e-08, -0.75, 1.969, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Vip Oda/Vip Mini Table3" unique_id=336193732]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Vip Oda/Vip Mini Table3/StaticBody3D" unique_id=1914374693]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011871338, 1.0323486, 0.07852173)
+shape = SubResource("BoxShape3D_4bby3")
+
+[node name="Vip Mini Table4" type="Node3D" parent="Vip Oda" unique_id=1136252387]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7720547, 0, 1.6593947)
+
+[node name="Table Top" type="Sprite3D" parent="Vip Oda/Vip Mini Table4" unique_id=73842083]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 2, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("20_wsfwu")
+
+[node name="Table Side 1" type="Sprite3D" parent="Vip Oda/Vip Mini Table4" unique_id=1030949161]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1.969, 0.75)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="Table Leg 1" type="Sprite3D" parent="Vip Oda/Vip Mini Table4" unique_id=792240486]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("22_nw1au")
+
+[node name="Table Leg 2" type="Sprite3D" parent="Vip Oda/Vip Mini Table4" unique_id=1995091282]
+transform = Transform3D(1.9106853e-15, -4.3711385e-08, 0.9999999, 0, 0.9999999, 4.3711385e-08, -0.99999994, 0, 1.9106853e-15, 0, 1.0000001, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("22_nw1au")
+
+[node name="Table Side 2" type="Sprite3D" parent="Vip Oda/Vip Mini Table4" unique_id=2028111525]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1.969, -0.75)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="Table Side 3" type="Sprite3D" parent="Vip Oda/Vip Mini Table4" unique_id=225909645]
+transform = Transform3D(-4.371139e-08, 0, 0.99999994, 0, 0.99999994, 0, -1, 0, -4.3711385e-08, 0.75, 1.969, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="Table Side 4" type="Sprite3D" parent="Vip Oda/Vip Mini Table4" unique_id=1489914601]
+transform = Transform3D(-4.371139e-08, 0, 0.99999994, 0, 0.99999994, 0, -1, 0, -4.3711385e-08, -0.75, 1.969, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Vip Oda/Vip Mini Table4" unique_id=522252115]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Vip Oda/Vip Mini Table4/StaticBody3D" unique_id=2008524803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011871338, 1.0323486, 0.07852173)
+shape = SubResource("BoxShape3D_4bby3")
+
+[node name="Vip Mini Table5" type="Node3D" parent="Vip Oda" unique_id=617875502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6615334, 0, 5.4103885)
+
+[node name="Table Top" type="Sprite3D" parent="Vip Oda/Vip Mini Table5" unique_id=1015672223]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 2, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("20_wsfwu")
+
+[node name="Table Side 1" type="Sprite3D" parent="Vip Oda/Vip Mini Table5" unique_id=200156198]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1.969, 0.75)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="Table Leg 1" type="Sprite3D" parent="Vip Oda/Vip Mini Table5" unique_id=362132605]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("22_nw1au")
+
+[node name="Table Leg 2" type="Sprite3D" parent="Vip Oda/Vip Mini Table5" unique_id=114200521]
+transform = Transform3D(1.9106853e-15, -4.3711385e-08, 0.9999999, 0, 0.9999999, 4.3711385e-08, -0.99999994, 0, 1.9106853e-15, 0, 1.0000001, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("22_nw1au")
+
+[node name="Table Side 2" type="Sprite3D" parent="Vip Oda/Vip Mini Table5" unique_id=952914587]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1.969, -0.75)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="Table Side 3" type="Sprite3D" parent="Vip Oda/Vip Mini Table5" unique_id=1868566665]
+transform = Transform3D(-4.371139e-08, 0, 0.99999994, 0, 0.99999994, 0, -1, 0, -4.3711385e-08, 0.75, 1.969, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="Table Side 4" type="Sprite3D" parent="Vip Oda/Vip Mini Table5" unique_id=1213361786]
+transform = Transform3D(-4.371139e-08, 0, 0.99999994, 0, 0.99999994, 0, -1, 0, -4.3711385e-08, -0.75, 1.969, 0)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21_nw1au")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Vip Oda/Vip Mini Table5" unique_id=735763341]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Vip Oda/Vip Mini Table5/StaticBody3D" unique_id=738150955]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011871338, 1.0323486, 0.07852173)
+shape = SubResource("BoxShape3D_4bby3")
+
+[node name="Drinks" type="Node3D" parent="." unique_id=313694185]
+
+[node name="Drink" type="Sprite3D" parent="Drinks" unique_id=2134754490]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.346685, 2.0143404, 5.499401)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("56_2njqo")
+script = ExtResource("56_w4r64")
+
+[node name="Drink4" type="Sprite3D" parent="Drinks" unique_id=586125250]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.968506, 2.0143404, 6.3300943)
+offset = Vector2(0, 4.5)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("56_2njqo")
+hframes = 6
+script = ExtResource("56_w4r64")
+empty_chance = null
+
+[node name="Drink5" type="Sprite3D" parent="Drinks" unique_id=178251670]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.668434, 2.0143404, 2.0552373)
+offset = Vector2(0, 4.5)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("56_2njqo")
+hframes = 6
+script = ExtResource("56_w4r64")
+empty_chance = null
+
+[node name="Drink6" type="Sprite3D" parent="Drinks" unique_id=1254230372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.71896, 2.0143404, 2.294691)
+offset = Vector2(0, 4.5)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("56_2njqo")
+hframes = 6
+script = ExtResource("56_w4r64")
+empty_chance = null
+
+[node name="Drink7" type="Sprite3D" parent="Drinks" unique_id=2143538453]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.408743, 2.0143404, 1.6614599)
+offset = Vector2(0, 4.5)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("56_2njqo")
+hframes = 6
+script = ExtResource("56_w4r64")
+empty_chance = null
+
+[node name="Drink23" type="Sprite3D" parent="Drinks" unique_id=1848375368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.156705, 2.0143404, 2.1049275)
+offset = Vector2(0, 4.5)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("56_2njqo")
+hframes = 6
+script = ExtResource("56_w4r64")
+empty_chance = null
+
+[node name="Drink24" type="Sprite3D" parent="Drinks" unique_id=452582053]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.93635035, 2.0143404, 2.7466211)
+offset = Vector2(0, 4.5)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("56_2njqo")
+hframes = 6
+script = ExtResource("56_w4r64")
+empty_chance = null
+
+[node name="Drink25" type="Sprite3D" parent="Drinks" unique_id=1730827827]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5275598, 2.0143404, 2.7466211)
+offset = Vector2(0, 4.5)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("56_2njqo")
+hframes = 6
+script = ExtResource("56_w4r64")
+empty_chance = null
+
+[node name="Drink26" type="Sprite3D" parent="Drinks" unique_id=182409545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.212952, 2.0143404, 2.7466211)
+offset = Vector2(0, 4.5)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("56_2njqo")
+hframes = 6
+script = ExtResource("56_w4r64")
+empty_chance = null
+
+[node name="Drink28" type="Sprite3D" parent="Drinks" unique_id=1459029183]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.374834, 2.503121, 1.1635141)
+offset = Vector2(0, 4.5)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("56_2njqo")
+hframes = 6
+script = ExtResource("56_w4r64")
+empty_chance = null
+
+[node name="Drink29" type="Sprite3D" parent="Drinks" unique_id=2096889978]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.633438, 2.503121, 1.4336286)
+offset = Vector2(0, 4.5)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("56_2njqo")
+hframes = 6
+script = ExtResource("56_w4r64")
+empty_chance = null
+
+[node name="Drink30" type="Sprite3D" parent="Drinks" unique_id=171927881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.633438, 2.503121, 0.8339708)
+offset = Vector2(0, 4.5)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("56_2njqo")
+hframes = 6
+script = ExtResource("56_w4r64")
+empty_chance = null
+
+[node name="Drink31" type="Sprite3D" parent="Drinks" unique_id=1919533216]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.633438, 2.503121, -1.4208741)
+offset = Vector2(0, 4.5)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("56_2njqo")
+hframes = 6
+script = ExtResource("56_w4r64")
+empty_chance = null
+
+[node name="Drink32" type="Sprite3D" parent="Drinks" unique_id=1337574525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.633438, 2.503121, -4.7291865)
+offset = Vector2(0, 4.5)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("56_2njqo")
+hframes = 6
+script = ExtResource("56_w4r64")
+empty_chance = null
+
+[node name="Drink8" type="Sprite3D" parent="Drinks" unique_id=1741117679]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.408743, 1.0390978, -2.8176918)
+offset = Vector2(0, 4.5)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("56_2njqo")
+hframes = 6
+script = ExtResource("56_w4r64")
+empty_chance = null
+
+[node name="Drink9" type="Sprite3D" parent="Drinks" unique_id=1197089954]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.091799, 1.0390978, -3.1826553)
+offset = Vector2(0, 4.5)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("56_2njqo")
+hframes = 6
+script = ExtResource("56_w4r64")
+empty_chance = null
+
+[node name="Drink10" type="Sprite3D" parent="Drinks" unique_id=766228270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.47818, 1.0390978, -3.4071827)
+offset = Vector2(0, 4.5)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("56_2njqo")
+hframes = 6
+script = ExtResource("56_w4r64")
+empty_chance = null
+
+[node name="Drink11" type="Sprite3D" parent="Drinks" unique_id=272348419]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.119495, 1.0390978, -3.6544416)
+offset = Vector2(0, 4.5)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("56_2njqo")
+hframes = 6
+script = ExtResource("56_w4r64")
+empty_chance = null
+
+[node name="Drink16" type="Sprite3D" parent="Drinks" unique_id=542355765]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.36663, 1.0390978, -3.6544416)
+offset = Vector2(0, 4.5)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("56_2njqo")
+hframes = 6
+script = ExtResource("56_w4r64")
+empty_chance = null
+
+[node name="Drink17" type="Sprite3D" parent="Drinks" unique_id=9006399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.703087, 1.0390978, -3.044369)
+offset = Vector2(0, 4.5)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("56_2njqo")
+hframes = 6
+script = ExtResource("56_w4r64")
+empty_chance = null
+
+[node name="Drink18" type="Sprite3D" parent="Drinks" unique_id=230504280]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.061676, 1.0390978, -4.6077423)
+offset = Vector2(0, 4.5)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("56_2njqo")
+hframes = 6
+script = ExtResource("56_w4r64")
+empty_chance = null
+
+[node name="Drink19" type="Sprite3D" parent="Drinks" unique_id=196181651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.71918, 1.0390978, -3.7833104)
+offset = Vector2(0, 4.5)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("56_2njqo")
+hframes = 6
+script = ExtResource("56_w4r64")
+empty_chance = null
+
+[node name="Drink20" type="Sprite3D" parent="Drinks" unique_id=1369328178]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.331696, 1.0390978, -2.7813535)
+offset = Vector2(0, 4.5)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("56_2njqo")
+hframes = 6
+script = ExtResource("56_w4r64")
+empty_chance = null
+
+[node name="Drink21" type="Sprite3D" parent="Drinks" unique_id=2137260819]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.293674, 1.0390978, -3.181037)
+offset = Vector2(0, 4.5)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("56_2njqo")
+hframes = 6
+script = ExtResource("56_w4r64")
+empty_chance = null
+
+[node name="Drink22" type="Sprite3D" parent="Drinks" unique_id=1174130758]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.91122, 1.0390978, -5.3417377)
+offset = Vector2(0, 4.5)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("56_2njqo")
+hframes = 6
+script = ExtResource("56_w4r64")
+empty_chance = null
+
+[node name="Drink12" type="Sprite3D" parent="Drinks" unique_id=1614418244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.755188, 1.0390978, -3.6544416)
+offset = Vector2(0, 4.5)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("56_2njqo")
+hframes = 6
+script = ExtResource("56_w4r64")
+empty_chance = null
+
+[node name="Drink13" type="Sprite3D" parent="Drinks" unique_id=1572327106]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.02506, 1.0390978, -3.345655)
+offset = Vector2(0, 4.5)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("56_2njqo")
+hframes = 6
+script = ExtResource("56_w4r64")
+empty_chance = null
+
+[node name="Drink14" type="Sprite3D" parent="Drinks" unique_id=526658524]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.02506, 1.0390978, -3.345655)
+offset = Vector2(0, 4.5)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("56_2njqo")
+hframes = 6
+script = ExtResource("56_w4r64")
+empty_chance = null
+
+[node name="Drink15" type="Sprite3D" parent="Drinks" unique_id=761170372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.593166, 1.0390978, -3.345655)
+offset = Vector2(0, 4.5)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("56_2njqo")
+hframes = 6
+script = ExtResource("56_w4r64")
+empty_chance = null
+
+[node name="Halil" type="Sprite3D" parent="." unique_id=2070692696]
+transform = Transform3D(-4, 0, -3.496911e-07, 0, 4, 0, 3.496911e-07, 0, -4, -14.936436, 2.2518268, 0.7568865)
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("58_v353o")
+
+[node name="Path3D" type="Path3D" parent="." unique_id=957419496]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.720358, 0, 0)
+curve = SubResource("Curve3D_qabd1")
+
+[node name="PathFollow3D" type="PathFollow3D" parent="Path3D" unique_id=497379457]
+transform = Transform3D(-0.19404623, 0, -0.98098, 0, 1, 0, 0.98098, 0, -0.19404623, -0.27443027, 0, 0.32340813)
+
+[node name="PixelArtSprites" type="Node" parent="." unique_id=1215444302]
+script = ExtResource("60_w4nmx")
+shader = ExtResource("61_orpo8")
+
+[node name="InteractableObjects" type="Node3D" parent="." unique_id=1666530958]
+
+[node name="Guard" type="Node3D" parent="InteractableObjects" unique_id=1193412568]
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="InteractableObjects/Guard" unique_id=654414913]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 18.221992, 2.425889, 1.2937748)
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_gxqjq")
+frame_progress = 0.51930076
+script = ExtResource("31_2h7bj")
+
+[node name="Blocker" type="StaticBody3D" parent="InteractableObjects/Guard" unique_id=192315642]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.26709, 1.2658422, 1.370522)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractableObjects/Guard/Blocker" unique_id=414566150]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18383789, 0, 0.7916565)
+shape = SubResource("BoxShape3D_5bnra")
+
+[node name="GuardTalk" type="Area3D" parent="InteractableObjects/Guard" unique_id=594609949 node_paths=PackedStringArray("highlight_sprites")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.135965, 0.87013364, 1.7771559)
+script = ExtResource("63_orpo8")
+empty_message = "Guard: This is VIP, you can't go inside!!"
+highlight_sprites = [NodePath("")]
+highlight_color = Color(2.7617056, 2.5902116, 8.638445e-06, 1)
+prompt_text = "Talk"
+prompt_offset = Vector3(-0.885, 2, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractableObjects/Guard/GuardTalk" unique_id=1935983814]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18017578, 1.124939, 0.4684143)
+shape = SubResource("BoxShape3D_jqqwx")
+
+[node name="BarDrink" type="Area3D" parent="InteractableObjects" unique_id=1487110227 node_paths=PackedStringArray("highlight_sprites")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.187156, 1.8218737, 1.5244226)
+script = ExtResource("63_orpo8")
+grants_flag = "has_drink"
+grant_message = "You Got a drink from bar."
+empty_message = "One drink is enough."
+highlight_sprites = [null]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractableObjects/BarDrink" unique_id=367101732]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6756258, 0, -0.0904541)
+shape = SubResource("BoxShape3D_bru5l")
+
+[node name="Patron" type="Area3D" parent="InteractableObjects" unique_id=142362745 node_paths=PackedStringArray("highlight_sprites")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3789287, 0, -2.0406256)
+script = ExtResource("63_orpo8")
+required_flag = "has_drink"
+grants_flag = "is_guard_distracted"
+consumes_required_flag = true
+grant_message = "Guest: WHAT ARE YOU DOING?! GUARDDD!!!"
+locked_message = "(I need to get something to do)"
+highlight_sprites = [NodePath("../../Ana Mekan/Human Shadows/Shadow 19")]
+highlight_color = Color(0.80064976, 0.6504102, 5.0055983e-06, 1)
+prompt_text = "Pour"
+prompt_offset = Vector3(0, 3.61, 0.565)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractableObjects/Patron" unique_id=1632516018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1529727, 1.4779077, 2.4486787)
+shape = SubResource("BoxShape3D_orpo8")
+
+[node name="Sedative" type="Area3D" parent="InteractableObjects" unique_id=1390890834]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.629017, 0.9327812, 5.8037224)
+script = ExtResource("63_orpo8")
+grants_flag = "has_vip_sedative"
+grant_message = "(You got sedative.)"
+
+[node name="Sprite3D" type="Sprite3D" parent="InteractableObjects/Sedative" unique_id=272038438]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -0.508976, 1.4586763, 0.092954636)
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("65_4hauy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractableObjects/Sedative" unique_id=568770724]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1168213, 0.7060547, -1.0481567)
+shape = SubResource("BoxShape3D_d3ryr")
+
+[node name="Halil" type="Area3D" parent="InteractableObjects" unique_id=1857851864]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.569452, 1.6253748, 2.5204685)
+script = ExtResource("64_bewav")
+target_name = "Halil"
+dream_scene_path = "uid://dh8xx6w4jqgof"
+required_flag = "has_vip_sedative"
+grant_message = "(You poured the sedative into his drink.)"
+locked_message = "(Not now.)"
+empty_message = ""
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractableObjects/Halil" unique_id=1223868740]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.081433296, 0, -1.83286)
+shape = SubResource("BoxShape3D_44ukr")
+
+[node name="GuardSwitch" type="Node" parent="." unique_id=1904793888 node_paths=PackedStringArray("hide_nodes", "disable_shapes")]
+script = ExtResource("64_3ab8t")
+flag = &"is_guard_distracted"
+hide_nodes = [NodePath("../InteractableObjects/Guard")]
+disable_shapes = [NodePath("../InteractableObjects/Guard/Blocker/CollisionShape3D"), NodePath("../InteractableObjects/Guard/GuardTalk/CollisionShape3D")]
+delay = 1.0
+
+[node name="DrinkSwitch" type="Node" parent="." unique_id=68506454 node_paths=PackedStringArray("hide_nodes", "disable_shapes")]
+script = ExtResource("64_3ab8t")
+flag = &"has_vip_sedative"
+hide_nodes = [NodePath("../InteractableObjects/BarDrink"), NodePath("../InteractableObjects/Patron"), NodePath("../InteractableObjects/Sedative")]
+disable_shapes = [NodePath("../InteractableObjects/BarDrink/CollisionShape3D"), NodePath("../InteractableObjects/Patron/CollisionShape3D")]
