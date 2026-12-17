@@ -1,7 +1,7 @@
 class_name TargetNPC
 extends InteractableObject
 ## Uyutulacak hedef karakter (Atahan, Halil, Gözde).
-## Gereken bayrak (örn. has_soaked_towel) yoksa locked_message gösterilir ("Şu an yapamazsın.").
+## Gereken bayrak (örn. has_soaked_towel) yoksa locked_message gösterilir ("(You can't do that.)").
 ## Bayrak varsa hedef uyutulur ve LevelManager üzerinden rüyaya geçilir.
 ## Sahne yapısı InteractableObject ile aynı: Area3D (bu script) + CollisionShape3D.
 
@@ -21,7 +21,7 @@ signal target_neutralized(target_name: String)
 
 func _init() -> void:
 	# NPC'ler için varsayılan mesaj (Inspector'dan değiştirilebilir).
-	locked_message = "Şu an yapamazsın."
+	locked_message = "(You can't do that.)"
 
 
 func interact(_player: PlayerInteraction) -> void:
