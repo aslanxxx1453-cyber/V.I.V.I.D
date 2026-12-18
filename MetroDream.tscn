@@ -27,6 +27,7 @@
 [ext_resource type="AudioStream" uid="uid://b6cubrej82vlk" path="res://Assets/Sounds/1. Rüya_metor_sesi_ver4.mp3" id="21_e7abb"]
 [ext_resource type="AudioStream" uid="uid://by1mvqwv2bgc8" path="res://Assets/Sounds/TV Kapantma Sesi.mp3" id="26_nkl1v"]
 [ext_resource type="Script" uid="uid://bq651lwsaffcj" path="res://DreamExitTransition.gd" id="27_17e5m"]
+[ext_resource type="Script" uid="uid://bx18wnr0y1h4c" path="res://TutorialHint.gd" id="28_17e5m"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_u8kf4"]
 atlas = ExtResource("3_jcb3f")
@@ -525,3 +526,12 @@ bus = &"SFX"
 [node name="DreamExit" type="Node" parent="." unique_id=156280738 node_paths=PackedStringArray("sounds")]
 script = ExtResource("27_17e5m")
 sounds = [NodePath("../Audio/TVOff")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2129211083]
+script = ExtResource("28_17e5m")
+tutorial_id = "dream1"
+title = "Dream: Subway Ring"
+text = " Dodge Popsie Man's punches with A /
+  D. ⏎ After a successful dodge, counter
+  with Space or Left Click. ⏎ Knock him
+  out before your HP runs out."

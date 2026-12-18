@@ -13,7 +13,9 @@ const FLAG_NAMES: Array[StringName] = [
 	# Ep 2
 	&"has_drink", &"is_guard_distracted", &"has_vip_sedative",
 	# Ep 3
-	&"has_fake_pills", &"has_meeting_docs", &"are_pills_swapped", &"are_docs_copied",
+	&"has_fake_pills", &"has_meeting_docs", &"are_docs_rejected",
+	&"has_table_docs_1", &"has_table_docs_2", &"has_table_docs_3",
+	&"are_docs_delivered", &"are_pills_swapped",
 ]
 
 # --- Hub (her bölüm) ---
@@ -30,11 +32,21 @@ var has_drink: bool = false
 var is_guard_distracted: bool = false
 var has_vip_sedative: bool = false
 
-# --- Ep 3 ---
+# --- Ep 3 --- (akış: sekreterden belgeler → Gözde reddeder → masalardan belgeler → Gözde'ye teslim →
+#               ilaçlar alınıp değiştirilir → oturan Gözde'ye ilaç verilir → rüya)
 var has_fake_pills: bool = false # Ep 3 başında reset_episode_flags(3) ile true olur.
+## Sekreterin masasından toplantı belgeleri alındı.
 var has_meeting_docs: bool = false
+## Gözde belgeleri beğenmedi; masalardaki belgeler toplanabilir.
+var are_docs_rejected: bool = false
+## Toplantı masalarındaki belgeler (her masa bir bayrak).
+var has_table_docs_1: bool = false
+var has_table_docs_2: bool = false
+var has_table_docs_3: bool = false
+## Tüm belgeler Gözde'ye verildi; Gözde ilaçlarını istiyor.
+var are_docs_delivered: bool = false
+## İlaçlar sekreterden alındı ve etkisiz haplarla değiştirildi; Gözde toplantı masasına oturur.
 var are_pills_swapped: bool = false
-var are_docs_copied: bool = false
 
 
 ## Bayrağı değiştirir ve flag_changed sinyalini yayar.

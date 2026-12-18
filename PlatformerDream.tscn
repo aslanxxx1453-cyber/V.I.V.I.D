@@ -21,6 +21,7 @@
 [ext_resource type="AudioStream" uid="uid://d23ahavxybx3i" path="res://Assets/Sounds/Zıplama sesi.mp3" id="19_rtv8x"]
 [ext_resource type="Script" uid="uid://bq651lwsaffcj" path="res://DreamExitTransition.gd" id="21_72vcn"]
 [ext_resource type="AudioStream" uid="uid://bu5lu7ht57uym" path="res://Assets/Sounds/2.Rüya Baloncuk Sesi.mp3" id="21_v5gva"]
+[ext_resource type="Script" uid="uid://bx18wnr0y1h4c" path="res://TutorialHint.gd" id="22_72vcn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gxqjq"]
 size = Vector2(688, 24)
@@ -262,6 +263,7 @@ text = "Şeker"
 metadata/_edit_use_anchors_ = true
 
 [node name="CandyBar" type="ProgressBar" parent="HUD" unique_id=816475087]
+modulate = Color(2.6076477, 0, 0, 1)
 offset_left = 32.0
 offset_top = 48.0
 offset_right = 332.0
@@ -645,3 +647,13 @@ bus = &"SFX"
 [node name="DreamExit" type="Node" parent="." unique_id=833366468]
 script = ExtResource("21_72vcn")
 hold_time = 1.5
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=94114743]
+script = ExtResource("22_72vcn")
+tutorial_id = "dream2"
+title = "Dream: Candy Tower"
+text = "Move with A / D and jump with Space,
+  one step at a time. ⏎ Barrel color shows
+  its bounce: Green 1, Yellow 2, Red 3
+  steps. ⏎ Collect enough candy and reach
+  Halil before the foam drowns you."

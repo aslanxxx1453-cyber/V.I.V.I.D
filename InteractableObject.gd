@@ -14,7 +14,7 @@ signal interacted(object_id: String)
 ## Etkileşim için gereken bayrak. Boş = şart yok.
 @export var required_flag: String = ""
 ## Ek şartlar: required_flag ile birlikte bunların HEPSİ true olmalı.
-## Örn. Gözde: required_flag = are_docs_copied, required_flags = [are_pills_swapped]
+## Örn. Gözde'ye belge teslimi: required_flag = has_table_docs_1, required_flags = [has_table_docs_2, has_table_docs_3]
 @export var required_flags: Array[String] = []
 ## Etkileşince verilecek bayrak. Boş = bayrak vermez. Bir kez verilir, sonra nesne "boş" olur.
 @export var grants_flag: String = ""

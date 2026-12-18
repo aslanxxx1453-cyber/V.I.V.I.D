@@ -19,6 +19,8 @@ static var game_completed: bool = false
 static var sound_on: bool = true
 ## "tr" veya "en".
 static var language: String = "tr"
+## Görülmüş öğretici kartlarının tutorial_id'leri (TutorialHint, only_once).
+static var seen_tutorials: PackedStringArray = []
 
 static var _loaded: bool = false
 
@@ -34,6 +36,7 @@ static func load_save() -> void:
 	game_completed = config.get_value("progress", "game_completed", false)
 	sound_on = config.get_value("settings", "sound_on", true)
 	language = config.get_value("settings", "language", "tr")
+	seen_tutorials = config.get_value("progress", "seen_tutorials", PackedStringArray())
 	if not language in LANGUAGES:
 		language = "tr"
 
@@ -46,6 +49,7 @@ static func save() -> void:
 	config.set_value("progress", "game_completed", game_completed)
 	config.set_value("settings", "sound_on", sound_on)
 	config.set_value("settings", "language", language)
+	config.set_value("progress", "seen_tutorials", seen_tutorials)
 	var error: Error = config.save(SAVE_PATH)
 	if error != OK:
 		push_error("GameSave: Kayıt yazılamadı (%s)." % error_string(error))
@@ -87,4 +91,15 @@ static func set_language(value: String) -> void:
 		return
 	language = value
 	apply_settings()
+	save()
+
+
+static func has_seen_tutorial(tutorial_id: String) -> bool:
+	return tutorial_id in seen_tutorials
+
+
+static func mark_tutorial_seen(tutorial_id: String) -> void:
+	if tutorial_id.is_empty() or tutorial_id in seen_tutorials:
+		return
+	seen_tutorials.append(tutorial_id)
 	save()

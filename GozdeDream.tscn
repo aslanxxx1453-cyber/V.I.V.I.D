@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://d0035y70r0w0m" path="res://Assets/Sprites/PlatformDreamAssets/Chibi_Dilara_Walking.png" id="10_svc7m"]
 [ext_resource type="Script" uid="uid://bpirxldbcjv5y" path="res://ShakeCamera2D.gd" id="11_oqkuq"]
 [ext_resource type="Script" uid="uid://bme8fi88yoxwf" path="res://BossDreamAudio.gd" id="12_l80de"]
+[ext_resource type="Script" uid="uid://bx18wnr0y1h4c" path="res://TutorialHint.gd" id="16_j5esp"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v7q4e"]
 texture = ExtResource("4_lbrtj")
@@ -164,7 +165,7 @@ eye_point = NodePath("EyePoint")
 transition_camera = NodePath("TransitionCamera")
 fade_overlay = NodePath("HUD/Fade")
 
-[node name="PhaseOne" type="Node2D" parent="." unique_id=1078793483 node_paths=PackedStringArray("player", "camera", "machines_root", "buttons_root", "letters_root", "dispenser_point", "belt_start", "belt_end", "belt_sprite", "nerve_bar", "hud")]
+[node name="PhaseOne" type="Node2D" parent="." unique_id=1078793483 node_paths=PackedStringArray("player", "camera", "machines_root", "buttons_root", "letters_root", "dispenser_point", "belt_start", "belt_end", "nerve_bar", "hud")]
 script = ExtResource("2_lbrtj")
 player = NodePath("Player")
 camera = NodePath("Player/Camera2D")
@@ -175,7 +176,6 @@ letters_root = NodePath("Letters")
 dispenser_point = NodePath("Dispenser")
 belt_start = NodePath("BeltStart")
 belt_end = NodePath("BeltEnd")
-belt_sprite = NodePath("")
 nerve_per_shred = 50.0
 nerve_bar = NodePath("../HUD/NerveBar")
 hud = NodePath("../HUD/NerveBar")
@@ -395,3 +395,13 @@ color = Color(0, 0, 0, 0.03137255)
 script = ExtResource("12_l80de")
 controller = NodePath("..")
 mail_phase = NodePath("../PhaseOne")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=851695766]
+script = ExtResource("16_j5esp")
+tutorial_id = "dream3_phase1"
+title = "Dream: Inside Her Head"
+text = "Walk with A / D. Hold E at a
+  department button to stop that machine.
+Let the letters reach the shredder to
+  fill Gözde's nerve bar."
+only_once = false

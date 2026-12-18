@@ -22,6 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://d0035y70r0w0m" path="res://Assets/Sprites/PlatformDreamAssets/Chibi_Dilara_Walking.png" id="19_rfvmr"]
 [ext_resource type="Script" uid="uid://bq651lwsaffcj" path="res://DreamExitTransition.gd" id="21_gbeww"]
 [ext_resource type="Texture2D" uid="uid://tjxguq4iei4i" path="res://Assets/Object PNG_s/Atahan_s House/Playstation 5.png" id="22_d47y2"]
+[ext_resource type="Script" uid="uid://bx18wnr0y1h4c" path="res://TutorialHint.gd" id="23_crqrh"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v7q4e"]
 texture = ExtResource("4_4ugrr")
@@ -412,3 +413,14 @@ texture = ExtResource("22_d47y2")
 
 [node name="DocumentLanding" type="Marker2D" parent="." unique_id=768096239]
 position = Vector2(0, 263)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1762015388]
+script = ExtResource("23_crqrh")
+tutorial_id = "dream3_phase2"
+title = "Dream: The Machine-Dragon"
+text = "You cannot attack, only survive.
+  Move with A / D, jump with Space, drop
+  through a platform with S. 
+Every attack tires Gözde. Dodge until she
+  collapses."
+only_once = false

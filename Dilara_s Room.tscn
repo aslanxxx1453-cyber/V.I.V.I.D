@@ -31,6 +31,7 @@
 [ext_resource type="Script" uid="uid://h0joce8rkiav" path="res://HubWakeUp.gd" id="29_jnka2"]
 [ext_resource type="AudioStream" uid="uid://iyf343fbuetk" path="res://Assets/Sounds/Dilaranın Alarm Sesi.mp3" id="30_1blpd"]
 [ext_resource type="AudioStream" uid="uid://w6c7b608css1" path="res://Assets/Sounds/Kapı Açma Sesi.mp3" id="31_1blpd"]
+[ext_resource type="Script" uid="uid://bx18wnr0y1h4c" path="res://TutorialHint.gd" id="32_pc2ew"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_70a2y"]
 height = 4.0
@@ -532,3 +533,12 @@ stream = ExtResource("31_1blpd")
 [node name="AudioStreamPlayer4" type="AudioStreamPlayer" parent="WakeUp" unique_id=6991070]
 
 [node name="AudioStreamPlayer5" type="AudioStreamPlayer" parent="WakeUp" unique_id=325604526]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=384321502]
+script = ExtResource("32_pc2ew")
+tutorial_id = "hub_controls"
+title = "How to Play"
+text = " Move with A / D or the arrow keys. ⏎
+  Press E near a highlighted object to
+  interact. ⏎ Take the V.I.V.I.D. device
+  from the desk before leaving."
