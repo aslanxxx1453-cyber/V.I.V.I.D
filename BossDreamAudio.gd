@@ -104,7 +104,7 @@ func _on_machine_blocked_changed(_department: int, is_blocked: bool) -> void:
 	_blocked_count = maxi(_blocked_count + (1 if is_blocked else -1), 0)
 	if machine_blocked_loop == null:
 		return
-	if _blocked_count > 0 and not machine_blocked_loop.playing:
+	if _blocked_count > 0 and not machine_blocked_loop.has_stream_playback():
 		machine_blocked_loop.play()
 	elif _blocked_count == 0:
 		machine_blocked_loop.stop()

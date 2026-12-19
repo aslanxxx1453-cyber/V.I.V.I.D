@@ -32,12 +32,12 @@ func _ready() -> void:
 
 func _on_first_sound_finished() -> void:
 	if follow_delay > 0.0:
-		get_tree().create_timer(follow_delay).timeout.connect(_play_follow_sounds)
+		get_tree().create_timer(follow_delay, false).timeout.connect(_play_follow_sounds)
 	else:
 		_play_follow_sounds()
 
 
 func _play_follow_sounds() -> void:
 	for player: AudioStreamPlayer in follow_sounds:
-		if player != null and player.stream != null and not player.playing:
+		if player != null and player.stream != null and not player.has_stream_playback():
 			player.play()

@@ -167,7 +167,7 @@ func _on_player_died(reason: String) -> void:
 	if OS.is_debug_build():
 		print("[Platformer] Dilara öldü: %s" % reason)
 	# Timer'a bağlanıyor (await değil): sahne bu arada kapanırsa çağrı kendiliğinden düşer.
-	get_tree().create_timer(lose_delay).timeout.connect(_on_lose_delay_finished)
+	get_tree().create_timer(lose_delay, false).timeout.connect(_on_lose_delay_finished)
 
 
 ## Rüya bitti (kazanma veya ölüm): her şeyi durdur.

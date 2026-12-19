@@ -44,7 +44,7 @@ func _process(delta: float) -> void:
 	content.position.y -= scroll_speed * delta
 	if content.position.y + content.size.y < 0.0:
 		_finished = true
-		get_tree().create_timer(maxf(end_delay, 0.01)).timeout.connect(LevelManager.go_to_main_menu)
+		get_tree().create_timer(maxf(end_delay, 0.01)).timeout.connect(_go_to_main_menu)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -61,4 +61,14 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _finish() -> void:
 	_finished = true
+	_go_to_main_menu()
+
+
+## Geçiş sürerken (jenerik daha açılıyorken) go_to_main_menu() yok sayılır: geçiş bitince tekrar denenir,
+## yoksa jenerikte takılı kalınırdı.
+func _go_to_main_menu() -> void:
+	if LevelManager.is_transitioning:
+		if not LevelManager.transition_finished.is_connected(_go_to_main_menu):
+			LevelManager.transition_finished.connect(_go_to_main_menu, CONNECT_ONE_SHOT)
+		return
 	LevelManager.go_to_main_menu()

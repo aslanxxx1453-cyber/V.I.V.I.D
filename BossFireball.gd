@@ -48,6 +48,9 @@ func hits(body: Node2D) -> bool:
 func stop() -> void:
 	if _tween != null and _tween.is_valid():
 		_tween.kill()
+	# Uçarken durdurulursa (Dilara öldü / Gözde bayıldı) havada asılı kalmasın.
+	is_flying = false
+	visible = false
 
 
 func _on_arrived() -> void:

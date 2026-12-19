@@ -44,8 +44,8 @@ func neutralize_target() -> void:
 	if OS.is_debug_build():
 		print("[TargetNPC] %s uyutuldu" % target_name)
 	target_neutralized.emit(target_name)
-	await get_tree().create_timer(transition_delay).timeout
-	trigger_dream_transition()
+	# Timer'a bağlanıyor (await değil): sahne bu arada kapanırsa (Pause → Restart) çağrı kendiliğinden düşer.
+	get_tree().create_timer(transition_delay, false).timeout.connect(trigger_dream_transition)
 
 
 ## Uyutulmuş hedefin üstünde tekrar "E" çıkmasın.

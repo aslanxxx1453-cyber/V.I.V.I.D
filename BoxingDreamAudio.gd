@@ -128,12 +128,12 @@ func _play(player: AudioStreamPlayer) -> void:
 
 ## Ambiyans/müzik: Inspector'da Autoplay açık değilse başlatır.
 func _play_loop(player: AudioStreamPlayer) -> void:
-	if player != null and player.stream != null and not player.playing:
+	if player != null and player.stream != null and not player.has_stream_playback():
 		player.play()
 
 
 func _fade_out(player: AudioStreamPlayer) -> void:
-	if player == null or not player.playing:
+	if player == null or not player.has_stream_playback():
 		return
 	var tween: Tween = create_tween()
 	tween.tween_property(player, "volume_db", -60.0, maxf(end_fade_time, 0.01))

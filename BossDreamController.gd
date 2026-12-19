@@ -166,7 +166,7 @@ func on_player_died() -> void:
 	if OS.is_debug_build():
 		print("[Gözde Rüyası] Dilara öldü → lose screen, Faz 2'den tekrar")
 	# Timer'a bağlanıyor (await değil): sahne bu arada kapanırsa çağrı kendiliğinden düşer.
-	get_tree().create_timer(lose_delay).timeout.connect(_on_lose_delay_finished)
+	get_tree().create_timer(lose_delay, false).timeout.connect(_on_lose_delay_finished)
 
 
 # --- Faz 1 ---
@@ -191,7 +191,7 @@ func _on_nerve_filled() -> void:
 		print("[Gözde Rüyası] Sinir barı doldu → Faz 2'ye geçiş")
 	if phase_one.camera != null:
 		phase_one.camera.shake(head_hit_shake_strength, head_hit_shake_duration)
-	get_tree().create_timer(maxf(head_hit_shake_duration, 0.01)).timeout.connect(_zoom_to_eye)
+	get_tree().create_timer(maxf(head_hit_shake_duration, 0.01), false).timeout.connect(_zoom_to_eye)
 
 
 func _zoom_to_eye() -> void:
@@ -250,7 +250,7 @@ func _win() -> void:
 
 
 func _on_collapse_fallen() -> void:
-	get_tree().create_timer(maxf(collapse_delay, 0.01)).timeout.connect(_release_document)
+	get_tree().create_timer(maxf(collapse_delay, 0.01), false).timeout.connect(_release_document)
 
 
 ## İmzalı belge yukarıdan salınarak iner; masaya değdiği an rüyadan çıkılır (GDD §4.2).
@@ -280,7 +280,7 @@ func _set_document_fall(progress: float) -> void:
 func _on_document_landed() -> void:
 	document_landed.emit()
 	if document_land_delay > 0.0:
-		get_tree().create_timer(document_land_delay).timeout.connect(_on_collapse_finished)
+		get_tree().create_timer(document_land_delay, false).timeout.connect(_on_collapse_finished)
 	else:
 		_on_collapse_finished()
 

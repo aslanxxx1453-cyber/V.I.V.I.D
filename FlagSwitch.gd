@@ -54,7 +54,7 @@ func _on_flag_changed(flag_name: StringName, value: bool) -> void:
 		_apply()
 	else:
 		# Timer'a bağlanıyor (await değil): sahne kapanırsa çağrı kendiliğinden düşer.
-		get_tree().create_timer(delay).timeout.connect(_apply)
+		get_tree().create_timer(delay, false).timeout.connect(_apply)
 
 
 func _apply() -> void:

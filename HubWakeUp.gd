@@ -68,12 +68,13 @@ func _ready() -> void:
 		LevelManager.fade_in_started.connect(_on_fade_in_started, CONNECT_ONE_SHOT)
 	else:
 		# Geçiş yok (F6): siyah ekran beklemesi kadar sonra "açılış" anı.
-		get_tree().create_timer(maxf(black_hold, 0.01)).timeout.connect(_on_fade_in_started.bind(open_time))
+		get_tree().create_timer(maxf(black_hold, 0.01), false).timeout.connect(_on_fade_in_started.bind(open_time))
 
 
 func _on_fade_in_started(open_time: float) -> void:
 	_play(_open_sound)
-	if _alarm == null or not _alarm.playing:
+	# has_stream_playback: oyun duraklatılmışken de true (playing false döner, alarm susmadan kalırdı).
+	if _alarm == null or not _alarm.has_stream_playback():
 		return
 	var fade_time: float = open_time if alarm_fade_out < 0.0 else alarm_fade_out
 	if fade_time <= 0.0:

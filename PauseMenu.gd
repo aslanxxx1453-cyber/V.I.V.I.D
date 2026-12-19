@@ -70,13 +70,13 @@ func handle_back() -> bool:
 	return false
 
 
-func _show_settings(show: bool) -> void:
+func _show_settings(is_shown: bool) -> void:
 	if settings_panel == null:
 		return
-	settings_panel.visible = show
-	if show and sound_toggle != null:
+	settings_panel.visible = is_shown
+	if is_shown and sound_toggle != null:
 		sound_toggle.grab_focus()
-	elif not show and settings_button != null:
+	elif not is_shown and settings_button != null:
 		settings_button.grab_focus()
 
 

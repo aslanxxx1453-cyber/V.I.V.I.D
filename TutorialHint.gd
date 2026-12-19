@@ -74,7 +74,7 @@ func _ready() -> void:
 
 func _schedule_show() -> void:
 	if show_delay > 0.0:
-		get_tree().create_timer(show_delay).timeout.connect(show_hint)
+		get_tree().create_timer(show_delay, false).timeout.connect(show_hint)
 	else:
 		show_hint()
 
@@ -88,7 +88,7 @@ func show_hint() -> void:
 		return
 	# Lose screen / pause menüsü açıkken (oyun durmuşken) üst üste binmesin: sonra tekrar denenir.
 	if get_tree().paused or LevelManager.is_transitioning or LevelManager.is_cutscene_playing:
-		get_tree().create_timer(0.5).timeout.connect(show_hint)
+		get_tree().create_timer(0.5, false).timeout.connect(show_hint)
 		return
 	is_open = true
 	_opened_msec = Time.get_ticks_msec()
@@ -97,7 +97,7 @@ func show_hint() -> void:
 	if pause_game:
 		get_tree().paused = true
 	else:
-		get_tree().create_timer(maxf(auto_hide_time, 0.5)).timeout.connect(close_hint)
+		get_tree().create_timer(maxf(auto_hide_time, 0.5), false).timeout.connect(close_hint)
 	hint_shown.emit()
 
 

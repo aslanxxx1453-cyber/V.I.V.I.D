@@ -219,7 +219,7 @@ func _on_voice_finished(voice: AudioStreamPlayer2D) -> void:
 
 ## Müzik/ambiyans: Inspector'da Autoplay açık değilse başlatır.
 func _play_loop(audio: AudioStreamPlayer) -> void:
-	if audio != null and audio.stream != null and not audio.playing:
+	if audio != null and audio.stream != null and not audio.has_stream_playback():
 		audio.play()
 
 
@@ -241,7 +241,7 @@ func _kill_volume_tween(audio: AudioStreamPlayer) -> void:
 
 
 func _fade_out(audio: AudioStreamPlayer) -> void:
-	if audio == null or not audio.playing:
+	if audio == null or not audio.has_stream_playback():
 		return
 	_kill_volume_tween(audio)
 	var tween: Tween = create_tween()

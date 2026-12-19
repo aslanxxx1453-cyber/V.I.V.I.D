@@ -61,7 +61,8 @@ func _update_current_target() -> void:
 	var nearest: InteractableObject = null
 	var nearest_distance: float = INF
 	for candidate: InteractableObject in _candidates:
-		if not is_instance_valid(candidate):
+		# Gizli nesne (ör. FlagSwitch'in henüz göstermediği oturan Gözde) aynı yerdeki görünür nesnenin önüne geçmesin.
+		if not is_instance_valid(candidate) or not candidate.is_visible_in_tree():
 			continue
 		var distance: float = global_position.distance_squared_to(candidate.global_position)
 		if distance < nearest_distance:

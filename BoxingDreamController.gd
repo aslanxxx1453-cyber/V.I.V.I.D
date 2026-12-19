@@ -180,7 +180,11 @@ func on_player_defeated() -> void:
 	player_defeated.emit()
 	if OS.is_debug_build():
 		print("[Boxing] Dilara yenildi")
-	await get_tree().create_timer(lose_delay).timeout
+	# Timer'a bağlanıyor (await değil): sahne bu arada kapanırsa (Pause → Restart) çağrı kendiliğinden düşer.
+	get_tree().create_timer(lose_delay, false).timeout.connect(_on_lose_delay_finished)
+
+
+func _on_lose_delay_finished() -> void:
 	LevelManager.show_lose_screen()
 
 
@@ -277,7 +281,7 @@ func _on_boss_defeated() -> void:
 	if OS.is_debug_build():
 		print("[Boxing] Popsie Man nakavt")
 	# Timer'a bağlanıyor (await değil): sahne bu arada kapanırsa çağrı kendiliğinden düşer.
-	get_tree().create_timer(win_delay).timeout.connect(_on_win_delay_finished)
+	get_tree().create_timer(win_delay, false).timeout.connect(_on_win_delay_finished)
 
 
 func _on_win_delay_finished() -> void:

@@ -64,6 +64,14 @@ var _was_on_floor: bool = true
 
 var _coyote_timer: float = 0.0
 var _jump_buffer_timer: float = 0.0
+## Oyun duraklatmadan çıkarken (öğretici kartı / pause menüsü Space ile kapatıldı) Space basılıysa,
+## bırakılana kadar zıplama yok sayılır: kartı kapatan tuş Dilara'yı zıplatmasın.
+var _jump_locked: bool = false
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_UNPAUSED:
+		_jump_locked = true
 
 
 func _physics_process(delta: float) -> void:
@@ -77,7 +85,9 @@ func _physics_process(delta: float) -> void:
 	velocity.x = input_x * move_speed
 
 	_coyote_timer = coyote_time if is_on_floor() else maxf(_coyote_timer - delta, 0.0)
-	if accepts_input and can_jump and Input.is_action_just_pressed(&"jump"):
+	if _jump_locked and not Input.is_action_pressed(&"jump"):
+		_jump_locked = false
+	if accepts_input and can_jump and not _jump_locked and Input.is_action_just_pressed(&"jump"):
 		_jump_buffer_timer = jump_buffer_time
 	else:
 		_jump_buffer_timer = maxf(_jump_buffer_timer - delta, 0.0)
