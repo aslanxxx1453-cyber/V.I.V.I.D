@@ -2,12 +2,16 @@
 
 [ext_resource type="Script" uid="uid://borxrfs0p6p3r" path="res://HubController.gd" id="1_3ndjk"]
 [ext_resource type="Script" uid="uid://ba1hmj8bgtgh6" path="res://PlayerMovement25D.gd" id="1_yjrev"]
+[ext_resource type="Texture2D" uid="uid://dk3kofwuou5i8" path="res://Assets/Object PNG_s/Dilara_s Room/Vivids Papers.png" id="2_1c60p"]
 [ext_resource type="Texture2D" uid="uid://cbelt1ui84t7l" path="res://Assets/Character PNG_s/Dilara.png" id="2_kw88b"]
 [ext_resource type="Texture2D" uid="uid://1n58npavegvd" path="res://Assets/Character PNG_s/Dilara Walking Cycle Normal Clothes to Right.png" id="3_0e4ov"]
 [ext_resource type="Script" uid="uid://bem85cpx2cfs8" path="res://Camera.gd" id="3_70a2y"]
+[ext_resource type="Texture2D" uid="uid://dfwl6vn06yajx" path="res://Assets/Object PNG_s/Dilara_s Room/Dilara Odası Pano1.png" id="3_s0onx"]
 [ext_resource type="Texture2D" uid="uid://cv64qk0l7tc10" path="res://Assets/Object PNG_s/Dilara_s Room/Zemin.png" id="4_fbplc"]
+[ext_resource type="Texture2D" uid="uid://dhbg0r2e31mgq" path="res://Assets/Object PNG_s/Dilara_s Room/Dilara Odası Pano2.png" id="4_krkbf"]
 [ext_resource type="Script" uid="uid://blfcrj5kghwau" path="res://PlayerInteraction.gd" id="5_2pb2c"]
 [ext_resource type="Texture2D" uid="uid://bstncn7ko26tc" path="res://Assets/Object PNG_s/Dilara_s Room/Dilara Oda Tavan.png" id="5_b5r4t"]
+[ext_resource type="Texture2D" uid="uid://c5pj7dvj6mg7o" path="res://Assets/Object PNG_s/Dilara_s Room/Dilara Odası Pano3.png" id="5_jqe6x"]
 [ext_resource type="Texture2D" uid="uid://osxe7ue2qnv1" path="res://Assets/Object PNG_s/Dilara_s Room/Dilara Oda Arka Duvar.png" id="6_kt27i"]
 [ext_resource type="Texture2D" uid="uid://df76kli73xg20" path="res://Assets/Object PNG_s/Dilara_s Room/Dilara Oda Yan Duvar.png" id="7_6ijrg"]
 [ext_resource type="Texture2D" uid="uid://bo26pel3r11eg" path="res://Assets/Object PNG_s/Dilara_s Room/Dilara Oda Yan Duvar Kapı + buton.png" id="7_h4u4x"]
@@ -27,11 +31,19 @@
 [ext_resource type="Texture2D" uid="uid://cily8yjvyufkk" path="res://Assets/Object PNG_s/Dilara_s Room/Dilara Oda Lamba.png" id="20_6ncup"]
 [ext_resource type="Script" uid="uid://bju1gpvqfjicb" path="res://InteractableObject.gd" id="26_jmsjc"]
 [ext_resource type="Script" uid="uid://bd833i4lvulsi" path="res://InspectObject.gd" id="27_2pb2c"]
+[ext_resource type="AudioStream" uid="uid://dg27mvhyvfxxt" path="res://Assets/Sounds/V.I.V.I.D Toplama (Açma Sesi).mp3" id="27_l0t40"]
+[ext_resource type="AudioStream" uid="uid://d0ve7lak2yvor" path="res://Assets/Sounds/Dosya Toplama Sesi.mp3" id="28_eug2e"]
 [ext_resource type="Script" uid="uid://cx3axtkyj0urh" path="res://SceneDoor.gd" id="28_jmsjc"]
+[ext_resource type="AudioStream" uid="uid://d703bt7wba7r" path="res://Assets/Sounds/Evrak Çantası Sesi.mp3" id="29_d07qm"]
 [ext_resource type="Script" uid="uid://h0joce8rkiav" path="res://HubWakeUp.gd" id="29_jnka2"]
 [ext_resource type="AudioStream" uid="uid://iyf343fbuetk" path="res://Assets/Sounds/Dilaranın Alarm Sesi.mp3" id="30_1blpd"]
 [ext_resource type="AudioStream" uid="uid://w6c7b608css1" path="res://Assets/Sounds/Kapı Açma Sesi.mp3" id="31_1blpd"]
+[ext_resource type="Texture2D" uid="uid://dum706a3sbd5h" path="res://Assets/Object PNG_s/Dilara_s Room/Vivid Kutu.png" id="31_s0onx"]
 [ext_resource type="Script" uid="uid://bx18wnr0y1h4c" path="res://TutorialHint.gd" id="32_pc2ew"]
+[ext_resource type="Texture2D" uid="uid://bb20cq75eo1th" path="res://Assets/Object PNG_s/Dilara_s Room/Vivids Case.png" id="33_6d3ig"]
+[ext_resource type="Texture2D" uid="uid://bstls6k2r4t2m" path="res://Assets/Object PNG_s/Dilara_s Room/Vivids Case Open.png" id="34_ngc8x"]
+[ext_resource type="AudioStream" uid="uid://smxeibgfuml2" path="res://Assets/Sounds/İç çekme.mp3" id="35_krkbf"]
+[ext_resource type="AudioStream" uid="uid://r4o0fsmgr28g" path="res://Assets/Sounds/Dilaranın Alarm ve kırılma Sesi2.mp3" id="43_jqe6x"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_70a2y"]
 height = 4.0
@@ -136,6 +148,7 @@ albedo_color = Color(0.72219366, 0.38481367, 1, 1)
 albedo_color = Color(0.92292446, 0.48651618, 0, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_skb7t"]
+size = Vector3(1, 1, 2.1014404)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_gxqjq"]
 size = Vector3(1.6362305, 1.6025391, 3.7758179)
@@ -145,13 +158,27 @@ size = Vector3(1.6362305, 1.6025391, 3.7758179)
 [sub_resource type="BoxShape3D" id="BoxShape3D_5bnra"]
 size = Vector3(1.2700195, 5.493286, 1)
 
-[node name="Dilara\'sRoom" type="Node3D" unique_id=1756535134 node_paths=PackedStringArray("door", "briefcase")]
+[node name="Dilara\'sRoom" type="Node3D" unique_id=1756535134 node_paths=PackedStringArray("door", "briefcase", "ep1_briefcase_sound", "ep2_briefcase_sound", "ep3_briefcase_sound", "briefcase_closed", "briefcase_open", "briefcase_open_sound", "board", "board_sprite")]
 script = ExtResource("1_3ndjk")
 door = NodePath("Intearctables/Kapi")
 briefcase = NodePath("Intearctables/Canta")
 ep1_target_scene = "uid://cs4t63l3xa0qf"
 ep2_target_scene = "uid://djo8y7l4dq4sb"
 ep3_target_scene = "uid://b0qro51grn8x6"
+ep1_briefcase_sound = NodePath("Intearctables/Canta/SoundEp1")
+ep2_briefcase_sound = NodePath("Intearctables/Canta/SoundEp1")
+ep3_briefcase_sound = NodePath("Intearctables/Canta/SoundEp1")
+briefcase_closed = NodePath("Intearctables/Canta/CantaKapali")
+briefcase_open = NodePath("Intearctables/Canta/CantaAcik")
+briefcase_open_sound = NodePath("Intearctables/Canta/EvrakCantasıSesi")
+ep1_briefcase_texture = ExtResource("2_1c60p")
+ep2_briefcase_texture = ExtResource("2_1c60p")
+ep3_briefcase_texture = ExtResource("2_1c60p")
+board = NodePath("Intearctables/PanoEtkilesim")
+board_sprite = NodePath("Pano/Pano Ön")
+ep1_board_texture = ExtResource("3_s0onx")
+ep2_board_texture = ExtResource("4_krkbf")
+ep3_board_texture = ExtResource("5_jqe6x")
 
 [node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1467245892 node_paths=PackedStringArray("path_follow_ref", "return_path_follow", "sprite_3d", "walk_sound")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.26, 2.134, -2.75)
@@ -190,7 +217,7 @@ pitch_scale = 0.5
 bus = &"Slow"
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1761821580 node_paths=PackedStringArray("player")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2728853, 3.4550009, 5.8432717)
+transform = Transform3D(1, 0, 0, 0, 0.99742806, 0.0716752, 0, -0.0716752, 0.99742806, 6.2728853, 3.8177285, 5.8432717)
 top_level = true
 script = ExtResource("3_70a2y")
 player = NodePath("../CharacterBody3D")
@@ -443,7 +470,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65600014, 2.699, -7.7799997
 pixel_size = 0.03125
 alpha_cut = 1
 texture_filter = 0
-texture = ExtResource("13_2uw0i")
+texture = ExtResource("3_s0onx")
 
 [node name="2D Dekarasyon" type="Node3D" parent="." unique_id=1087525783]
 
@@ -477,26 +504,61 @@ texture = ExtResource("18_vf2j1")
 
 [node name="Intearctables" type="Node3D" parent="." unique_id=1668148855]
 
-[node name="Vivid" type="Area3D" parent="Intearctables" unique_id=322500150]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4266589, -3.4386418)
+[node name="Vivid" type="Area3D" parent="Intearctables" unique_id=322500150 node_paths=PackedStringArray("hide_on_grant", "grant_sound")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1688288, 2.3476975, -3.443505)
 script = ExtResource("26_jmsjc")
 object_id = "dilara_vivid"
 grants_flag = "has_vivid_device"
+hide_on_grant = [NodePath(".")]
 grant_message = "V.I.V.I.D. 'i aldım."
 empty_message = "Zaten yanımda."
+grant_sound = NodePath("PickUp")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Intearctables/Vivid" unique_id=1222006423]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.5507202)
 shape = SubResource("BoxShape3D_skb7t")
 
+[node name="PickUp" type="AudioStreamPlayer" parent="Intearctables/Vivid" unique_id=1835324934]
+stream = ExtResource("27_l0t40")
+
+[node name="Sprite3D" type="Sprite3D" parent="Intearctables/Vivid" unique_id=1253814542]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0.092945576, -0.12056017, 0.13746071)
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("31_s0onx")
+
 [node name="Canta" type="Area3D" parent="Intearctables" unique_id=284038051]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0518932, 0, -4.7673206)
-script = ExtResource("26_jmsjc")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3314544, 1.9323456, -4.3485303)
+script = ExtResource("27_2pb2c")
 object_id = "dilara_canta"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Intearctables/Canta" unique_id=662384871]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.31811523, 0.30126953, 1.1394501)
 shape = SubResource("BoxShape3D_gxqjq")
 debug_color = Color(0.67805773, 0.43588015, 0.6756905, 0.41960785)
+
+[node name="SoundEp1" type="AudioStreamPlayer" parent="Intearctables/Canta" unique_id=980822154]
+stream = ExtResource("28_eug2e")
+
+[node name="EvrakCantasıSesi" type="AudioStreamPlayer" parent="Intearctables/Canta" unique_id=1995150297]
+stream = ExtResource("29_d07qm")
+
+[node name="IcCekis" type="AudioStreamPlayer" parent="Intearctables/Canta" unique_id=1727954268]
+stream = ExtResource("35_krkbf")
+volume_db = -3.089
+pitch_scale = 1.25
+
+[node name="CantaKapali" type="Sprite3D" parent="Intearctables/Canta" unique_id=852866776]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0.2017349, 0.1953187, 1.0901144)
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("33_6d3ig")
+
+[node name="CantaAcik" type="Sprite3D" parent="Intearctables/Canta" unique_id=77238605]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0.2017349, 0.5023999, 1.2142375)
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("34_ngc8x")
 
 [node name="PanoEtkilesim" type="Area3D" parent="Intearctables" unique_id=1608244339]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.030042, 3.6519632, -5.709295)
@@ -519,9 +581,15 @@ required_flag = "has_vivid_device"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3697753, 2.654345, 0)
 shape = SubResource("BoxShape3D_5bnra")
 
-[node name="WakeUp" type="Node" parent="." unique_id=177588216 node_paths=PackedStringArray("ep1_alarm")]
+[node name="WakeUp" type="Node" parent="." unique_id=177588216 node_paths=PackedStringArray("ep1_alarm", "ep2_alarm", "ep3_alarm")]
 script = ExtResource("29_jnka2")
 ep1_alarm = NodePath("Alarm")
+ep2_alarm = NodePath("AlarmFirlatma")
+ep2_black_hold = 3.0
+ep2_open_time = 0.05
+ep3_alarm = NodePath("IcCekme")
+ep3_black_hold = 2.0
+ep3_open_time = 0.05
 
 [node name="Alarm" type="AudioStreamPlayer" parent="WakeUp" unique_id=1421332147]
 stream = ExtResource("30_1blpd")
@@ -530,11 +598,16 @@ bus = &"SFX"
 [node name="kapı" type="AudioStreamPlayer" parent="WakeUp" unique_id=145494824]
 stream = ExtResource("31_1blpd")
 
-[node name="AudioStreamPlayer3" type="AudioStreamPlayer" parent="WakeUp" unique_id=2059674731]
+[node name="AlarmFirlatma" type="AudioStreamPlayer" parent="WakeUp" unique_id=2059674731]
+stream = ExtResource("43_jqe6x")
+bus = &"SFX"
 
-[node name="AudioStreamPlayer4" type="AudioStreamPlayer" parent="WakeUp" unique_id=6991070]
+[node name="IcCekme" type="AudioStreamPlayer" parent="WakeUp" unique_id=6991070]
+stream = ExtResource("35_krkbf")
+bus = &"SFX"
 
 [node name="AudioStreamPlayer5" type="AudioStreamPlayer" parent="WakeUp" unique_id=325604526]
+bus = &"SFX"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=384321502]
 script = ExtResource("32_pc2ew")

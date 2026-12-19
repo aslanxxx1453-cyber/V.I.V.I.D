@@ -25,9 +25,23 @@ extends Node3D
 @export var ep2_briefcase_sound: AudioStreamPlayer
 @export var ep3_briefcase_sound: AudioStreamPlayer
 
+@export_group("Çanta görünümü")
+## Masadaki kapalı çanta: sadece Ep 1'de, ilk etkileşime kadar görünür.
+@export var briefcase_closed: Node3D
+## Masadaki açık çanta: Ep 1'de ilk etkileşimde açılır, Ep 2-3'te baştan açık durur.
+@export var briefcase_open: Node3D
+## Çanta açılırken çalan ses (sadece Ep 1'deki ilk açılışta). Belge sesi ayrı: ep1-3_briefcase_sound.
+@export var briefcase_open_sound: AudioStreamPlayer
+## Çanta InspectObject ise E ile açılan belge görseli, bölüme göre. Boş olan bölümde çantanın kendi inspect_texture'ı kalır.
+@export var ep1_briefcase_texture: Texture2D
+@export var ep2_briefcase_texture: Texture2D
+@export var ep3_briefcase_texture: Texture2D
+
 @export_group("Pano")
 ## Panonun etkileşimi (InspectObject). E ile açılan görsel bölüme göre değişir.
 @export var board: InspectObject
+## Duvardaki panonun görseli (Sprite3D, ör. "Pano Ön"). Bölümün pano görseli buna da verilir, duvarda da değişir.
+@export var board_sprite: Sprite3D
 ## E ile açılan pano görseli, bölüme göre. Boş olan bölümde panonun kendi inspect_texture'ı kalır.
 @export var ep1_board_texture: Texture2D
 @export var ep2_board_texture: Texture2D
@@ -59,22 +73,33 @@ func setup_room(episode_id: int) -> void:
 		var sounds: Array[AudioStreamPlayer] = [ep1_briefcase_sound, ep2_briefcase_sound, ep3_briefcase_sound]
 		var sound: AudioStreamPlayer = sounds[clampi(episode_id, 1, 3) - 1]
 		if sound != null:
+			# Çanta düz InteractableObject ise empty_sound, InspectObject ise (belge paneli) grant_sound çalar.
 			briefcase.empty_sound = sound
+			briefcase.grant_sound = sound
+
+	_setup_briefcase_look(episode_id)
+	if briefcase is InspectObject:
+		var docs: Array[Texture2D] = [ep1_briefcase_texture, ep2_briefcase_texture, ep3_briefcase_texture]
+		var doc: Texture2D = docs[clampi(episode_id, 1, 3) - 1]
+		if doc != null:
+			(briefcase as InspectObject).inspect_texture = doc
 
 	if board != null:
 		var textures: Array[Texture2D] = [ep1_board_texture, ep2_board_texture, ep3_board_texture]
 		var texture: Texture2D = textures[clampi(episode_id, 1, 3) - 1]
 		if texture != null:
 			board.inspect_texture = texture
+			if board_sprite != null:
+				board_sprite.texture = texture
 
 	_set_visible(atahan_red_x, episode_id >= 2)
 	_set_visible(halil_red_x, episode_id >= 3)
-	for node: Node3D in ep1_only_nodes:
-		_set_visible(node, episode_id == 1)
-	for node: Node3D in ep2_only_nodes:
-		_set_visible(node, episode_id == 2)
-	for node: Node3D in ep3_only_nodes:
-		_set_visible(node, episode_id == 3)
+	# Bir node birden fazla bölüm listesinde olabilir (ör. açık çanta Ep 2 ve Ep 3'te): o bölümün listesindeyse görünür.
+	var lists: Array[Array] = [ep1_only_nodes, ep2_only_nodes, ep3_only_nodes]
+	var current: Array = lists[clampi(episode_id, 1, 3) - 1]
+	for list: Array in lists:
+		for node: Node3D in list:
+			_set_visible(node, current.has(node))
 
 	if OS.is_debug_build():
 		print("[HubController] Oda Ep %d için kuruldu" % episode_id)
@@ -93,3 +118,19 @@ func _pick(episode_id: int, ep1_value: String, ep2_value: String, ep3_value: Str
 func _set_visible(node: Node3D, value: bool) -> void:
 	if node != null:
 		node.visible = value
+
+
+## Ep 1: çanta kapalı başlar, ilk etkileşimde açılır (açılma sesi + belge paneli). Ep 2-3: baştan açık.
+func _setup_briefcase_look(episode_id: int) -> void:
+	var starts_closed: bool = episode_id == 1 and briefcase_closed != null
+	_set_visible(briefcase_closed, starts_closed)
+	_set_visible(briefcase_open, not starts_closed)
+	if starts_closed and briefcase != null:
+		briefcase.interacted.connect(_open_briefcase.unbind(1), CONNECT_ONE_SHOT)
+
+
+func _open_briefcase() -> void:
+	_set_visible(briefcase_closed, false)
+	_set_visible(briefcase_open, true)
+	if briefcase_open_sound != null and briefcase_open_sound.stream != null:
+		briefcase_open_sound.play()
