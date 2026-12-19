@@ -85,7 +85,7 @@
 
 Milestone 0 hedefi: Ep 1 gerçek dünyası (path → etkileşim → bayrak kontrolü → rüyaya geçiş) uçtan uca çalışmalı. ✅ **Tamamlandı (26 Kas 2026).**
 
-## Durum (son güncelleme: 18 Ara 2026)
+## Durum (son güncelleme: 19 Ara 2026)
 > **(17 Ara) Kod donduruldu:** final GDD teslim edildi, yeni özellik kodu yazılmıyor. Kalan işler editörde (sahne kurulumu, ses/görsel bağlama, Gözde'nin ofisi mevcut script'lerle). Kod değişikliği sadece hata düzeltmesi için.
 **Bitenler (Milestone 0):**
 - Input Map: `move_left` (A, ←), `move_right` (D, →), `interact` (E). Autoload: `PlayerInventory` (üstte), `LevelManager`.
@@ -140,6 +140,12 @@ Milestone 0 hedefi: Ep 1 gerçek dünyası (path → etkileşim → bayrak kontr
 - Eski `CharacterMovement.gd` / `CharacterPathMovement.gd` sadece eski `Gözde's Office.tscn` iskeletinde kullanılıyor (silinmedi; ofis `PlayerMovement25D` ile kurulmalı).
 - (18 Ara) **Öğretici:** `TutorialHint.gd` (CanvasLayer, sahneye konur): başlık + metin (+ görsel), oyunu durdurur, E/Space/Enter/Esc/tık ile kapanır; `only_once` ise `GameSave.seen_tutorials`'a yazılır, bir daha çıkmaz. `pause_game` kapalıysa ekranın altında `auto_hide_time` kadar görünür. `next_hint` ile zincir, `show_on_start` kapalıysa `show_hint()` sinyale bağlanır. Önerilen metinler `Translations.csv`'de (oda, 3 rüya + Faz 2).
 - (18 Ara) Ayak sesi animasyona bağlı: `PlayerMovement25D.walk_sound` + `walk_step_frames` ("walk" animasyonu bu karelere gelince tek adım sesi çalar), Rüya 2 aynısı `PlatformerDreamAudio.walk_step_frames` (koşu animasyonu). Perde değişimi yok.
+
+**Kaldığımız yer (19 Ara):** Son commit `720d92b` (öğretici kartları + Ep 3 ofis bayrakları, pushlandı). GDD v5.0 Final güncel (Ep 3 ofis akışı ve öğretici dahil); GDD'de güncellenecek bir şey kalmadı. UML (§6) ve akış şeması (§7) görselleri eski, Aslan en son Claude Desktop'ta düzelttirecek.
+- **Aslan'ın not aldığı buglar var:** bir sonraki oturumda birlikte üstünden geçilecek (önce listeyi sor).
+- **Bilinen bug (öğretici metinleri):** oda, `MetroDream`, `PlatformerDream`, `GozdeDream`, `GozdeBossDream` sahnelerindeki `TutorialHint` (CanvasLayer) **Text** alanları `Translations.csv`'deki anahtarlarla eşleşmiyor (metne "⏎" harf olarak girmiş, satırlar yanlış yerden bölünmüş, satır başı/sonu boşluk var) → çeviri çalışmıyor. Metin CSV'deki haliyle birebir olmalı (3 satır, Faz 1 2 satır, `\n` ile ayrılmış, boşluksuz). `GozdeDream` ve `GozdeBossDream`'de `only_once` test için kapalı, teslimden önce açılacak.
+- **Gözde'nin ofisi:** Rüzgar `.tscn`'yi atınca kurulacak; kurulum tablosu: kapıdaki Gözde (empty_message) / sekreter belgeler `has_meeting_docs` / Gözde reddeder (consume) `are_docs_rejected` / masa 1-3 `has_table_docs_1-3` / Gözde teslim (`required_flags`) `are_docs_delivered` / sekreter ilaçlar (`has_fake_pills` consume) `are_pills_swapped` / `FlagSwitch` (ayaktaki Gözde gizle, oturan göster) / oturan Gözde `TargetNPC` → `GozdeDream.tscn`. Aynı noktadaki Gözde etkileşimleri `FlagSwitch` ile sırayla açılıp kapanır.
+- Teslimden önce: `GozdeBossDream` `max_boss_stamina` (test için 1) geri alınacak, PS5 yer tutucu belge görseli değişecek.
 
 **Sıradaki adım (editör işleri, kod yok):**
 1. Gözde'nin ofisi: mevcut script'lerle (`InteractableObject` + `required_flags`, `TargetNPC`, `DreamEntryTransition` siyah + metalik yankı, `SceneIntro` asansör zili + ofis uğultusu). Ep 3 akışı yukarıda "Bayraklar"da (masa sayısı 3; değişirse `PlayerInventory`'ye bayrak eklenir). Yeni mesajlar `Translations.csv`'ye eklenir.
