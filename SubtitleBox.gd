@@ -70,7 +70,7 @@ func clear() -> void:
 
 
 func _display(text: String, duration: float) -> void:
-	label.text = tr(text)
+	label.text = tr(text.strip_edges()) # Baş/son boşluk çeviri anahtarını bozmasın.
 	_is_showing = true
 	box.visible = true
 	_kill_tween()

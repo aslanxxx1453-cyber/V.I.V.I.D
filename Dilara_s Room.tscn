@@ -151,6 +151,7 @@ door = NodePath("Intearctables/Kapi")
 briefcase = NodePath("Intearctables/Canta")
 ep1_target_scene = "uid://cs4t63l3xa0qf"
 ep2_target_scene = "uid://djo8y7l4dq4sb"
+ep3_target_scene = "uid://b0qro51grn8x6"
 
 [node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1467245892 node_paths=PackedStringArray("path_follow_ref", "return_path_follow", "sprite_3d", "walk_sound")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.26, 2.134, -2.75)
@@ -184,6 +185,7 @@ shape = SubResource("SphereShape3D_2i7o1")
 
 [node name="Walk" type="AudioStreamPlayer" parent="CharacterBody3D" unique_id=1761485459]
 stream = SubResource("AudioStreamMP3_1blpd")
+volume_db = -13.867
 pitch_scale = 0.5
 bus = &"Slow"
 
@@ -538,7 +540,7 @@ stream = ExtResource("31_1blpd")
 script = ExtResource("32_pc2ew")
 tutorial_id = "hub_controls"
 title = "How to Play"
-text = " Move with A / D or the arrow keys. ⏎
-  Press E near a highlighted object to
-  interact. ⏎ Take the V.I.V.I.D. device
-  from the desk before leaving."
+text = "Move with A / D or the arrow keys.
+Press E near a highlighted object to interact.
+Take the V.I.V.I.D. device from the desk before leaving."
+only_once = false

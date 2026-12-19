@@ -20,6 +20,9 @@ signal interacted(object_id: String)
 @export var grants_flag: String = ""
 ## Açıksa bayrak verilirken gereken bayraklar harcanır (false olur). Örn. içki müşteriye dökülünce has_drink biter.
 @export var consumes_required_flag: bool = false
+## Bayrak verilince gizlenecek node'lar (ör. masadaki belge, ilaç kutusu). Liste boş değilse nesnenin
+## etkileşimi de kapanır: eşya alınınca üstünde "E" çıkmaz, "boş" mesajı da verilmez.
+@export var hide_on_grant: Array[Node3D] = []
 
 @export_group("Mesajlar")
 ## Bayrak verilince gösterilir. Örn: "Bir havlu aldın."
@@ -66,6 +69,11 @@ var _prompt_label: Label3D
 
 func _ready() -> void:
 	add_to_group(&"interactable")
+	# Inspector'da yanlışlıkla girilen baş/son boşluk bayrak adını bozmasın.
+	required_flag = required_flag.strip_edges()
+	grants_flag = grants_flag.strip_edges()
+	for i: int in required_flags.size():
+		required_flags[i] = required_flags[i].strip_edges()
 	for sprite: SpriteBase3D in highlight_sprites:
 		_original_modulates.append(sprite.modulate if sprite != null else Color.WHITE)
 	_prompt_label = _make_label(prompt_text, 72)
@@ -85,6 +93,7 @@ func interact(_player: PlayerInteraction) -> void:
 		play_sound(grant_sound)
 		PlayerInventory.set_flag(grants_flag, true)
 		show_message(grant_message)
+		_remove_taken_item()
 		# Bayrak verildiği an tekrar false olduysa eşya bir birleşmede tüketildi (ör. ıslak havlu oldu).
 		if not combined_message.is_empty() and not PlayerInventory.get_flag(grants_flag):
 			show_message(combined_message, true) # Sıradaki mesaj bitene kadar da beklenir.
@@ -92,6 +101,20 @@ func interact(_player: PlayerInteraction) -> void:
 		play_sound(empty_sound)
 		show_message(empty_message)
 	interacted.emit(object_id)
+
+
+## hide_on_grant doluysa: eşyayı gizler, bu nesnenin etkileşim alanını kapatır.
+func _remove_taken_item() -> void:
+	if hide_on_grant.is_empty():
+		return
+	for node: Node3D in hide_on_grant:
+		if node != null:
+			node.visible = false
+	hide_highlight()
+	for child: Node in get_children():
+		var shape: CollisionShape3D = child as CollisionShape3D
+		if shape != null:
+			shape.set_deferred("disabled", true)
 
 
 func play_sound(player: AudioStreamPlayer) -> void:

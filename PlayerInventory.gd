@@ -13,7 +13,7 @@ const FLAG_NAMES: Array[StringName] = [
 	# Ep 2
 	&"has_drink", &"is_guard_distracted", &"has_vip_sedative",
 	# Ep 3
-	&"has_fake_pills", &"has_meeting_docs", &"are_docs_rejected",
+	&"has_fake_pills", &"are_docs_requested", &"has_meeting_docs", &"are_docs_rejected",
 	&"has_table_docs_1", &"has_table_docs_2", &"has_table_docs_3",
 	&"are_docs_delivered", &"are_pills_swapped",
 ]
@@ -32,9 +32,11 @@ var has_drink: bool = false
 var is_guard_distracted: bool = false
 var has_vip_sedative: bool = false
 
-# --- Ep 3 --- (akış: sekreterden belgeler → Gözde reddeder → masalardan belgeler → Gözde'ye teslim →
+# --- Ep 3 --- (akış: Gözde belgeleri ister → sekreterden belgeler → Gözde reddeder → masalardan belgeler → Gözde'ye teslim →
 #               ilaçlar alınıp değiştirilir → oturan Gözde'ye ilaç verilir → rüya)
 var has_fake_pills: bool = false # Ep 3 başında reset_episode_flags(3) ile true olur.
+## Kapıdaki Gözde ile ilk konuşuldu, toplantı belgelerini istedi (ofisteki diğer etkileşimler bundan sonra açılır).
+var are_docs_requested: bool = false
 ## Sekreterin masasından toplantı belgeleri alındı.
 var has_meeting_docs: bool = false
 ## Gözde belgeleri beğenmedi; masalardaki belgeler toplanabilir.

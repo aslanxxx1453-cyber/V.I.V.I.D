@@ -32,6 +32,7 @@ var is_switched: bool = false
 
 
 func _ready() -> void:
+	flag = StringName(String(flag).strip_edges()) # Inspector'da yanlışlıkla girilen boşluk bayrağı bozmasın.
 	if flag.is_empty():
 		push_error("FlagSwitch (%s): flag boş. Inspector'dan bayrak adını yaz." % name)
 		return
