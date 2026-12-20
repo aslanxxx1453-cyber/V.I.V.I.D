@@ -18,7 +18,7 @@ static var unlocked_episode: int = 1
 static var game_completed: bool = false
 static var sound_on: bool = true
 ## "tr" veya "en".
-static var language: String = "tr"
+static var language: String = "en"
 ## Görülmüş öğretici kartlarının tutorial_id'leri (TutorialHint, only_once).
 static var seen_tutorials: PackedStringArray = []
 
@@ -35,10 +35,10 @@ static func load_save() -> void:
 	unlocked_episode = config.get_value("progress", "unlocked_episode", 1)
 	game_completed = config.get_value("progress", "game_completed", false)
 	sound_on = config.get_value("settings", "sound_on", true)
-	language = config.get_value("settings", "language", "tr")
+	language = config.get_value("settings", "language", "en")
 	seen_tutorials = config.get_value("progress", "seen_tutorials", PackedStringArray())
 	if not language in LANGUAGES:
-		language = "tr"
+		language = "en"
 
 
 static func save() -> void:
