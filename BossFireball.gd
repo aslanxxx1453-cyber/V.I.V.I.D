@@ -8,6 +8,8 @@ extends Area2D
 ##   Fireball (Area2D, bu script)
 ##     ├─ CollisionShape2D
 ##     └─ Sprite (Sprite2D / AnimatedSprite2D)
+## Animasyon isteğe bağlı: Sprite bir AnimatedSprite2D ise sprite alanına bağlanır, uçuş animasyonu
+## (döngülü) atışta oynar.
 
 signal impacted
 
@@ -15,6 +17,12 @@ signal impacted
 @export var speed: float = 450.0
 ## Açıksa ateş topu gittiği yöne döner (resim sağa bakacak şekilde çizilmiş olmalı).
 @export var rotate_to_direction: bool = false
+
+@export_group("Animasyon")
+## Ateş topunun AnimatedSprite2D'si. Boşsa animasyon yok (düz Sprite2D de olur).
+@export var sprite: AnimatedSprite2D
+## Uçarken oynayan animasyon (SpriteFrames'te döngü açık olmalı).
+@export var fly_animation: StringName = &"default"
 
 var is_flying: bool = false
 var _tween: Tween
@@ -30,6 +38,7 @@ func launch(from: Vector2, to: Vector2) -> void:
 	if rotate_to_direction:
 		rotation = (to - from).angle()
 	visible = true
+	_play(fly_animation)
 	# Konum + dönüş + görünürlük ayarlandıktan SONRA: yoksa eski yerinden/açısından kayarak çizilir.
 	reset_physics_interpolation()
 	is_flying = true
@@ -57,3 +66,8 @@ func _on_arrived() -> void:
 	is_flying = false
 	visible = false
 	impacted.emit()
+
+
+func _play(animation_name: StringName) -> void:
+	if sprite != null and sprite.sprite_frames != null and sprite.sprite_frames.has_animation(animation_name):
+		sprite.play(animation_name)

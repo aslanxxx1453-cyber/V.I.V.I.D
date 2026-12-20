@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://blfcrj5kghwau" path="res://PlayerInteraction.gd" id="4_aro7c"]
 [ext_resource type="Texture2D" uid="uid://bq15mvm3ayow3" path="res://Assets/Character PNG_s/Dilara Walking Cycle NightClubClothes.png" id="4_w4r64"]
 [ext_resource type="Texture2D" uid="uid://b1rwyflhmhpnb" path="res://Assets/Object PNG_s/Halil_s Nightclub/Couch Backside.png" id="5_1x8dp"]
+[ext_resource type="AudioStream" uid="uid://dkufen47vlt7r" path="res://Assets/Sounds/7_Hali_Zemini_Yurume Tekli Kısa.mp3" id="5_6rq4e"]
 [ext_resource type="Texture2D" uid="uid://j0h7a1fj1avg" path="res://Assets/Object PNG_s/Halil_s Nightclub/Main Place Roof.png" id="5_clpsx"]
 [ext_resource type="Texture2D" uid="uid://cvwv6ssnssb60" path="res://Assets/Object PNG_s/Halil_s Nightclub/Vip Room Back Wall.png" id="5_e5q3r"]
 [ext_resource type="Texture2D" uid="uid://847jgi2xjcv5" path="res://Assets/Object PNG_s/Halil_s Nightclub/Vip Table Top.png" id="5_jp42u"]
@@ -68,6 +69,9 @@
 [ext_resource type="Script" uid="uid://ccebt1on4gp7c" path="res://TargetNPC.gd" id="64_bewav"]
 [ext_resource type="Texture2D" uid="uid://b0vx3s8svmdt1" path="res://Assets/Object PNG_s/Halil_s Nightclub/Uyutma Tozu.png" id="65_4hauy"]
 [ext_resource type="Script" uid="uid://bb2dkmq18smyu" path="res://DreamEntryTransition.gd" id="68_x2n1o"]
+[ext_resource type="Script" uid="uid://bq0sw8om0f372" path="res://SceneIntro.gd" id="70_0mplh"]
+[ext_resource type="AudioStream" uid="uid://h71qw32jatwd" path="res://Assets/Sounds/Nightclub Şarkı (3. opsiyon bitmiş hali).mp3" id="71_16fam"]
+[ext_resource type="AudioStream" uid="uid://b5d8g0bthbad2" path="res://Assets/Sounds/Kalabalık Sesi Nightclub.mp3" id="72_p6f0h"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_keqyc"]
 height = 4.0
@@ -441,11 +445,13 @@ size = Vector3(1.1338501, 1, 3.2385254)
 
 [node name="Halil\'s NightClub" type="Node3D" unique_id=331569784]
 
-[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=983910651 node_paths=PackedStringArray("path_follow_ref", "sprite_3d")]
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=983910651 node_paths=PackedStringArray("path_follow_ref", "sprite_3d", "walk_sound")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.712591, 2.1342258, 2.680218)
 script = ExtResource("1_qabd1")
 path_follow_ref = NodePath("../Path3D/PathFollow3D")
 sprite_3d = NodePath("AnimatedSprite3D")
+walk_sound = NodePath("Walk")
+walk_step_frames = Array[int]([1, 5])
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=539158347]
 shape = SubResource("CapsuleShape3D_keqyc")
@@ -467,6 +473,12 @@ metadata/_custom_type_script = "uid://blfcrj5kghwau"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D/PlayerInteraction/InteractArea" unique_id=494182796]
 shape = SubResource("BoxShape3D_skb7t")
+
+[node name="Walk" type="AudioStreamPlayer" parent="CharacterBody3D" unique_id=270633317]
+stream = ExtResource("5_6rq4e")
+volume_db = -13.867
+pitch_scale = 0.5
+bus = &"Slow"
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=845640093]
 transform = Transform3D(0.98444116, -0.170244, 0.04350413, 0.15806527, 0.9661357, 0.20395394, -0.07675283, -0.19390415, 0.9780134, 1.295157, 13.602575, 6.7688036)
@@ -3510,8 +3522,22 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.6075422, 0.00029215365, 0.613691, 1)
 
-[node name="DreamEntry" type="Node" parent="." unique_id=592964422 node_paths=PackedStringArray("flicker_overlay")]
+[node name="DreamEntry" type="Node" parent="." unique_id=592964422 node_paths=PackedStringArray("flicker_overlay", "distorted_sounds")]
 script = ExtResource("68_x2n1o")
 effect_duration = 1.5
 flash_color = Color(1, 1, 1, 1)
 flicker_overlay = NodePath("../CanvasLayer/ColorRect")
+distorted_sounds = [NodePath("../Intro/Music"), NodePath("../Intro/Crowd")]
+
+[node name="Intro" type="Node" parent="." unique_id=2006515629 node_paths=PackedStringArray("follow_sounds")]
+script = ExtResource("70_0mplh")
+follow_sounds = [NodePath("Music"), NodePath("Crowd")]
+
+[node name="Music" type="AudioStreamPlayer" parent="Intro" unique_id=1650701926]
+stream = ExtResource("71_16fam")
+bus = &"Music"
+
+[node name="Crowd" type="AudioStreamPlayer" parent="Intro" unique_id=962000064]
+stream = ExtResource("72_p6f0h")
+pitch_scale = 0.92
+bus = &"SFX"

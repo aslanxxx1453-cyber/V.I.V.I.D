@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cee01gb6dgkmx"
+path="res://.godot/imported/fıçı atma sesi.mp3-2e2ab671ad9b331cb5716b63661269a5.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sounds/fıçı atma sesi.mp3"
+dest_files=["res://.godot/imported/fıçı atma sesi.mp3-2e2ab671ad9b331cb5716b63661269a5.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

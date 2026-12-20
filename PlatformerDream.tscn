@@ -7,21 +7,25 @@
 [ext_resource type="Script" uid="uid://bhswlghegt6wq" path="res://DreamPlatformerPlayer.gd" id="5_w0nfu"]
 [ext_resource type="Script" uid="uid://b4x0wjrgfmqn1" path="res://RisingFoam.gd" id="6_p1lor"]
 [ext_resource type="Texture2D" uid="uid://dqdu0gy4qpwjj" path="res://Assets/Sprites/PlatformDreamAssets/Second_Dream_Backgrounds2.png" id="6_papuw"]
+[ext_resource type="Texture2D" uid="uid://blj7iqulvs7k0" path="res://Assets/Sprites/PlatformDreamAssets/Halil Sleeps Peacefully.png" id="6_ys7r4"]
 [ext_resource type="Texture2D" uid="uid://bng88opwl30f2" path="res://Assets/Sprites/PlatformDreamAssets/Second_Dream_Backgrounds3.png" id="7_p6v3e"]
 [ext_resource type="Texture2D" uid="uid://cacglumj5ca31" path="res://Assets/Sprites/PlatformDreamAssets/Second_Dream_Drink_Wall_Top.png" id="8_00hvs"]
 [ext_resource type="Texture2D" uid="uid://d0uh1ap5rkaha" path="res://Assets/Sprites/PlatformDreamAssets/Second_Dream_Drink_Wall_Bottom.png" id="8_bu7ei"]
 [ext_resource type="Texture2D" uid="uid://c48wx7e204cmw" path="res://Assets/Sprites/PlatformDreamAssets/Second_Dream_Platform_Tileset.png" id="8_j8xv1"]
 [ext_resource type="Texture2D" uid="uid://dnbpwv2f1dsdg" path="res://Assets/Sprites/PlatformDreamAssets/Second_Dream_Backgrounds.png" id="8_v7q4e"]
 [ext_resource type="PackedScene" uid="uid://dnccpe7v6t4q5" path="res://Candy.tscn" id="9_bu7ei"]
+[ext_resource type="Texture2D" uid="uid://cygvpsgjp0xur" path="res://Assets/Sprites/PlatformDreamAssets/Barrel Thrower.png" id="12_c2li2"]
 [ext_resource type="Texture2D" uid="uid://jrksw0ogpk8u" path="res://Assets/Sprites/PlatformDreamAssets/Chibi_Dilara_Death.png" id="13_00hvs"]
 [ext_resource type="Texture2D" uid="uid://cq44kbqa04qkh" path="res://Assets/Sprites/PlatformDreamAssets/Chibi_Dilara_Jump.png" id="13_37mqi"]
 [ext_resource type="Texture2D" uid="uid://cecgddfiolq83" path="res://Assets/Sprites/PlatformDreamAssets/Chibi_Dilara_İdle.png" id="13_ibi4b"]
 [ext_resource type="Texture2D" uid="uid://d0035y70r0w0m" path="res://Assets/Sprites/PlatformDreamAssets/Chibi_Dilara_Walking.png" id="14_37mqi"]
 [ext_resource type="Script" uid="uid://plpqtps780ky" path="res://PlatformerDreamAudio.gd" id="18_2ury3"]
-[ext_resource type="AudioStream" uid="uid://d23ahavxybx3i" path="res://Assets/Sounds/Zıplama sesi.mp3" id="19_rtv8x"]
+[ext_resource type="AudioStream" uid="uid://dt1088yvqa0x4" path="res://Assets/Sounds/jump.wav" id="19_72vcn"]
 [ext_resource type="Script" uid="uid://bq651lwsaffcj" path="res://DreamExitTransition.gd" id="21_72vcn"]
 [ext_resource type="AudioStream" uid="uid://bu5lu7ht57uym" path="res://Assets/Sounds/2.Rüya Baloncuk Sesi.mp3" id="21_v5gva"]
+[ext_resource type="AudioStream" uid="uid://cee01gb6dgkmx" path="res://Assets/Sounds/fıçı atma sesi.mp3" id="22_0nr21"]
 [ext_resource type="Script" uid="uid://bx18wnr0y1h4c" path="res://TutorialHint.gd" id="22_72vcn"]
+[ext_resource type="VideoStream" uid="uid://cens214dqjray" path="res://Assets/Cutscenes/Ep2Taxi.ogv" id="24_pgw68"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gxqjq"]
 size = Vector2(688, 24)
@@ -210,6 +214,14 @@ separation = Vector2i(1, 0)
 physics_layer_0/collision_layer = 1
 sources/1 = SubResource("TileSetAtlasSource_v7q4e")
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_c2li2"]
+texture = ExtResource("12_c2li2")
+texture_region_size = Vector2i(48, 48)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_jqqwx"]
+sources/0 = SubResource("TileSetAtlasSource_c2li2")
+
 [node name="HalilDream" type="Node2D" unique_id=1680685448 node_paths=PackedStringArray("player", "foam", "goal", "lanes_root", "candies_root", "candy_bar", "drown_overlay", "dream_exit")]
 position = Vector2(2, 0)
 script = ExtResource("1_i714r")
@@ -234,7 +246,7 @@ position = Vector2(-232, 0)
 shape = SubResource("RectangleShape2D_gxqjq")
 
 [node name="HalilPlatform" type="StaticBody2D" parent="." unique_id=1699517201]
-position = Vector2(200, -363)
+position = Vector2(546, -344)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HalilPlatform" unique_id=1217659880]
 shape = SubResource("RectangleShape2D_skb7t")
@@ -277,10 +289,10 @@ anchor_left = -0.421875
 anchor_top = -1.7268518
 anchor_right = 1.3272569
 anchor_bottom = 1.3549383
-offset_left = 33.0
-offset_top = 20.0
-offset_right = 33.0
-offset_bottom = 20.0
+offset_left = -228.0
+offset_top = 182.0
+offset_right = -228.0
+offset_bottom = 182.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -298,21 +310,18 @@ position = Vector2(641, -361)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BackGround/Goal" unique_id=86586828]
 shape = SubResource("RectangleShape2D_5bnra")
 
-[node name="ColorRect" type="ColorRect" parent="BackGround/Goal" unique_id=1047864445]
-offset_left = -8.0
-offset_top = -10.0
-offset_right = 8.0
-offset_bottom = 10.0
-metadata/_edit_use_anchors_ = true
+[node name="Sprite2D" type="Sprite2D" parent="BackGround/Goal" unique_id=500460340]
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("6_ys7r4")
 
 [node name="Foam" type="Node2D" parent="." unique_id=241304807]
 z_index = 10
 position = Vector2(-8, 736)
 script = ExtResource("6_p1lor")
 start_delay = 0.8
-start_speed = 23.0
+start_speed = 10.0
 acceleration = 1.7
-max_speed = 120.0
+max_speed = 80.0
 
 [node name="TileMapLayer" type="TileMapLayer" parent="Foam" unique_id=1587852420]
 position = Vector2(0, -726)
@@ -389,24 +398,12 @@ position = Vector2(62, 600)
 [node name="Exit" type="Marker2D" parent="Lanes/LaneA" unique_id=1894006422]
 position = Vector2(6, 631)
 
-[node name="BarrelThrower" type="Node2D" parent="Lanes/LaneA" unique_id=810647830 node_paths=PackedStringArray("sprite", "launch_point")]
+[node name="BarrelThrower" type="Node2D" parent="Lanes/LaneA" unique_id=810647830 node_paths=PackedStringArray("launch_point")]
 position = Vector2(464, 462)
 script = ExtResource("4_j8xv1")
-sprite = NodePath("Sprite")
 launch_point = NodePath("LaunchPoint")
 max_barrels = 1
 throw_interval_max = 1.5
-
-[node name="Sprite" type="AnimatedSprite2D" parent="Lanes/LaneA/BarrelThrower" unique_id=1901708460]
-
-[node name="ColorRect" type="ColorRect" parent="Lanes/LaneA/BarrelThrower" unique_id=2051729340]
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
-mouse_filter = 2
-color = Color(0.35118407, 0.22719318, 0.106792666, 1)
-metadata/_edit_use_anchors_ = true
 
 [node name="LaunchPoint" type="Marker2D" parent="Lanes/LaneA/BarrelThrower" unique_id=178805795]
 
@@ -436,23 +433,11 @@ position = Vector2(150, 246)
 [node name="Exit" type="Marker2D" parent="Lanes/LaneB" unique_id=1096767410]
 position = Vector2(542, 435)
 
-[node name="BarrelThrower" type="Node2D" parent="Lanes/LaneB" unique_id=1754619138 node_paths=PackedStringArray("sprite", "launch_point")]
+[node name="BarrelThrower" type="Node2D" parent="Lanes/LaneB" unique_id=1754619138 node_paths=PackedStringArray("launch_point")]
 position = Vector2(67, 267)
 script = ExtResource("4_j8xv1")
-sprite = NodePath("Sprite")
 launch_point = NodePath("LaunchPoint")
 max_barrels = 1
-
-[node name="Sprite" type="AnimatedSprite2D" parent="Lanes/LaneB/BarrelThrower" unique_id=527828460]
-
-[node name="ColorRect" type="ColorRect" parent="Lanes/LaneB/BarrelThrower" unique_id=1779442366]
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
-mouse_filter = 2
-color = Color(0.35118407, 0.22719318, 0.106792666, 1)
-metadata/_edit_use_anchors_ = true
 
 [node name="LaunchPoint" type="Marker2D" parent="Lanes/LaneB/BarrelThrower" unique_id=1026035113]
 
@@ -482,23 +467,11 @@ position = Vector2(62, 212)
 [node name="Exit" type="Marker2D" parent="Lanes/LaneC" unique_id=599602006]
 position = Vector2(-4, 250)
 
-[node name="BarrelThrower" type="Node2D" parent="Lanes/LaneC" unique_id=1866557858 node_paths=PackedStringArray("sprite", "launch_point")]
+[node name="BarrelThrower" type="Node2D" parent="Lanes/LaneC" unique_id=1866557858 node_paths=PackedStringArray("launch_point")]
 position = Vector2(463, 75)
 script = ExtResource("4_j8xv1")
-sprite = NodePath("Sprite")
 launch_point = NodePath("LaunchPoint")
 max_barrels = 1
-
-[node name="Sprite" type="AnimatedSprite2D" parent="Lanes/LaneC/BarrelThrower" unique_id=427070601]
-
-[node name="ColorRect" type="ColorRect" parent="Lanes/LaneC/BarrelThrower" unique_id=1568172373]
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
-mouse_filter = 2
-color = Color(0.35118407, 0.22719318, 0.106792666, 1)
-metadata/_edit_use_anchors_ = true
 
 [node name="LaunchPoint" type="Marker2D" parent="Lanes/LaneC/BarrelThrower" unique_id=47992174]
 
@@ -528,23 +501,11 @@ position = Vector2(150, -141)
 [node name="Exit" type="Marker2D" parent="Lanes/LaneD" unique_id=1671556964]
 position = Vector2(540, 65)
 
-[node name="BarrelThrower" type="Node2D" parent="Lanes/LaneD" unique_id=377360960 node_paths=PackedStringArray("sprite", "launch_point")]
+[node name="BarrelThrower" type="Node2D" parent="Lanes/LaneD" unique_id=377360960 node_paths=PackedStringArray("launch_point")]
 position = Vector2(64, -114)
 script = ExtResource("4_j8xv1")
-sprite = NodePath("Sprite")
 launch_point = NodePath("LaunchPoint")
 max_barrels = 1
-
-[node name="Sprite" type="AnimatedSprite2D" parent="Lanes/LaneD/BarrelThrower" unique_id=952603070]
-
-[node name="ColorRect" type="ColorRect" parent="Lanes/LaneD/BarrelThrower" unique_id=1869820807]
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
-mouse_filter = 2
-color = Color(0.35118407, 0.22719318, 0.106792666, 1)
-metadata/_edit_use_anchors_ = true
 
 [node name="LaunchPoint" type="Marker2D" parent="Lanes/LaneD/BarrelThrower" unique_id=671180952]
 
@@ -574,23 +535,11 @@ position = Vector2(62, -169)
 [node name="Exit" type="Marker2D" parent="Lanes/LaneF" unique_id=1750430844]
 position = Vector2(6, -138)
 
-[node name="BarrelThrower" type="Node2D" parent="Lanes/LaneF" unique_id=1883304899 node_paths=PackedStringArray("sprite", "launch_point")]
+[node name="BarrelThrower" type="Node2D" parent="Lanes/LaneF" unique_id=1883304899 node_paths=PackedStringArray("launch_point")]
 position = Vector2(464, -304)
 script = ExtResource("4_j8xv1")
-sprite = NodePath("Sprite")
 launch_point = NodePath("LaunchPoint")
 max_barrels = 1
-
-[node name="Sprite" type="AnimatedSprite2D" parent="Lanes/LaneF/BarrelThrower" unique_id=469310984]
-
-[node name="ColorRect" type="ColorRect" parent="Lanes/LaneF/BarrelThrower" unique_id=1798317283]
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
-mouse_filter = 2
-color = Color(0.35118407, 0.22719318, 0.106792666, 1)
-metadata/_edit_use_anchors_ = true
 
 [node name="LaunchPoint" type="Marker2D" parent="Lanes/LaneF/BarrelThrower" unique_id=1093286064]
 
@@ -623,37 +572,49 @@ position_smoothing_enabled = true
 position_smoothing_speed = 1.0
 
 [node name="Ground" type="TileMapLayer" parent="." unique_id=767225109]
-tile_map_data = PackedByteArray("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")
+tile_map_data = PackedByteArray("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")
 tile_set = SubResource("TileSet_skb7t")
 
-[node name="Audio" type="Node" parent="." unique_id=727064586 node_paths=PackedStringArray("controller", "player", "jump", "win")]
+[node name="Audio" type="Node" parent="." unique_id=727064586 node_paths=PackedStringArray("controller", "player", "jump", "barrel_throw", "win")]
 script = ExtResource("18_2ury3")
 controller = NodePath("..")
 player = NodePath("../Player")
 jump = NodePath("Jump")
-max_barrel_voices = 5
+barrel_throw = NodePath("Barrel")
+barrel_throw_delay = 0.25
+max_barrel_voices = 1
 win = NodePath("win")
 
 [node name="Jump" type="AudioStreamPlayer" parent="Audio" unique_id=705187053]
-stream = ExtResource("19_rtv8x")
+stream = ExtResource("19_72vcn")
+volume_db = -28.69
 pitch_scale = 1.1
 bus = &"SFX"
 
 [node name="win" type="AudioStreamPlayer" parent="Audio" unique_id=2013983801]
 stream = ExtResource("21_v5gva")
+volume_db = -11.064
 pitch_scale = 1.19
+bus = &"SFX"
+
+[node name="Barrel" type="AudioStreamPlayer2D" parent="Audio" unique_id=88917621]
+stream = ExtResource("22_0nr21")
+volume_db = -9.463
 bus = &"SFX"
 
 [node name="DreamExit" type="Node" parent="." unique_id=833366468]
 script = ExtResource("21_72vcn")
+cutscene = ExtResource("24_pgw68")
 hold_time = 1.5
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=94114743]
 script = ExtResource("22_72vcn")
 tutorial_id = "dream2"
 title = "Dream: Candy Tower"
-text = "Move with A / D and jump with Space,
-  one step at a time. ⏎ Barrel color shows
-  its bounce: Green 1, Yellow 2, Red 3
-  steps. ⏎ Collect enough candy and reach
-  Halil before the foam drowns you."
+text = "Move with A / D and jump with Space, one step at a time.
+Barrel color shows its bounce: Green 1, Yellow 2, Red 3 steps.
+Collect enough candy and reach Halil before the foam drowns you."
+
+[node name="Barrels" type="TileMapLayer" parent="." unique_id=673296987]
+tile_map_data = PackedByteArray("AAAdABwAAAAAAAAAAAADABAAAAAAAAAAABAdAAQAAAAAAAAAAAADAPj/AAAAAAAAABAdAOz/AAAAAAAAAAA=")
+tile_set = SubResource("TileSet_jqqwx")

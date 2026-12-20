@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b76src2bx64xi" path="res://MainMenu.gd" id="1_i26rj"]
 [ext_resource type="Texture2D" uid="uid://847jgi2xjcv5" path="res://Assets/Object PNG_s/Halil_s Nightclub/Vip Table Top.png" id="2_eiy7p"]
+[ext_resource type="Texture2D" uid="uid://b3hw7lnbohje4" path="res://Assets/Sprites/GozdeDreamPhase1Assets/sahne_2026-12-20T22-43-31.png" id="3_h7a2f"]
 
 [node name="MainMenu" type="Control" unique_id=1642735259 node_paths=PackedStringArray("normal_background", "throne_background", "main_panel", "start_button", "chapters_button", "credits_button", "settings_button", "help_button", "exit_button", "chapters_panel", "chapter_buttons", "settings_panel", "sound_toggle", "turkish_button", "english_button", "help_panel", "back_buttons")]
 layout_mode = 3
@@ -42,7 +43,6 @@ expand_mode = 1
 stretch_mode = 6
 
 [node name="ThroneBackground" type="TextureRect" parent="." unique_id=1673797150]
-visible = false
 modulate = Color(1, 1, 1, 0.72156864)
 layout_mode = 1
 anchors_preset = 15
@@ -50,7 +50,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_eiy7p")
+texture = ExtResource("3_h7a2f")
 expand_mode = 1
 stretch_mode = 6
 

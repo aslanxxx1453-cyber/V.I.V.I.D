@@ -1,84 +1,188 @@
-[gd_scene format=4 uid="uid://caqv0n2go76xn"]
+[gd_scene format=3 uid="uid://caqv0n2go76xn"]
 
 [ext_resource type="Script" uid="uid://bsyb4n13137w3" path="res://BossDreamController.gd" id="1_poahc"]
 [ext_resource type="Script" uid="uid://cri6ttjsin1mf" path="res://BossPhase.gd" id="2_mull1"]
+[ext_resource type="Texture2D" uid="uid://bb1c15s2w3f8w" path="res://Assets/Sprites/GozdeDreamPhase2Assets/Background.png" id="2_wwrpb"]
 [ext_resource type="Script" uid="uid://bpirxldbcjv5y" path="res://ShakeCamera2D.gd" id="3_nbjrr"]
-[ext_resource type="Texture2D" uid="uid://c48wx7e204cmw" path="res://Assets/Sprites/PlatformDreamAssets/Second_Dream_Platform_Tileset.png" id="4_4ugrr"]
 [ext_resource type="Script" uid="uid://bme8fi88yoxwf" path="res://BossDreamAudio.gd" id="5_21mqq"]
 [ext_resource type="Script" uid="uid://dv0i7m52wv4cu" path="res://BurningFloor.gd" id="5_mull1"]
-[ext_resource type="Texture2D" uid="uid://cq32m601mt2or" path="res://Assets/Sprites/PlatformDreamAssets/Candies.png" id="6_xe0ou"]
+[ext_resource type="Texture2D" uid="uid://dd1di5s5pche3" path="res://Assets/Sprites/GozdeDreamPhase2Assets/Ejderha Gözde Vücud.png" id="5_wwrpb"]
+[ext_resource type="Texture2D" uid="uid://bu03vudmuba0d" path="res://Assets/Sprites/GozdeDreamPhase2Assets/Ejderha Gözde.png" id="6_xgtsb"]
 [ext_resource type="Script" uid="uid://nx381suxbajg" path="res://BreakablePlatform.gd" id="7_6eenf"]
-[ext_resource type="Texture2D" uid="uid://ca33kmeoreaq5" path="res://Assets/Object PNG_s/Atahan_s House/Kapı Yan.png" id="8_hj4d0"]
-[ext_resource type="Texture2D" uid="uid://b6bffda3cnux5" path="res://Assets/Object PNG_s/Atahan_s House/Kapı Alt.png" id="9_8d2di"]
+[ext_resource type="Texture2D" uid="uid://ofcr6wud460n" path="res://Assets/Sprites/GozdeDreamPhase2Assets/Yakma Saldırısı.png" id="8_wwrpb"]
+[ext_resource type="Texture2D" uid="uid://cn0w3nxm2xxt0" path="res://Assets/Sprites/GozdeDreamPhase2Assets/Ejderha Gözde Alevli.png" id="8_xgtsb"]
 [ext_resource type="Script" uid="uid://b5uq2de5k5lnx" path="res://BossClaw.gd" id="10_0gd68"]
-[ext_resource type="Texture2D" uid="uid://be3qg4hk7scqk" path="res://Assets/Sprites/MetroDreamAssets/Sağ Yumruk.png" id="11_gbeww"]
-[ext_resource type="Texture2D" uid="uid://c6koujobaywsd" path="res://Assets/Sprites/MetroDreamAssets/Sol Yumruk.png" id="12_d47y2"]
+[ext_resource type="Texture2D" uid="uid://cqpg8bbfx16u2" path="res://Assets/Sprites/GozdeDreamPhase2Assets/Zemin.png" id="10_xgtsb"]
+[ext_resource type="Texture2D" uid="uid://bybe803fjx5tw" path="res://Assets/Sprites/GozdeDreamPhase2Assets/Platform.png" id="13_1c38s"]
 [ext_resource type="Script" uid="uid://p1dhvtkjytvn" path="res://BossFireball.gd" id="13_crqrh"]
-[ext_resource type="Texture2D" uid="uid://y7xibknuveq3" path="res://icon.svg" id="14_f83tk"]
 [ext_resource type="Script" uid="uid://bhswlghegt6wq" path="res://DreamPlatformerPlayer.gd" id="15_1c38s"]
+[ext_resource type="Texture2D" uid="uid://c8jv1k38y3ul2" path="res://Assets/Sprites/GozdeDreamPhase2Assets/Ejderha Gözde Hand.png" id="16_1c38s"]
 [ext_resource type="Texture2D" uid="uid://jrksw0ogpk8u" path="res://Assets/Sprites/PlatformDreamAssets/Chibi_Dilara_Death.png" id="16_wwrpb"]
+[ext_resource type="Texture2D" uid="uid://ctp0ttp8kx88g" path="res://Assets/Sprites/GozdeDreamPhase2Assets/Ates Topu.png" id="16_xgtsb"]
 [ext_resource type="Texture2D" uid="uid://cq44kbqa04qkh" path="res://Assets/Sprites/PlatformDreamAssets/Chibi_Dilara_Jump.png" id="17_xgtsb"]
 [ext_resource type="Texture2D" uid="uid://cecgddfiolq83" path="res://Assets/Sprites/PlatformDreamAssets/Chibi_Dilara_İdle.png" id="18_qcs05"]
 [ext_resource type="Texture2D" uid="uid://d0035y70r0w0m" path="res://Assets/Sprites/PlatformDreamAssets/Chibi_Dilara_Walking.png" id="19_rfvmr"]
 [ext_resource type="Script" uid="uid://bq651lwsaffcj" path="res://DreamExitTransition.gd" id="21_gbeww"]
 [ext_resource type="Texture2D" uid="uid://tjxguq4iei4i" path="res://Assets/Object PNG_s/Atahan_s House/Playstation 5.png" id="22_d47y2"]
 [ext_resource type="Script" uid="uid://bx18wnr0y1h4c" path="res://TutorialHint.gd" id="23_crqrh"]
+[ext_resource type="VideoStream" uid="uid://dme50nuadotqi" path="res://Assets/Cutscenes/Final.ogv" id="24_wwrpb"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v7q4e"]
-texture = ExtResource("4_4ugrr")
-margins = Vector2i(17, 0)
-separation = Vector2i(1, 0)
-1:0/0 = 0
-1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-1:0/0/physics_layer_0/polygon_0/one_way = true
-0:0/0 = 0
-0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-0:0/0/physics_layer_0/polygon_0/one_way = true
-2:0/0 = 0
-2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-2:0/0/physics_layer_0/polygon_0/one_way = true
-3:0/0 = 0
-3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-3:0/0/physics_layer_0/polygon_0/one_way = true
-4:0/0 = 0
-4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-4:0/0/physics_layer_0/polygon_0/one_way = true
-5:0/0 = 0
-5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-5:0/0/physics_layer_0/polygon_0/one_way = true
-6:0/0 = 0
-6:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-6:0/0/physics_layer_0/polygon_0/one_way = true
-7:0/0 = 0
-7:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-7:0/0/physics_layer_0/polygon_0/one_way = true
-8:0/0 = 0
-8:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-8:0/0/physics_layer_0/polygon_0/one_way = true
-9:0/0 = 0
-10:0/0 = 0
-11:0/0 = 0
-12:0/0 = 0
-13:0/0 = 0
-14:0/0 = 0
-15:0/0 = 0
+[sub_resource type="AtlasTexture" id="AtlasTexture_x2p83"]
+atlas = ExtResource("8_xgtsb")
+region = Rect2(0, 0, 240, 260)
 
-[sub_resource type="TileSet" id="TileSet_skb7t"]
-physics_layer_0/collision_layer = 1
-sources/1 = SubResource("TileSetAtlasSource_v7q4e")
+[sub_resource type="AtlasTexture" id="AtlasTexture_obkya"]
+atlas = ExtResource("6_xgtsb")
+region = Rect2(0, 0, 240, 260)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qcs05"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x2p83")
+}],
+"loop": 0,
+"name": &"fire",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_obkya")
+}],
+"loop": 0,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_44ukr"]
+size = Vector2(38.333332, 46.11111)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jutey"]
+atlas = ExtResource("16_xgtsb")
+region = Rect2(240, 0, 60, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yxwbd"]
+atlas = ExtResource("16_xgtsb")
+region = Rect2(180, 0, 60, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q1m5o"]
+atlas = ExtResource("16_xgtsb")
+region = Rect2(120, 0, 60, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0x7uu"]
+atlas = ExtResource("16_xgtsb")
+region = Rect2(60, 0, 60, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_82vja"]
+atlas = ExtResource("16_xgtsb")
+region = Rect2(0, 0, 60, 60)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_j3pel"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jutey")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yxwbd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q1m5o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0x7uu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_82vja")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_skb7t"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gxqjq"]
+size = Vector2(1151, 85)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5bnra"]
+size = Vector2(24, 659)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_skb7t"]
 size = Vector2(1153, 53)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_qcs05"]
+atlas = ExtResource("8_wwrpb")
+region = Rect2(0, 0, 640, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rfvmr"]
+atlas = ExtResource("8_wwrpb")
+region = Rect2(640, 0, 640, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cnvaa"]
+atlas = ExtResource("8_wwrpb")
+region = Rect2(1280, 0, 640, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7cltr"]
+atlas = ExtResource("8_wwrpb")
+region = Rect2(1920, 0, 640, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yqntu"]
+atlas = ExtResource("8_wwrpb")
+region = Rect2(2560, 0, 640, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6mc4g"]
+atlas = ExtResource("8_wwrpb")
+region = Rect2(3200, 0, 640, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ai6g2"]
+atlas = ExtResource("8_wwrpb")
+region = Rect2(3840, 0, 640, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c7ojn"]
+atlas = ExtResource("8_wwrpb")
+region = Rect2(4480, 0, 640, 70)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_skb7t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qcs05")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rfvmr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cnvaa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7cltr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yqntu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6mc4g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ai6g2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c7ojn")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jqqwx"]
-size = Vector2(290, 20)
+size = Vector2(281.08118, 19.999996)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bru5l"]
 size = Vector2(279, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d3ryr"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_44ukr"]
+size = Vector2(20, 18.435753)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cnvaa"]
 size = Vector2(11, 15)
@@ -177,12 +281,16 @@ animations = [{
 [node name="GozdeBossDream" type="Node2D" unique_id=143788075 node_paths=PackedStringArray("phase_two", "document", "document_landing", "dream_exit")]
 script = ExtResource("1_poahc")
 phase_two = NodePath("PhaseTwo")
-max_boss_stamina = 1.0
+max_boss_stamina = 80.0
 document = NodePath("Document")
 document_landing = NodePath("DocumentLanding")
 dream_exit = NodePath("DreamExit")
 
-[node name="PhaseTwo" type="Node2D" parent="." unique_id=1130535233 node_paths=PackedStringArray("player", "camera", "left_claw", "right_claw", "platforms_root", "fireball", "burning_floor", "mouth_point", "exclamation", "arena_left", "arena_right", "sweep_lanes", "boss_body", "stamina_bar", "hud")]
+[node name="Background" type="Sprite2D" parent="." unique_id=1556131533]
+scale = Vector2(1.8, 1.8)
+texture = ExtResource("2_wwrpb")
+
+[node name="PhaseTwo" type="Node2D" parent="." unique_id=1130535233 node_paths=PackedStringArray("player", "camera", "left_claw", "right_claw", "platforms_root", "fireball", "burning_floor", "mouth_point", "exclamation", "arena_left", "arena_right", "sweep_lanes", "boss_body", "boss_head", "stamina_bar", "hud")]
 script = ExtResource("2_mull1")
 player = NodePath("Player")
 camera = NodePath("Camera")
@@ -191,39 +299,39 @@ right_claw = NodePath("RightClaw")
 platforms_root = NodePath("Platforms")
 fireball = NodePath("FireBall")
 burning_floor = NodePath("FloorFire")
-mouth_point = NodePath("Body/MouthPoint")
-exclamation = NodePath("Body/Exclamation")
+mouth_point = NodePath("UpperBody/Head/MouthPoint")
+exclamation = NodePath("UpperBody/Head/Exclamation")
 arena_left = NodePath("ArenaLeft")
 arena_right = NodePath("ArenaRight")
 sweep_lanes = [NodePath("SweepLanes/Top"), NodePath("SweepLanes/Bottom")]
-boss_body = NodePath("Body")
+boss_body = NodePath("UpperBody")
+boss_head = NodePath("UpperBody/Head")
 slam_cost = 5.0
 sweep_cost = 5.0
 fireball_cost = 10.0
 stamina_bar = NodePath("../HUD/StaminaBar")
 hud = NodePath("../HUD/StaminaBar")
-stage_one_max_attacks = 2
 burn_duration = 4.0
+aim_at_player = false
 
 [node name="Camera" type="Camera2D" parent="PhaseTwo" unique_id=732786895]
 script = ExtResource("3_nbjrr")
 
-[node name="Body" type="AnimatedSprite2D" parent="PhaseTwo" unique_id=633768558]
+[node name="UpperBody" type="Sprite2D" parent="PhaseTwo" unique_id=37318774]
+position = Vector2(0, 54.000015)
+scale = Vector2(1.8, 1.8)
+texture = ExtResource("5_wwrpb")
 
-[node name="MouthPoint" type="Marker2D" parent="PhaseTwo/Body" unique_id=1310476952]
-position = Vector2(0, -37.477837)
+[node name="Head" type="AnimatedSprite2D" parent="PhaseTwo/UpperBody" unique_id=633768558]
+position = Vector2(0, -107.22224)
+scale = Vector2(0.766, 0.766)
+sprite_frames = SubResource("SpriteFrames_qcs05")
+animation = &"fire"
 
-[node name="Sprite2D" type="Sprite2D" parent="PhaseTwo/Body" unique_id=37318774]
-position = Vector2(0, 57)
-scale = Vector2(-3.536479, 3.8470588)
-texture = ExtResource("14_f83tk")
+[node name="MouthPoint" type="Marker2D" parent="PhaseTwo/UpperBody/Head" unique_id=1310476952]
+position = Vector2(0, 84.85641)
 
-[node name="Sprite2D2" type="Sprite2D" parent="PhaseTwo/Body" unique_id=1803880664]
-position = Vector2(0, -64.47784)
-scale = Vector2(1.5237838, 1.5237838)
-texture = ExtResource("14_f83tk")
-
-[node name="Exclamation" type="Label" parent="PhaseTwo/Body" unique_id=36767533]
+[node name="Exclamation" type="Label" parent="PhaseTwo/UpperBody/Head" unique_id=36767533]
 modulate = Color(0.7498463, 0, 0.12563679, 1)
 offset_left = 90.0
 offset_top = -77.0
@@ -232,14 +340,43 @@ offset_bottom = 6.0
 theme_override_font_sizes/font_size = 60
 text = "!"
 
-[node name="Desk" type="StaticBody2D" parent="PhaseTwo" unique_id=779344164]
+[node name="FireBall" type="Area2D" parent="PhaseTwo" unique_id=614578152 node_paths=PackedStringArray("sprite")]
+position = Vector2(0, -40)
+script = ExtResource("13_crqrh")
+sprite = NodePath("AnimatedSprite2D")
 
-[node name="TileMapLayer" type="TileMapLayer" parent="PhaseTwo/Desk" unique_id=1765474246]
-tile_map_data = PackedByteArray("AADc/xMAAQADAAAAAADd/xMAAQAEAAAAAADe/xMAAQAEAAAAAADf/xMAAQAEAAAAAADg/xMAAQAEAAAAAADh/xMAAQAEAAAAAADi/xMAAQAEAAAAAADj/xMAAQAEAAAAAADk/xMAAQAEAAAAAADl/xMAAQAEAAAAAADm/xMAAQAEAAAAAADn/xMAAQAEAAAAAADo/xMAAQAEAAAAAADp/xMAAQAEAAAAAADq/xMAAQAEAAAAAADr/xMAAQAEAAAAAADs/xMAAQAEAAAAAADt/xMAAQAEAAAAAADu/xMAAQAEAAAAAADv/xMAAQAEAAAAAADw/xMAAQAEAAAAAADx/xMAAQAEAAAAAADy/xMAAQAEAAAAAADz/xMAAQAEAAAAAAD0/xMAAQAEAAAAAAD1/xMAAQAEAAAAAAD2/xMAAQAEAAAAAAD3/xMAAQAEAAAAAAD4/xMAAQAEAAAAAAD5/xMAAQAEAAAAAAD6/xMAAQAEAAAAAAD7/xMAAQAEAAAAAAD8/xMAAQAEAAAAAAD9/xMAAQAEAAAAAAD+/xMAAQAEAAAAAAD//xMAAQAEAAAAAAAAABMAAQAEAAAAAAABABMAAQAEAAAAAAACABMAAQAEAAAAAAADABMAAQAEAAAAAAAEABMAAQAEAAAAAAAFABMAAQAEAAAAAAAGABMAAQAEAAAAAAAHABMAAQAEAAAAAAAIABMAAQAEAAAAAAAJABMAAQAEAAAAAAAKABMAAQAEAAAAAAALABMAAQAEAAAAAAAMABMAAQAEAAAAAAANABMAAQAEAAAAAAAOABMAAQAEAAAAAAAPABMAAQAEAAAAAAAQABMAAQAEAAAAAAARABMAAQAEAAAAAAASABMAAQAEAAAAAAATABMAAQAEAAAAAAAUABMAAQAEAAAAAAAVABMAAQAEAAAAAAAWABMAAQAEAAAAAAAXABMAAQAEAAAAAAAYABMAAQAEAAAAAAAZABMAAQAEAAAAAAAaABMAAQAEAAAAAAAbABMAAQAEAAAAAAAcABMAAQAEAAAAAAAdABMAAQAEAAAAAAAeABMAAQAEAAAAAAAfABMAAQAEAAAAAAAgABMAAQAEAAAAAAAhABMAAQAEAAAAAAAiABMAAQAEAAAAAAAjABMAAQAFAAAAAAA=")
-tile_set = SubResource("TileSet_skb7t")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PhaseTwo/FireBall" unique_id=147930467]
+position = Vector2(-1.4999994, 11.500004)
+scale = Vector2(1.8, 1.8)
+shape = SubResource("RectangleShape2D_44ukr")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PhaseTwo/FireBall" unique_id=735499486]
+scale = Vector2(1.8, 1.8)
+sprite_frames = SubResource("SpriteFrames_j3pel")
+frame_progress = 0.26430884
+
+[node name="Desk" type="StaticBody2D" parent="PhaseTwo" unique_id=779344164]
+position = Vector2(0, 294)
+physics_material_override = SubResource("PhysicsMaterial_skb7t")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PhaseTwo/Desk" unique_id=1995493720]
+position = Vector2(-1.5, -9)
+shape = SubResource("RectangleShape2D_gxqjq")
+
+[node name="Sprite2D" type="Sprite2D" parent="PhaseTwo/Desk" unique_id=713741274]
+scale = Vector2(1.8324162, 2.2721076)
+texture = ExtResource("10_xgtsb")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="PhaseTwo/Desk" unique_id=1817394684]
+position = Vector2(-588, -295.5)
+shape = SubResource("RectangleShape2D_5bnra")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="PhaseTwo/Desk" unique_id=829502454]
+position = Vector2(586, -295.5)
+shape = SubResource("RectangleShape2D_5bnra")
 
 [node name="FloorFire" type="Area2D" parent="PhaseTwo" unique_id=668576560 node_paths=PackedStringArray("fire_visual")]
-position = Vector2(0, 294)
+position = Vector2(-1, 230)
 script = ExtResource("5_mull1")
 fire_visual = NodePath("Fire")
 
@@ -247,33 +384,34 @@ fire_visual = NodePath("Fire")
 position = Vector2(-0.5, -16.5)
 shape = SubResource("RectangleShape2D_skb7t")
 
-[node name="Fire" type="Sprite2D" parent="PhaseTwo/FloorFire" unique_id=580771995]
+[node name="Fire" type="AnimatedSprite2D" parent="PhaseTwo/FloorFire" unique_id=544501330]
 position = Vector2(0, -17.000002)
-scale = Vector2(6.550976, 2.9552479)
-texture = ExtResource("6_xe0ou")
+scale = Vector2(1.8, 0.812)
+sprite_frames = SubResource("SpriteFrames_skb7t")
+frame_progress = 0.3805124
 
 [node name="Platforms" type="Node2D" parent="PhaseTwo" unique_id=906703233]
-position = Vector2(0, 89)
+position = Vector2(0, 60)
 
 [node name="LeftPlatform" type="StaticBody2D" parent="PhaseTwo/Platforms" unique_id=1725342762 node_paths=PackedStringArray("collision", "sprite")]
-position = Vector2(-244, 96)
+position = Vector2(-244, 69)
 scale = Vector2(0.7399997, 1.5)
 script = ExtResource("7_6eenf")
 collision = NodePath("CollisionShape2D")
-sprite = NodePath("Sprite2D")
+sprite = NodePath("Sprite2D2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PhaseTwo/Platforms/LeftPlatform" unique_id=2108908875]
-position = Vector2(3, 0)
+position = Vector2(2.7026978, -2.6666641)
 shape = SubResource("RectangleShape2D_jqqwx")
 one_way_collision = true
 
-[node name="Sprite2D" type="Sprite2D" parent="PhaseTwo/Platforms/LeftPlatform" unique_id=1640193182]
-position = Vector2(2.0000002, -1)
-scale = Vector2(1.7224871, -0.69573)
-texture = ExtResource("8_hj4d0")
+[node name="Sprite2D2" type="Sprite2D" parent="PhaseTwo/Platforms/LeftPlatform" unique_id=1101606891]
+position = Vector2(2.702714, -2.6666641)
+scale = Vector2(1.8865787, -0.65579027)
+texture = ExtResource("13_1c38s")
 
 [node name="RightPlatform" type="StaticBody2D" parent="PhaseTwo/Platforms" unique_id=1529797063 node_paths=PackedStringArray("collision", "sprite")]
-position = Vector2(226, 92)
+position = Vector2(226, 65)
 scale = Vector2(0.7399987, 1.5)
 script = ExtResource("7_6eenf")
 collision = NodePath("CollisionShape2D")
@@ -285,11 +423,11 @@ shape = SubResource("RectangleShape2D_bru5l")
 one_way_collision = true
 
 [node name="Sprite2D" type="Sprite2D" parent="PhaseTwo/Platforms/RightPlatform" unique_id=693748888]
-scale = Vector2(3.3241198, 0.6400777)
-texture = ExtResource("9_8d2di")
+scale = Vector2(1.8865814, -0.65579027)
+texture = ExtResource("13_1c38s")
 
 [node name="LeftClaw" type="Node2D" parent="PhaseTwo" unique_id=1188679336 node_paths=PackedStringArray("slam_points", "hitbox", "sprite")]
-position = Vector2(-478, 232.99998)
+position = Vector2(-478, 186)
 scale = Vector2(10, 10)
 script = ExtResource("10_0gd68")
 slam_points = [NodePath("../SlamPoints/Left")]
@@ -301,35 +439,42 @@ sweep_speed = 1500.0
 sweep_rotation_degrees = -90.0
 
 [node name="Sprite2D" type="Sprite2D" parent="PhaseTwo/LeftClaw" unique_id=556176082]
-rotation = 2.2090013
-texture = ExtResource("11_gbeww")
+rotation = -0.027281236
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("16_1c38s")
 
 [node name="Hitbox" type="Area2D" parent="PhaseTwo/LeftClaw" unique_id=1133237328]
 scale = Vector2(0.7880001, 0.7120001)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PhaseTwo/LeftClaw/Hitbox" unique_id=1008418208]
+position = Vector2(0, -0.71629333)
 shape = SubResource("RectangleShape2D_d3ryr")
 
 [node name="RightClaw" type="Node2D" parent="PhaseTwo" unique_id=841312929 node_paths=PackedStringArray("slam_points", "hitbox", "sprite")]
-position = Vector2(441, 232.99998)
-scale = Vector2(10, 10)
+position = Vector2(441, 186)
+scale = Vector2(10, 9.96813)
 script = ExtResource("10_0gd68")
 slam_points = [NodePath("../SlamPoints/Right")]
 hitbox = NodePath("Hitbox")
-sprite = NodePath("Sprite2D")
+sprite = NodePath("Sprite2D2")
 slam_rise_height = 200.0
 sweep_telegraph_time = 0.6
 sweep_speed = 1500.0
 return_time = 0.9
 
-[node name="Sprite2D" type="Sprite2D" parent="PhaseTwo/RightClaw" unique_id=1661289424]
-rotation = -2.318587
-texture = ExtResource("12_d47y2")
+[node name="Sprite2D2" type="Sprite2D" parent="PhaseTwo/RightClaw" unique_id=182455192]
+position = Vector2(5.9604645e-08, 2.1397136e-07)
+rotation = -0.027281236
+scale = Vector2(0.24999999, 0.24999999)
+texture = ExtResource("16_1c38s")
+flip_h = true
 
 [node name="Hitbox" type="Area2D" parent="PhaseTwo/RightClaw" unique_id=890149557]
 scale = Vector2(0.776, 0.716)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PhaseTwo/RightClaw/Hitbox" unique_id=1250820502]
+position = Vector2(0, -0.418993)
+scale = Vector2(1.0000002, 1.0000002)
 shape = SubResource("RectangleShape2D_d3ryr")
 
 [node name="SlamPoints" type="Node2D" parent="PhaseTwo" unique_id=194528548]
@@ -349,25 +494,13 @@ position = Vector2(480, 0)
 [node name="SweepLanes" type="Node2D" parent="PhaseTwo" unique_id=1969042979]
 
 [node name="Top" type="Marker2D" parent="PhaseTwo/SweepLanes" unique_id=312718954]
-position = Vector2(0, 77)
+position = Vector2(0, 60)
 
 [node name="Bottom" type="Marker2D" parent="PhaseTwo/SweepLanes" unique_id=401502551]
-position = Vector2(0, 263)
-
-[node name="FireBall" type="Area2D" parent="PhaseTwo" unique_id=614578152]
-position = Vector2(0, -40)
-scale = Vector2(3.6, 3.6)
-script = ExtResource("13_crqrh")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PhaseTwo/FireBall" unique_id=147930467]
-shape = SubResource("RectangleShape2D_44ukr")
-
-[node name="Sprite2D" type="Sprite2D" parent="PhaseTwo/FireBall" unique_id=475656419]
-scale = Vector2(0.16396616, 0.16280936)
-texture = ExtResource("14_f83tk")
+position = Vector2(0, 247)
 
 [node name="Player" type="CharacterBody2D" parent="PhaseTwo" unique_id=432353439 node_paths=PackedStringArray("sprite")]
-position = Vector2(-31, -82)
+position = Vector2(-31, -271)
 scale = Vector2(3.6, 3.6)
 script = ExtResource("15_1c38s")
 move_speed = 500.0
@@ -386,10 +519,12 @@ shape = SubResource("RectangleShape2D_cnvaa")
 sprite_frames = SubResource("SpriteFrames_7cltr")
 animation = &"idle"
 
+[node name="LeftSlamWarning" type="Node2D" parent="PhaseTwo" unique_id=933071245]
+
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1784421917]
 
 [node name="StaminaBar" type="ProgressBar" parent="HUD" unique_id=1250344726]
-modulate = Color(0.57254905, 1, 1, 1)
+modulate = Color(2.7915835e-06, 0.60883737, 0.61268055, 1)
 offset_left = 20.0
 offset_top = 18.0
 offset_right = 420.0
@@ -403,6 +538,7 @@ boss_phase = NodePath("../PhaseTwo")
 
 [node name="DreamExit" type="Node" parent="." unique_id=1744096066]
 script = ExtResource("21_gbeww")
+cutscene = ExtResource("24_wwrpb")
 flash_color = Color(1, 1, 1, 1)
 flash_time = 0.6
 hold_time = 0.5
@@ -412,15 +548,12 @@ position = Vector2(0, -395)
 texture = ExtResource("22_d47y2")
 
 [node name="DocumentLanding" type="Marker2D" parent="." unique_id=768096239]
-position = Vector2(0, 263)
+position = Vector2(0, 174)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1762015388]
 script = ExtResource("23_crqrh")
 tutorial_id = "dream3_phase2"
 title = "Dream: The Machine-Dragon"
 text = "You cannot attack, only survive.
-  Move with A / D, jump with Space, drop
-  through a platform with S. 
-Every attack tires Gözde. Dodge until she
-  collapses."
-only_once = false
+Move with A / D, jump with Space, drop through a platform with S.
+Every attack tires Gözde. Dodge until she collapses."

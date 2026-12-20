@@ -56,6 +56,8 @@ extends Node
 ## Bu node'lar kalıptır: her ses için kopyası fıçının yerinde çalar (aynı anda birden çok fıçı duyulabilir).
 ## Atıcı fıçı fırlattığında (atıcının yerinde).
 @export var barrel_throw: AudioStreamPlayer2D
+## Atış sesinin fıçı fırlatıldıktan kaç saniye sonra çalacağı (atıcının animasyonuna denk getirmek için).
+@export var barrel_throw_delay: float = 0.0
 ## Fıçı basamağa indiğinde (fıçının yerinde).
 @export var barrel_bounce: AudioStreamPlayer2D
 ## Aynı anda çalabilecek en fazla fıçı sesi (fazlası atlanır).
@@ -131,7 +133,10 @@ func _on_candy_collected(_current: int, _required: int) -> void:
 
 
 func _on_barrel_thrown(_tier: int, at: Vector2) -> void:
-	_play_at(barrel_throw, at)
+	if barrel_throw_delay <= 0.0:
+		_play_at(barrel_throw, at)
+	else:
+		get_tree().create_timer(barrel_throw_delay, false).timeout.connect(_play_at.bind(barrel_throw, at))
 
 
 func _on_barrel_bounced(_tier: int, at: Vector2) -> void:

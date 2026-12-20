@@ -13,6 +13,8 @@ signal ignited
 signal extinguished
 
 @export var fire_visual: CanvasItem
+## fire_visual bir AnimatedSprite2D ise yanarken oynayan animasyon (SpriteFrames'te döngü açık olmalı).
+@export var fire_animation: StringName = &"default"
 
 var is_burning: bool = false
 ## Üst üste ateş gelirse eski zamanlayıcı yok sayılsın diye.
@@ -31,6 +33,10 @@ func ignite(duration: float) -> void:
 	is_burning = true
 	if fire_visual != null:
 		fire_visual.visible = true
+		var anim_sprite: AnimatedSprite2D = fire_visual as AnimatedSprite2D
+		if not was_burning and anim_sprite != null and anim_sprite.sprite_frames != null \
+				and anim_sprite.sprite_frames.has_animation(fire_animation):
+			anim_sprite.play(fire_animation)
 	if not was_burning:
 		ignited.emit()
 	get_tree().create_timer(maxf(duration, 0.01), false, true).timeout.connect(_on_burn_timeout.bind(_burn_id))
@@ -42,6 +48,8 @@ func extinguish() -> void:
 	is_burning = false
 	if fire_visual != null:
 		fire_visual.visible = false
+		if fire_visual is AnimatedSprite2D:
+			(fire_visual as AnimatedSprite2D).stop()
 	extinguished.emit()
 
 

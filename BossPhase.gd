@@ -66,6 +66,9 @@ signal collapse_finished
 @export var arena_right: Node2D
 @export var sweep_lanes: Array[Node2D] = []
 @export var boss_body: CanvasItem
+## Gövdeden ayrı çizilmiş kafa (AnimatedSprite2D, gövdenin çocuğu olabilir). Doluysa idle/fire/collapse
+## animasyonları kafada da oynatılır (gövde düz Sprite2D olsa bile).
+@export var boss_head: AnimatedSprite2D
 
 @export_group("Stamina")
 ## Her saldırı bitince Gözde'nin staminasından düşen miktar.
@@ -560,11 +563,11 @@ func _shake(strength: float, duration: float) -> void:
 
 
 func _play_body(animation_name: StringName) -> void:
-	var animated: AnimatedSprite2D = boss_body as AnimatedSprite2D
-	if animation_name.is_empty() or animated == null or animated.sprite_frames == null:
+	if animation_name.is_empty():
 		return
-	if animated.sprite_frames.has_animation(animation_name):
-		animated.play(animation_name)
+	for animated: AnimatedSprite2D in [boss_body as AnimatedSprite2D, boss_head]:
+		if animated != null and animated.sprite_frames != null and animated.sprite_frames.has_animation(animation_name):
+			animated.play(animation_name)
 
 
 func _check_references() -> bool:

@@ -8,5 +8,5 @@ script = ExtResource("1_7k17h")
 sprite = NodePath("Sprite")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1346181747]
-scale = Vector2(0.08, 0.08)
+scale = Vector2(0.6, 0.6)
 texture = ExtResource("2_u57or")

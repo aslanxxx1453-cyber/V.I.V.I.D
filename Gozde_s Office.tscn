@@ -13474,6 +13474,7 @@ shape = SubResource("BoxShape3D_q4j75")
 
 [node name="PaperSound" type="AudioStreamPlayer" parent="Interactables/TableDocs1" unique_id=1647343503]
 stream = ExtResource("56_fn2gq")
+volume_db = -10.812
 bus = &"SFX"
 
 [node name="TableDoc1" type="MeshInstance3D" parent="Interactables/TableDocs1" unique_id=2039517797]
@@ -13498,6 +13499,7 @@ shape = SubResource("BoxShape3D_q4j75")
 
 [node name="PaperSound" type="AudioStreamPlayer" parent="Interactables/TableDocs2" unique_id=69697053]
 stream = ExtResource("56_fn2gq")
+volume_db = -10.812
 bus = &"SFX"
 
 [node name="TableDoc2" type="MeshInstance3D" parent="Interactables/TableDocs2" unique_id=1374696421]
@@ -13522,6 +13524,7 @@ shape = SubResource("BoxShape3D_q4j75")
 
 [node name="PaperSound" type="AudioStreamPlayer" parent="Interactables/TableDocs3" unique_id=47398110]
 stream = ExtResource("56_fn2gq")
+volume_db = -10.812
 bus = &"SFX"
 
 [node name="TableDoc3" type="MeshInstance3D" parent="Interactables/TableDocs3" unique_id=1477671911]
@@ -13589,6 +13592,7 @@ shape = SubResource("BoxShape3D_jflin")
 
 [node name="PaperSound" type="AudioStreamPlayer" parent="Interactables/GozdeStanding/GozdeDeliver" unique_id=1115786630]
 stream = ExtResource("56_fn2gq")
+volume_db = -10.297
 bus = &"SFX"
 
 [node name="DoorBlocker" type="StaticBody3D" parent="Interactables" unique_id=599204453]

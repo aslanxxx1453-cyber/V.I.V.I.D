@@ -28,6 +28,7 @@
 [ext_resource type="AudioStream" uid="uid://by1mvqwv2bgc8" path="res://Assets/Sounds/TV Kapantma Sesi.mp3" id="26_nkl1v"]
 [ext_resource type="Script" uid="uid://bq651lwsaffcj" path="res://DreamExitTransition.gd" id="27_17e5m"]
 [ext_resource type="Script" uid="uid://bx18wnr0y1h4c" path="res://TutorialHint.gd" id="28_17e5m"]
+[ext_resource type="VideoStream" uid="uid://bex1o48r0kjtn" path="res://Assets/Cutscenes/Ep1Taxi.ogv" id="28_rflv6"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_u8kf4"]
 atlas = ExtResource("3_jcb3f")
@@ -324,7 +325,7 @@ bg_color = Color(0.7254902, 0, 0.29411766, 1)
 
 [node name="MetroDream" type="Node2D" unique_id=1465080573 node_paths=PackedStringArray("dream_exit")]
 script = ExtResource("1_0fpla")
-boss_max_hp = 1
+boss_max_hp = 300
 windup_time = 0.7
 windup_time_phase2 = 0.5
 windup_time_phase3 = 0.3
@@ -525,13 +526,13 @@ bus = &"SFX"
 
 [node name="DreamExit" type="Node" parent="." unique_id=156280738 node_paths=PackedStringArray("sounds")]
 script = ExtResource("27_17e5m")
+cutscene = ExtResource("28_rflv6")
 sounds = [NodePath("../Audio/TVOff")]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2129211083]
 script = ExtResource("28_17e5m")
 tutorial_id = "dream1"
 title = "Dream: Subway Ring"
-text = " Dodge Popsie Man's punches with A /
-  D. ⏎ After a successful dodge, counter
-  with Space or Left Click. ⏎ Knock him
-  out before your HP runs out."
+text = "Dodge Popsie Man's punches with A / D.
+After a successful dodge, counter with Space or Left Click.
+Knock him out before your HP runs out."

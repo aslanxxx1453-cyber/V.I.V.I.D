@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bhxrqdif5uggr"
+path="res://.godot/imported/3. rüya Makine sesi.wav-119e73528c607db443a7cea82e10e3ff.sample"
+
+[deps]
+
+source_file="res://Assets/Sounds/3. rüya Makine sesi.wav"
+dest_files=["res://.godot/imported/3. rüya Makine sesi.wav-119e73528c607db443a7cea82e10e3ff.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

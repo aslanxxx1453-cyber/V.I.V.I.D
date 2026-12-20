@@ -1,0 +1,198 @@
+[gd_scene format=3 uid="uid://3ll4ftttoijf"]
+
+[ext_resource type="Texture2D" uid="uid://b3hw7lnbohje4" path="res://Assets/Sprites/GozdeDreamPhase1Assets/sahne_2026-12-20T22-43-31.png" id="1_rksmj"]
+[ext_resource type="AudioStream" uid="uid://darai5mv26hxe" path="res://Assets/Sounds/Taksinin İçindeki Araba Sesi (Gelişmiş).mp3" id="2_h462g"]
+
+[sub_resource type="Animation" id="Animation_h462g"]
+resource_name = "DilaraThrown"
+length = 7.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasGroup/Fade:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.4056692, 4.6233954, 6.427647),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0), Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_rksmj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasGroup/Speaker:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [""]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasGroup/Line:text")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [""]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CanvasGroup/Fade:color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_f5i64"]
+resource_name = "ep1"
+length = 24.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasGroup/Speaker:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5, 3.6333334, 6.766667, 11.7, 15.900001, 19.766666),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": ["", "ATAHAN:", "DİLARA:", "ATAHAN:", "DİLARA:", "ATAHAN:", "DİLARA:"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasGroup/Line:text")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.5, 3.6333334, 6.766667, 11.7, 15.900001, 19.766666),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": ["", "Yes, Dilara?", "I'm heading home now. Thanks again for the paperwork.", "Don't mention it. I've got nothing to do with that company anyway. For years I didn't even want to hear its name, so at least now I'm out of it on paper too.", "No one will call you about meetings anymore. You can focus on your own cases.", "That'd be nice. If one of us has to deal with it, better it's in your hands... Anyway, it's late. Good night.
+", "Good night."]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CanvasGroup/Fade:color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.8, 21.466667, 22.433334),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0), Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_2fijf"]
+resource_name = "ep2"
+length = 30.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasGroup/Speaker:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.9098046, 5.4333334, 9.707447, 14.433333, 19.5, 25.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": ["", "DİLARA:", "HALİL:", "DİLARA:", "HALİL:", "DİLARA:", "HALİL:"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasGroup/Line:text")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.9098046, 5.4333334, 9.707447, 14.433333, 19.5, 25.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": ["", "Did you make it home?", "I'm at the door now... Can't find my keys, but I'll manage.", "Thanks again for signing, Halil. They won't bother you with company stuff anymore.
+", "Don't mention it, sis, I should be thanking you. I'm no manager anyway. You're the only one who can actually run that place, even if Mom won't admit it.", "Don't forget to drink some water in the morning. Good night.", "Good night, sis."]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CanvasGroup/Fade:color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.8, 27.380922, 28.62288),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0), Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_sp6rg"]
+resource_name = "new_animation"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_sp6rg"]
+_data = {
+&"DilaraThrown": SubResource("Animation_h462g"),
+&"RESET": SubResource("Animation_rksmj"),
+&"ep1": SubResource("Animation_f5i64"),
+&"ep2": SubResource("Animation_2fijf"),
+&"new_animation": SubResource("Animation_sp6rg")
+}
+
+[node name="TaxiCutscene" type="Node2D" unique_id=2090594546]
+position = Vector2(576, 324)
+
+[node name="AnimatedSprite2D" type="Sprite2D" parent="." unique_id=1992891197]
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("1_rksmj")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2050363107]
+
+[node name="CanvasGroup" type="CanvasLayer" parent="." unique_id=701571677]
+
+[node name="Speaker" type="Label" parent="CanvasGroup" unique_id=1035740725]
+offset_left = 255.0
+offset_top = 448.0
+offset_right = 295.0
+offset_bottom = 471.0
+theme_override_colors/font_color = Color(1, 0.8509804, 0.44705883, 1)
+theme_override_font_sizes/font_size = 28
+
+[node name="Line" type="Label" parent="CanvasGroup" unique_id=1833581019]
+offset_left = 255.0
+offset_top = 481.0
+offset_right = 955.0
+offset_bottom = 751.0
+theme_override_colors/font_color = Color(0.787628, 0.22842896, 0.6049011, 1)
+theme_override_font_sizes/font_size = 26
+autowrap_mode = 2
+
+[node name="Fade" type="ColorRect" parent="CanvasGroup" unique_id=1115972209]
+modulate = Color(0, 0, 0, 1)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1129908282]
+libraries/ = SubResource("AnimationLibrary_sp6rg")
+autoplay = &"DilaraThrown"
+
+[node name="Engine" type="AudioStreamPlayer" parent="." unique_id=63564471]
+stream = ExtResource("2_h462g")
+autoplay = true

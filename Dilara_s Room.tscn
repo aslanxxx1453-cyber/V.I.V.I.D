@@ -531,6 +531,7 @@ texture = ExtResource("31_s0onx")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3314544, 1.9323456, -4.3485303)
 script = ExtResource("27_2pb2c")
 object_id = "dilara_canta"
+locked_message = "About V.I.V.I.D."
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Intearctables/Canta" unique_id=662384871]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.31811523, 0.30126953, 1.1394501)
@@ -616,4 +617,3 @@ title = "How to Play"
 text = "Move with A / D or the arrow keys.
 Press E near a highlighted object to interact.
 Take the V.I.V.I.D. device from the desk before leaving."
-only_once = false
